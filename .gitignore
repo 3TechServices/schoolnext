@@ -1,0 +1,23 @@
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+
+# Drupal Composer-managed dependencies
+/vendor/
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/libraries/
+
+# Drupal site files & local SQLite DB
+/web/sites/*/files/
+/web/sites/*/private/
+/web/sites/default/settings.local.php
+
+# Next.js
+/next/node_modules/
+/next/.next/
+/next/out/
+/next/.env*.local
