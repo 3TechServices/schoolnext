@@ -911,3 +911,7 @@ $databases['default']['default'] = array (
   'autoload' => 'core/modules/sqlite/src/Driver/Database/sqlite/',
 );
 $settings['config_sync_directory'] = 'sites/default/files/config_kWLhJxca9wrcZ3at3FcpX9jET7yGNAKv665KGV_8-Hj0SjcXiHwMXTgTpRrXGvUDLbkQmmXhPw/sync';
+
+// Suppress PHP 8.4 deprecation notices from contrib modules in JSON:API output.
+error_reporting(E_ALL & ~E_DEPRECATED);
+ini_set('display_errors', '0');
