@@ -11,6 +11,14 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "schoolnext.test",
       },
+      {
+        protocol: "https",
+        hostname: "cms.bieschool.website",
+      },
+      {
+        protocol: "http",
+        hostname: "cms.bieschool.website",
+      },
     ],
   },
   turbopack: {

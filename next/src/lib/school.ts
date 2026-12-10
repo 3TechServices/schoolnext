@@ -61,7 +61,13 @@ export function resolveSubdomain(
     return "school1";
   }
   const hostname = hostHeader.split(":")[0].toLowerCase();
-  if (hostname === "localhost" || hostname === "127.0.0.1" || hostname === "schoolnext.test") {
+  if (
+    hostname === "localhost" ||
+    hostname === "127.0.0.1" ||
+    hostname === "schoolnext.test" ||
+    hostname === "bieschool.website" ||
+    hostname === "www.bieschool.website"
+  ) {
     return "school1";
   }
   const parts = hostname.split(".");
