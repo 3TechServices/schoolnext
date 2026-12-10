@@ -1,0 +1,104 @@
+import type { DrupalTaxonomyTerm } from "next-drupal";
+import { drupal, drupalBaseUrl } from "@/lib/drupal";
+
+export interface SchoolConfig {
+  id: string;
+  name: string;
+  subdomain: string;
+  primaryColor: string;
+  secondaryColor: string;
+  tagline: string;
+  grades: string;
+  phone: string;
+  address: string;
+  logoUrl: string | null;
+}
+
+interface SchoolTerm extends DrupalTaxonomyTerm {
+  field_subdomain?: string;
+  field_primary_color?: string;
+  field_secondary_color?: string;
+  field_tagline?: string;
+  field_grades?: string;
+  field_phone?: string;
+  field_address?: string;
+  field_logo?: {
+    uri?: { url?: string };
+    resourceIdObjMeta?: { alt?: string };
+  };
+}
+
+function mapSchoolTerm(term: SchoolTerm): SchoolConfig {
+  const relLogo = term.field_logo?.uri?.url;
+  const logoUrl = relLogo
+    ? relLogo.startsWith("http")
+      ? relLogo
+      : `${drupalBaseUrl}${relLogo}`
+    : null;
+
+  return {
+    id: term.id,
+    name: term.name,
+    subdomain: term.field_subdomain ?? "school1",
+    primaryColor: term.field_primary_color ?? "#0f766e",
+    secondaryColor: term.field_secondary_color ?? "#d97706",
+    tagline: term.field_tagline ?? "",
+    grades: term.field_grades ?? "",
+    phone: term.field_phone ?? "",
+    address: term.field_address ?? "",
+    logoUrl,
+  };
+}
+
+export function resolveSubdomain(
+  hostHeader: string | null,
+  querySchool?: string | null
+): string {
+  if (querySchool && /^[a-z0-9-]+$/i.test(querySchool)) {
+    return querySchool.toLowerCase();
+  }
+  if (!hostHeader) {
+    return "school1";
+  }
+  const hostname = hostHeader.split(":")[0].toLowerCase();
+  if (hostname === "localhost" || hostname === "127.0.0.1" || hostname === "schoolnext.test") {
+    return "school1";
+  }
+  const parts = hostname.split(".");
+  if (parts.length >= 3) {
+    return parts[0];
+  }
+  return "school1";
+}
+
+export async function getSchoolBySubdomain(
+  subdomain: string
+): Promise<SchoolConfig | null> {
+  const terms = await drupal.getResourceCollection<SchoolTerm[]>(
+    "taxonomy_term--schools",
+    {
+      params: {
+        "filter[field_subdomain]": subdomain,
+        include: "field_logo",
+        "page[limit]": 1,
+      },
+    }
+  );
+  if (!terms.length) {
+    return null;
+  }
+  return mapSchoolTerm(terms[0]);
+}
+
+export async function getAllSchools(): Promise<SchoolConfig[]> {
+  const terms = await drupal.getResourceCollection<SchoolTerm[]>(
+    "taxonomy_term--schools",
+    {
+      params: {
+        include: "field_logo",
+        sort: "name",
+      },
+    }
+  );
+  return terms.map(mapSchoolTerm);
+}
