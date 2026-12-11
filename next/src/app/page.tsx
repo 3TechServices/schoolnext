@@ -39,7 +39,7 @@ export default async function HomePage({
           params: {
             "filter[status]": 1,
             "filter[field_school.field_subdomain]": school.subdomain,
-            "fields[node--article]": "title,path,body,created",
+            "fields[node--article]": "title,path,body,created,drupal_internal__nid",
             sort: "-created",
           },
         }),
@@ -47,7 +47,7 @@ export default async function HomePage({
           params: {
             "filter[status]": 1,
             "filter[field_school.field_subdomain]": school.subdomain,
-            "fields[node--page]": "title,path,body,created",
+            "fields[node--page]": "title,path,body,created,drupal_internal__nid",
             sort: "-created",
           },
         }),
@@ -205,7 +205,7 @@ export default async function HomePage({
                             <h3 className="usa-card__heading">
                               <Link
                                 href={
-                                  node.path?.alias ??
+                                  node.path?.alias ||
                                   `/node/${node.drupal_internal__nid}`
                                 }
                                 className="school-link text-no-underline"
@@ -225,7 +225,7 @@ export default async function HomePage({
                           <div className="usa-card__footer">
                             <Link
                               href={
-                                node.path?.alias ??
+                                node.path?.alias ||
                                 `/node/${node.drupal_internal__nid}`
                               }
                               className="usa-button school-btn-primary"
@@ -253,7 +253,7 @@ export default async function HomePage({
                             <li key={node.id}>
                               <Link
                                 href={
-                                  node.path?.alias ??
+                                  node.path?.alias ||
                                   `/node/${node.drupal_internal__nid}`
                                 }
                                 className="school-link"
