@@ -1,0 +1,21 @@
+uuid: 072c16a5-8da2-43a1-92ab-95b97e42a235
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_school_type
+    - taxonomy.vocabulary.schools
+  module:
+    - options
+id: taxonomy_term.schools.field_school_type
+field_name: field_school_type
+entity_type: taxonomy_term
+bundle: schools
+label: 'School Type'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

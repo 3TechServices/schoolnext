@@ -8,6 +8,7 @@ dependencies:
     - field.field.taxonomy_term.schools.field_logo
     - field.field.taxonomy_term.schools.field_phone
     - field.field.taxonomy_term.schools.field_primary_color
+    - field.field.taxonomy_term.schools.field_school_type
     - field.field.taxonomy_term.schools.field_secondary_color
     - field.field.taxonomy_term.schools.field_subdomain
     - field.field.taxonomy_term.schools.field_tagline
@@ -69,6 +70,12 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_school_type:
+    type: options_select
+    weight: 0
+    region: content
+    settings: {  }
     third_party_settings: {  }
   field_secondary_color:
     type: string_textfield

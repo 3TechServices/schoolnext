@@ -52,7 +52,7 @@ export default async function DrupalSlugPage({
 
   return (
     <div
-      className="min-h-screen flex flex-col"
+      className="school-theme"
       style={
         {
           "--school-primary": primary,
@@ -60,44 +60,56 @@ export default async function DrupalSlugPage({
         } as React.CSSProperties
       }
     >
-      <header
-        className="border-b-4 text-white"
-        style={{
-          backgroundColor: "var(--school-primary)",
-          borderColor: "var(--school-secondary)",
-        }}
-      >
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-4">
-          <Link href="/" className="font-bold hover:underline">
-            {school?.name ?? "SchoolNext"}
-          </Link>
-          <span className="text-xs text-white/80">{school?.grades}</span>
+      <header className="usa-header usa-header--basic school-header">
+        <div className="usa-nav-container padding-y-2 display-flex flex-align-center flex-justify">
+          <div className="usa-logo margin-0">
+            <em className="usa-logo__text">
+              <Link href="/">{school?.name ?? "SchoolNext"}</Link>
+            </em>
+          </div>
+          {school?.grades && (
+            <span className="usa-tag bg-white text-ink">{school.grades}</span>
+          )}
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-3xl px-6 py-10">
-        <Link
-          href="/"
-          className="text-sm font-medium hover:underline"
-          style={{ color: "var(--school-primary)" }}
-        >
-          ← Back to {school?.name ?? "Home"}
-        </Link>
-        <article className="mt-6">
-          <p className="text-xs uppercase tracking-wider text-zinc-500">
-            {type.replace("node--", "")}
-          </p>
-          <h1 className="mt-1 text-3xl font-bold tracking-tight">
-            {node.title}
-          </h1>
-          {node.body?.processed && (
-            <div
-              className="mt-6 space-y-4 text-base leading-relaxed text-zinc-700"
-              dangerouslySetInnerHTML={{ __html: node.body.processed }}
-            />
-          )}
-        </article>
+      <main className="usa-section flex-1">
+        <div className="grid-container">
+          <Link href="/" className="school-link">
+            ← Back to {school?.name ?? "Home"}
+          </Link>
+          <article className="margin-top-3 usa-prose">
+            <p className="text-uppercase font-sans-3xs text-base">
+              {type.replace("node--", "")}
+            </p>
+            <h1>{node.title}</h1>
+            {node.body?.processed && (
+              <div
+                className="margin-top-3"
+                dangerouslySetInnerHTML={{ __html: node.body.processed }}
+              />
+            )}
+          </article>
+        </div>
       </main>
+
+      <div className="usa-identifier school-identifier">
+        <section
+          className="usa-identifier__section usa-identifier__section--masthead"
+          aria-label="School identifier"
+        >
+          <div className="usa-identifier__container">
+            <div className="usa-identifier__identity">
+              <p className="usa-identifier__identity-domain">
+                {subdomain.toLowerCase()}.bieschool.website
+              </p>
+              <p className="usa-identifier__identity-disclaimer">
+                {school?.name ?? "BIE School"} • Powered by Drupal 11 &amp; Next.js USWDS
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

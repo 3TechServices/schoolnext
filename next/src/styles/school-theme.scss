@@ -1,0 +1,118 @@
+// Custom USWDS School Theme (Sass)
+// Per-school colors are injected at runtime via CSS custom properties:
+//   --school-primary
+//   --school-secondary
+
+$theme-radius-md: 0.5rem;
+
+.school-theme {
+  --school-primary: #0f766e;
+  --school-secondary: #d97706;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  color: #1b1b1b;
+
+  .school-poc-bar {
+    background-color: #162e51;
+    color: #dfe1e2;
+    font-size: 0.75rem;
+    padding: 0.5rem 1rem;
+
+    a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.25rem;
+      background-color: rgba(255, 255, 255, 0.12);
+
+      &.is-active {
+        background-color: var(--school-secondary);
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.25);
+      }
+    }
+  }
+
+  .school-header {
+    background-color: var(--school-primary);
+    border-bottom: 5px solid var(--school-secondary);
+    color: #ffffff;
+
+    .usa-logo__text a {
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .school-acronym-badge {
+      display: inline-block;
+      background-color: var(--school-secondary);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.25rem;
+      text-transform: uppercase;
+    }
+  }
+
+  .school-hero {
+    background: linear-gradient(
+      135deg,
+      var(--school-primary) 0%,
+      #1b1b1b 100%
+    );
+    color: #ffffff;
+    padding: 3rem 0;
+
+    &__callout {
+      background-color: rgba(0, 0, 0, 0.35);
+      border-left: 4px solid var(--school-secondary);
+      padding: 1.5rem;
+      border-radius: $theme-radius-md;
+      max-width: 44rem;
+    }
+  }
+
+  .school-section-heading {
+    border-bottom: 3px solid var(--school-secondary);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--school-primary);
+  }
+
+  .usa-card__container {
+    border-radius: $theme-radius-md;
+    border-top: 4px solid var(--school-primary);
+  }
+
+  .school-link {
+    color: var(--school-primary);
+    font-weight: 700;
+
+    &:hover {
+      color: var(--school-secondary);
+    }
+  }
+
+  .school-btn-primary {
+    background-color: var(--school-primary);
+    color: #ffffff;
+
+    &:hover {
+      background-color: var(--school-secondary);
+    }
+  }
+
+  .school-identifier {
+    margin-top: auto;
+    background-color: #162e51;
+    color: #ffffff;
+  }
+}

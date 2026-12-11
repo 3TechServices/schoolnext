@@ -63,7 +63,7 @@ export default async function HomePage({
 
   return (
     <div
-      className="min-h-screen flex flex-col"
+      className="school-theme"
       style={
         {
           "--school-primary": primary,
@@ -71,162 +71,226 @@ export default async function HomePage({
         } as React.CSSProperties
       }
     >
-      {/* POC Tenant Switcher Bar */}
-      <div className="bg-zinc-900 px-6 py-2 text-xs text-zinc-300">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2">
+      {/* USWDS Official Government / BIE Banner */}
+      <section className="usa-banner" aria-label="Official BIE school website">
+        <div className="usa-banner__header">
+          <div className="usa-banner__inner">
+            <div className="grid-col-fill tablet:grid-col-auto">
+              <p className="usa-banner__header-text">
+                An official Bureau of Indian Education school website (USWDS)
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Developer School Switcher Bar */}
+      <div className="school-poc-bar">
+        <div className="grid-container display-flex flex-wrap flex-justify flex-align-center">
           <span>
-            POC Tenant:{" "}
-            <strong className="text-white">{subdomain}</strong> (Host:{" "}
-            <code>{host ?? "localhost"}</code> • Single Drupal DB:{" "}
-            <code>{drupalBaseUrl}</code>)
+            Acronym: <strong>{subdomain.toUpperCase()}</strong>
+            {school?.schoolType ? ` (${school.schoolType.toUpperCase()})` : ""} •
+            Hub: <code>{drupalBaseUrl}</code>
           </span>
-          <div className="flex items-center gap-3">
+          <div className="display-flex flex-wrap gap-1 margin-top-1 tablet:margin-top-0">
             {allSchools.map((s) => (
               <Link
                 key={s.id}
                 href={`/?school=${s.subdomain}`}
-                className={`rounded px-2 py-0.5 transition ${
-                  s.subdomain === subdomain
-                    ? "bg-white font-semibold text-zinc-900"
-                    : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
-                }`}
+                className={s.subdomain === subdomain ? "is-active" : ""}
               >
-                {s.subdomain} ({s.name.split(" ")[0]})
+                {s.subdomain.toUpperCase()}
+                {s.schoolType ? ` (${s.schoolType.toUpperCase()})` : ""}
               </Link>
             ))}
           </div>
         </div>
       </div>
 
-      {/* School Branded Header */}
-      <header
-        className="border-b-4 text-white"
-        style={{
-          backgroundColor: "var(--school-primary)",
-          borderColor: "var(--school-secondary)",
-        }}
-      >
-        <div className="mx-auto flex max-w-5xl items-center gap-5 px-6 py-8">
-          {school?.logoUrl && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={school.logoUrl}
-              alt={`${school.name} logo`}
-              className="h-16 w-16 rounded-lg border-2 border-white/30 bg-white object-cover shadow"
-            />
-          )}
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-white/80">
-              {school?.grades || "Bureau of Indian Education"}
-            </p>
-            <h1 className="mt-1 text-3xl font-bold tracking-tight">
-              {school?.name ?? `Unknown School (${subdomain})`}
-            </h1>
-            {school?.tagline && (
-              <p className="mt-1 text-sm text-white/90">{school.tagline}</p>
+      {/* USWDS School Header */}
+      <header className="usa-header usa-header--basic school-header">
+        <div className="usa-nav-container padding-y-2">
+          <div className="display-flex flex-align-center flex-justify">
+            <div className="display-flex flex-align-center">
+              {school?.logoUrl && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={school.logoUrl}
+                  alt={`${school.name} logo`}
+                  className="height-8 width-8 radius-md margin-right-2 bg-white padding-05"
+                />
+              )}
+              <div className="usa-logo margin-0">
+                <div className="display-flex flex-align-center gap-1 margin-bottom-05">
+                  <span className="school-acronym-badge">
+                    {subdomain.toUpperCase()}
+                  </span>
+                  {school && (
+                    <span className="font-sans-3xs text-white">
+                      {school.schoolTypeLabel}
+                    </span>
+                  )}
+                </div>
+                <em className="usa-logo__text">
+                  <Link href="/">{school?.name ?? `Unknown School (${subdomain.toUpperCase()})`}</Link>
+                </em>
+              </div>
+            </div>
+            {school?.grades && (
+              <span className="usa-tag bg-white text-ink">{school.grades}</span>
             )}
           </div>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-10">
-        {fetchError ? (
-          <section className="rounded-lg border border-amber-300 bg-amber-50 p-5 text-amber-900">
-            <h2 className="font-semibold">Drupal 11 backend not reachable</h2>
-            <p className="mt-1 text-sm">{fetchError}</p>
-          </section>
-        ) : !school ? (
-          <section className="rounded-lg border border-zinc-200 p-6">
-            <h2 className="text-lg font-semibold">
-              No school configured for subdomain &ldquo;{subdomain}&rdquo;
-            </h2>
-            <p className="mt-2 text-sm text-zinc-600">
-              Add a term in Drupal&apos;s <strong>Schools</strong> vocabulary
-              with <code>field_subdomain = {subdomain}</code>.
-            </p>
-          </section>
-        ) : (
-          <div className="grid gap-10 md:grid-cols-3">
-            <section className="md:col-span-2">
-              <h2
-                className="mb-4 border-b-2 pb-2 text-xl font-semibold"
-                style={{ borderColor: "var(--school-secondary)" }}
-              >
-                School News &amp; Announcements
-              </h2>
-              {articles.length === 0 ? (
-                <p className="text-sm text-zinc-500">
-                  No articles published for {school.name} yet.
-                </p>
-              ) : (
-                <div className="grid gap-4">
-                  {articles.map((node) => (
-                    <article
-                      key={node.id}
-                      className="rounded-lg border border-zinc-200 p-5 transition hover:border-zinc-400"
-                    >
-                      <h3 className="text-lg font-semibold">
-                        <Link
-                          href={
-                            node.path?.alias ??
-                            `/node/${node.drupal_internal__nid}`
-                          }
-                          className="hover:underline"
-                          style={{ color: "var(--school-primary)" }}
-                        >
-                          {node.title}
-                        </Link>
-                      </h3>
-                      {node.body?.processed && (
-                        <div
-                          className="mt-2 text-sm text-zinc-600"
-                          dangerouslySetInnerHTML={{
-                            __html: node.body.processed,
-                          }}
-                        />
-                      )}
-                    </article>
-                  ))}
-                </div>
+      {/* USWDS Hero */}
+      {school && (
+        <section className="school-hero" aria-label="School introduction">
+          <div className="grid-container">
+            <div className="school-hero__callout">
+              <h1 className="usa-hero__heading margin-top-0">
+                {school.name}
+              </h1>
+              {school.tagline && (
+                <p className="font-sans-md margin-bottom-2">{school.tagline}</p>
               )}
-            </section>
+              <div className="font-sans-xs">
+                {school.address && <span>{school.address}</span>}
+                {school.address && school.phone && <span> • </span>}
+                {school.phone && <span>{school.phone}</span>}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
-            <aside className="space-y-6">
-              <div className="rounded-lg border border-zinc-200 p-5">
-                <h2 className="mb-3 text-base font-semibold">School Pages</h2>
-                {pages.length === 0 ? (
-                  <p className="text-sm text-zinc-500">No pages yet.</p>
+      {/* Main Content */}
+      <main id="main-content" className="usa-section flex-1">
+        <div className="grid-container">
+          {fetchError ? (
+            <div className="usa-alert usa-alert--warning">
+              <div className="usa-alert__body">
+                <h2 className="usa-alert__heading">
+                  Drupal 11 backend not reachable
+                </h2>
+                <p className="usa-alert__text">{fetchError}</p>
+              </div>
+            </div>
+          ) : !school ? (
+            <div className="usa-alert usa-alert--info">
+              <div className="usa-alert__body">
+                <h2 className="usa-alert__heading">
+                  No school configured for acronym &ldquo;{subdomain.toUpperCase()}&rdquo;
+                </h2>
+                <p className="usa-alert__text">
+                  Create a term in Drupal&apos;s <strong>Schools</strong>{" "}
+                  vocabulary with <code>field_subdomain = {subdomain}</code>.
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="grid-row grid-gap">
+              <div className="tablet:grid-col-8">
+                <h2 className="school-section-heading">
+                  School News &amp; Announcements
+                </h2>
+                {articles.length === 0 ? (
+                  <p>No articles published for {school.name} yet.</p>
                 ) : (
-                  <ul className="space-y-2 text-sm">
-                    {pages.map((node) => (
-                      <li key={node.id}>
-                        <Link
-                          href={
-                            node.path?.alias ??
-                            `/node/${node.drupal_internal__nid}`
-                          }
-                          className="font-medium hover:underline"
-                          style={{ color: "var(--school-primary)" }}
-                        >
-                          {node.title} →
-                        </Link>
+                  <ul className="usa-card-group">
+                    {articles.map((node) => (
+                      <li key={node.id} className="usa-card tablet:grid-col-12">
+                        <div className="usa-card__container">
+                          <div className="usa-card__header">
+                            <h3 className="usa-card__heading">
+                              <Link
+                                href={
+                                  node.path?.alias ??
+                                  `/node/${node.drupal_internal__nid}`
+                                }
+                                className="school-link text-no-underline"
+                              >
+                                {node.title}
+                              </Link>
+                            </h3>
+                          </div>
+                          {node.body?.processed && (
+                            <div
+                              className="usa-card__body"
+                              dangerouslySetInnerHTML={{
+                                __html: node.body.processed,
+                              }}
+                            />
+                          )}
+                          <div className="usa-card__footer">
+                            <Link
+                              href={
+                                node.path?.alias ??
+                                `/node/${node.drupal_internal__nid}`
+                              }
+                              className="usa-button school-btn-primary"
+                            >
+                              Read more
+                            </Link>
+                          </div>
+                        </div>
                       </li>
                     ))}
                   </ul>
                 )}
               </div>
 
-              <div className="rounded-lg border border-zinc-200 p-5 text-sm text-zinc-600">
-                <h2 className="mb-2 text-base font-semibold text-zinc-900">
-                  Contact
-                </h2>
-                {school.address && <p>{school.address}</p>}
-                {school.phone && <p className="mt-1">{school.phone}</p>}
-              </div>
-            </aside>
-          </div>
-        )}
+              <aside className="tablet:grid-col-4">
+                <div className="usa-summary-box">
+                  <div className="usa-summary-box__body">
+                    <h2 className="usa-summary-box__heading">School Pages</h2>
+                    <div className="usa-summary-box__text">
+                      {pages.length === 0 ? (
+                        <p>No pages published yet.</p>
+                      ) : (
+                        <ul className="usa-list">
+                          {pages.map((node) => (
+                            <li key={node.id}>
+                              <Link
+                                href={
+                                  node.path?.alias ??
+                                  `/node/${node.drupal_internal__nid}`
+                                }
+                                className="school-link"
+                              >
+                                {node.title}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          )}
+        </div>
       </main>
+
+      {/* USWDS Identifier Footer */}
+      <div className="usa-identifier school-identifier">
+        <section
+          className="usa-identifier__section usa-identifier__section--masthead"
+          aria-label="School identifier"
+        >
+          <div className="usa-identifier__container">
+            <div className="usa-identifier__identity">
+              <p className="usa-identifier__identity-domain">
+                {subdomain.toLowerCase()}.bieschool.website
+              </p>
+              <p className="usa-identifier__identity-disclaimer">
+                {school?.name ?? "BIE School"} • Powered by Drupal 11 &amp; Next.js USWDS
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

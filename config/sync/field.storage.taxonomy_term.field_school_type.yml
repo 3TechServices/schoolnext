@@ -1,0 +1,27 @@
+uuid: 5a568f7e-4c22-409e-ae51-3e1d6189ae37
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - taxonomy
+id: taxonomy_term.field_school_type
+field_name: field_school_type
+entity_type: taxonomy_term
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: bos
+      label: 'BOS - Bureau Operated School (3-letter)'
+    -
+      value: tcs
+      label: 'TCS - Tribally Controlled School (4-letter)'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

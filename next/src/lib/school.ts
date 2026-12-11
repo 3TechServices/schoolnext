@@ -5,6 +5,8 @@ export interface SchoolConfig {
   id: string;
   name: string;
   subdomain: string;
+  schoolType: "bos" | "tcs" | "";
+  schoolTypeLabel: string;
   primaryColor: string;
   secondaryColor: string;
   tagline: string;
@@ -16,6 +18,7 @@ export interface SchoolConfig {
 
 interface SchoolTerm extends DrupalTaxonomyTerm {
   field_subdomain?: string;
+  field_school_type?: string;
   field_primary_color?: string;
   field_secondary_color?: string;
   field_tagline?: string;
@@ -28,6 +31,12 @@ interface SchoolTerm extends DrupalTaxonomyTerm {
   };
 }
 
+function getSchoolTypeLabel(type?: string): string {
+  if (type === "bos") return "BOS — Bureau Operated School";
+  if (type === "tcs") return "TCS — Tribally Controlled School";
+  return "BIE School";
+}
+
 function mapSchoolTerm(term: SchoolTerm): SchoolConfig {
   const relLogo = term.field_logo?.uri?.url;
   const logoUrl = relLogo
@@ -36,10 +45,17 @@ function mapSchoolTerm(term: SchoolTerm): SchoolConfig {
       : `${drupalBaseUrl}${relLogo}`
     : null;
 
+  const schoolType =
+    term.field_school_type === "bos" || term.field_school_type === "tcs"
+      ? term.field_school_type
+      : "";
+
   return {
     id: term.id,
     name: term.name,
-    subdomain: term.field_subdomain ?? "school1",
+    subdomain: term.field_subdomain ?? "lvn",
+    schoolType,
+    schoolTypeLabel: getSchoolTypeLabel(schoolType),
     primaryColor: term.field_primary_color ?? "#0f766e",
     secondaryColor: term.field_secondary_color ?? "#d97706",
     tagline: term.field_tagline ?? "",
@@ -58,7 +74,7 @@ export function resolveSubdomain(
     return querySchool.toLowerCase();
   }
   if (!hostHeader) {
-    return "school1";
+    return "lvn";
   }
   const hostname = hostHeader.split(":")[0].toLowerCase();
   if (
@@ -68,13 +84,13 @@ export function resolveSubdomain(
     hostname === "bieschool.website" ||
     hostname === "www.bieschool.website"
   ) {
-    return "school1";
+    return "lvn";
   }
   const parts = hostname.split(".");
   if (parts.length >= 3) {
     return parts[0];
   }
-  return "school1";
+  return "lvn";
 }
 
 export async function getSchoolBySubdomain(
