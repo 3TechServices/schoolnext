@@ -15,4 +15,4 @@ deployment:
     - cd $DEPLOYPATH && ./vendor/bin/drush updb -y
     - test -d $DEPLOYPATH/config/sync && cd $DEPLOYPATH && ./vendor/bin/drush cim -y || true
     - cd $DEPLOYPATH && ./vendor/bin/drush cr
-    - test -f /home/fermpgjg/nodevenv/bieschool.website/next/22/bin/activate && source /home/fermpgjg/nodevenv/bieschool.website/next/22/bin/activate && cd $DEPLOYPATH/next && npm ci && npm run build && mkdir -p tmp && touch tmp/restart.txt || true
+    - test -f /home/fermpgjg/nodevenv/bieschool.website/next/22/bin/activate && source /home/fermpgjg/nodevenv/bieschool.website/next/22/bin/activate && cd $DEPLOYPATH/next && npm ci --include=dev && npm run build && mkdir -p tmp && touch tmp/restart.txt || true
