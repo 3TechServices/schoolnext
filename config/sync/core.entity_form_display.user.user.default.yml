@@ -21,10 +21,14 @@ content:
     weight: -10
     region: content
   field_school:
-    type: options_select
-    weight: 5
+    type: entity_reference_autocomplete
+    weight: 1
     region: content
-    settings: {  }
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: 'Type school acronym (e.g. LVN, TAKI) or name...'
     third_party_settings: {  }
   language:
     weight: 0

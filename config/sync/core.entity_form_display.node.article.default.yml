@@ -42,10 +42,14 @@ content:
       preview_image_style: thumbnail
     third_party_settings: {  }
   field_school:
-    type: options_select
+    type: entity_reference_autocomplete
     weight: 1
     region: content
-    settings: {  }
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: 'Type school acronym (e.g. LVN, TAKI) or name...'
     third_party_settings: {  }
   path:
     type: path
