@@ -1,0 +1,11 @@
+uuid: 1bb073cf-0be8-478e-ab07-5c36c6e6283c
+langcode: en
+status: true
+dependencies:
+  module:
+    - consumers
+id: consumer.token
+label: Token
+description: null
+targetEntityType: consumer
+cache: true

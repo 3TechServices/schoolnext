@@ -1,0 +1,21 @@
+uuid: ee2f7d95-da32-483f-a726-957f7bec77ba
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+id: taxonomy_term.field_primary_color
+field_name: field_primary_color
+entity_type: taxonomy_term
+type: string
+settings:
+  max_length: 16
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

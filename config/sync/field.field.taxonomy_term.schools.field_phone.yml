@@ -1,0 +1,19 @@
+uuid: 9d1f98f7-2624-4971-afb3-caad42572464
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_phone
+    - taxonomy.vocabulary.schools
+id: taxonomy_term.schools.field_phone
+field_name: field_phone
+entity_type: taxonomy_term
+bundle: schools
+label: Phone
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

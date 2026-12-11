@@ -1,0 +1,11 @@
+uuid: 65e75c0b-ec56-4cb6-9826-699d7e5c6362
+langcode: en
+status: true
+dependencies: {  }
+id: schoolnext
+label: 'SchoolNext Local'
+base_url: 'http://localhost:3000'
+preview_url: 'http://localhost:3000/api/preview'
+preview_secret: schoolnext-local-preview-secret
+revalidate_url: 'http://localhost:3000/api/revalidate'
+revalidate_secret: schoolnext-local-revalidate-secret

@@ -1,0 +1,9 @@
+uuid: f7b99509-4abb-4c08-ad18-79c095f0aa39
+langcode: en
+status: true
+dependencies: {  }
+name: Schools
+vid: schools
+description: 'Multi-tenant school sites (subdomain, branding colors, logo).'
+weight: 0
+new_revision: false

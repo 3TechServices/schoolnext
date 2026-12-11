@@ -910,7 +910,7 @@ $databases['default']['default'] = array (
   'namespace' => 'Drupal\\sqlite\\Driver\\Database\\sqlite',
   'autoload' => 'core/modules/sqlite/src/Driver/Database/sqlite/',
 );
-$settings['config_sync_directory'] = 'sites/default/files/config_kWLhJxca9wrcZ3at3FcpX9jET7yGNAKv665KGV_8-Hj0SjcXiHwMXTgTpRrXGvUDLbkQmmXhPw/sync';
+$settings['config_sync_directory'] = '../config/sync';
 
 // Suppress PHP 8.4 deprecation notices from contrib modules in JSON:API output.
 error_reporting(E_ALL & ~E_DEPRECATED);

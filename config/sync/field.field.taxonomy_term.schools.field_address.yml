@@ -1,0 +1,19 @@
+uuid: 0e564f7d-2be2-4a5d-9b62-8f10e2252e40
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_address
+    - taxonomy.vocabulary.schools
+id: taxonomy_term.schools.field_address
+field_name: field_address
+entity_type: taxonomy_term
+bundle: schools
+label: Address
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

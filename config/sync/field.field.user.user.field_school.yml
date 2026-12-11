@@ -1,0 +1,25 @@
+uuid: e2ec717f-282d-4b74-9a77-8a8816e28d90
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_school
+    - taxonomy.vocabulary.schools
+  module:
+    - user
+id: user.user.field_school
+field_name: field_school
+entity_type: user
+bundle: user
+label: 'Assigned School'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      schools: schools
+field_type: entity_reference
