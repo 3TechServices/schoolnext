@@ -54,6 +54,7 @@ jobs:
             chmod -R 755 $DEPLOYPATH/vendor/bin $DEPLOYPATH/vendor/drush 2>/dev/null || true
             rm -rf $DEPLOYPATH/web/sites/default/files/php/twig/* 2>/dev/null || true
             ./vendor/bin/drush updb -y
+            ./vendor/bin/drush cr
             test -d $DEPLOYPATH/config/sync && ./vendor/bin/drush cim -y || true
             ./vendor/bin/drush cr
 
