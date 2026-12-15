@@ -55,7 +55,9 @@ jobs:
             rm -rf $DEPLOYPATH/web/sites/default/files/php/twig/* 2>/dev/null || true
             ./vendor/bin/drush updb -y
             ./vendor/bin/drush cr
-            test -d $DEPLOYPATH/config/sync && ./vendor/bin/drush cim -y || true
+            if [ -d "$DEPLOYPATH/config/sync" ]; then
+              ./vendor/bin/drush cim -y
+            fi
             ./vendor/bin/drush cr
 
             echo "=== 4. Building Next.js & Restarting Passenger ==="
