@@ -1,4 +1,5 @@
-// Custom USWDS School Theme (Sass)
+// Shared USWDS School Theme (Sass)
+// One stylesheet serves all 76-150 BOS & TCS schools.
 // Per-school colors are injected at runtime via CSS custom properties:
 //   --school-primary
 //   --school-secondary
@@ -6,8 +7,8 @@
 $theme-radius-md: 0.5rem;
 
 .school-theme {
-  --school-primary: #0f766e;
-  --school-secondary: #d97706;
+  --school-primary: #1B2B85;
+  --school-secondary: #A9AEB1;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -15,7 +16,7 @@ $theme-radius-md: 0.5rem;
   color: #1b1b1b;
 
   .school-poc-bar {
-    background-color: #162e51;
+    background-color: #111827;
     color: #dfe1e2;
     font-size: 0.75rem;
     padding: 0.5rem 1rem;
@@ -28,7 +29,8 @@ $theme-radius-md: 0.5rem;
       background-color: rgba(255, 255, 255, 0.12);
 
       &.is-active {
-        background-color: var(--school-secondary);
+        background-color: var(--school-primary);
+        border: 1px solid var(--school-secondary);
         color: #ffffff;
         font-weight: 700;
       }
@@ -49,14 +51,41 @@ $theme-radius-md: 0.5rem;
       text-decoration: none;
     }
 
+    .school-nav {
+      background-color: rgba(0, 0, 0, 0.18);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+
+      &__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0.65rem 0;
+      }
+
+      &__link {
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-decoration: none;
+        padding-bottom: 0.2rem;
+        border-bottom: 2px solid transparent;
+
+        &:hover {
+          border-bottom-color: var(--school-secondary);
+        }
+      }
+    }
+
     .school-acronym-badge {
       display: inline-block;
       background-color: var(--school-secondary);
-      color: #ffffff;
-      font-size: 0.75rem;
-      font-weight: 700;
+      color: #111827;
+      font-size: 0.72rem;
+      font-weight: 800;
       letter-spacing: 0.06em;
-      padding: 0.2rem 0.55rem;
+      padding: 0.15rem 0.5rem;
       border-radius: 0.25rem;
       text-transform: uppercase;
     }
@@ -69,14 +98,36 @@ $theme-radius-md: 0.5rem;
       #1b1b1b 100%
     );
     color: #ffffff;
-    padding: 3rem 0;
+    padding: 3.25rem 0;
 
     &__callout {
       background-color: rgba(0, 0, 0, 0.35);
-      border-left: 4px solid var(--school-secondary);
-      padding: 1.5rem;
+      border-left: 5px solid var(--school-secondary);
+      padding: 1.75rem;
       border-radius: $theme-radius-md;
-      max-width: 44rem;
+      max-width: 46rem;
+    }
+  }
+
+  .school-resources {
+    background-color: var(--school-primary);
+    color: #ffffff;
+    padding: 2.5rem 0;
+    border-top: 4px solid var(--school-secondary);
+    border-bottom: 4px solid var(--school-secondary);
+
+    &__card {
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: $theme-radius-md;
+      padding: 1.25rem;
+      color: #ffffff;
+      height: 100%;
+
+      h3 {
+        margin-top: 0;
+        color: #ffffff;
+      }
     }
   }
 
@@ -97,7 +148,7 @@ $theme-radius-md: 0.5rem;
     font-weight: 700;
 
     &:hover {
-      color: var(--school-secondary);
+      opacity: 0.85;
     }
   }
 
@@ -106,7 +157,7 @@ $theme-radius-md: 0.5rem;
     color: #ffffff;
 
     &:hover {
-      background-color: var(--school-secondary);
+      opacity: 0.9;
     }
   }
 

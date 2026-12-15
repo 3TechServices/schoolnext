@@ -11,6 +11,33 @@ import {
 
 export const dynamic = "force-dynamic";
 
+const NAV_ITEMS = [
+  "Our School",
+  "Enroll",
+  "Student Life",
+  "Services",
+  "Athletics",
+];
+
+const RESOURCES = [
+  {
+    title: "NASIS Parent Portal",
+    description: "Check student grades, attendance, and schedules.",
+  },
+  {
+    title: "School Calendar",
+    description: "View upcoming academic dates, breaks, and events.",
+  },
+  {
+    title: "Breakfast & Lunch Menu",
+    description: "Monthly nutrition and cafeteria meal schedules.",
+  },
+  {
+    title: "Staff Directory",
+    description: "Contact teachers, counselors, and school leadership.",
+  },
+];
+
 export default async function HomePage({
   searchParams,
 }: {
@@ -58,8 +85,8 @@ export default async function HomePage({
       err instanceof Error ? err.message : "Unable to connect to Drupal 11.";
   }
 
-  const primary = school?.primaryColor ?? "#0f766e";
-  const secondary = school?.secondaryColor ?? "#d97706";
+  const primary = school?.primaryColor ?? "#1B2B85";
+  const secondary = school?.secondaryColor ?? "#A9AEB1";
 
   return (
     <div
@@ -107,9 +134,9 @@ export default async function HomePage({
         </div>
       </div>
 
-      {/* USWDS School Header */}
+      {/* USWDS School Header + Primary Navigation */}
       <header className="usa-header usa-header--basic school-header">
-        <div className="usa-nav-container padding-y-2">
+        <div className="usa-nav-container padding-top-2 padding-bottom-1">
           <div className="display-flex flex-align-center flex-justify">
             <div className="display-flex flex-align-center">
               {school?.logoUrl && (
@@ -132,7 +159,9 @@ export default async function HomePage({
                   )}
                 </div>
                 <em className="usa-logo__text">
-                  <Link href="/">{school?.name ?? `Unknown School (${subdomain.toUpperCase()})`}</Link>
+                  <Link href="/">
+                    {school?.name ?? `Unknown School (${subdomain.toUpperCase()})`}
+                  </Link>
                 </em>
               </div>
             </div>
@@ -141,6 +170,20 @@ export default async function HomePage({
             )}
           </div>
         </div>
+
+        <nav className="school-nav" aria-label="Primary navigation">
+          <div className="usa-nav-container">
+            <ul className="school-nav__list">
+              {NAV_ITEMS.map((item) => (
+                <li key={item}>
+                  <a href="#news" className="school-nav__link">
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
       </header>
 
       {/* USWDS Hero */}
@@ -164,8 +207,34 @@ export default async function HomePage({
         </section>
       )}
 
-      {/* Main Content */}
-      <main id="main-content" className="usa-section flex-1">
+      {/* Resources Band (matching taki.bie.edu / lvn.bie.edu) */}
+      {school && (
+        <section className="school-resources" aria-label="Resources">
+          <div className="grid-container">
+            <h2 className="text-center margin-top-0 margin-bottom-3 text-white">
+              Resources
+            </h2>
+            <div className="grid-row grid-gap">
+              {RESOURCES.map((res) => (
+                <div
+                  key={res.title}
+                  className="tablet:grid-col-3 margin-bottom-2 tablet:margin-bottom-0"
+                >
+                  <div className="school-resources__card">
+                    <h3 className="font-sans-md">{res.title}</h3>
+                    <p className="font-sans-xs margin-bottom-0">
+                      {res.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Main Content: News & School Pages */}
+      <main id="news" className="usa-section flex-1">
         <div className="grid-container">
           {fetchError ? (
             <div className="usa-alert usa-alert--warning">
@@ -191,11 +260,9 @@ export default async function HomePage({
           ) : (
             <div className="grid-row grid-gap">
               <div className="tablet:grid-col-8">
-                <h2 className="school-section-heading">
-                  School News &amp; Announcements
-                </h2>
+                <h2 className="school-section-heading">News</h2>
                 {articles.length === 0 ? (
-                  <p>No articles published for {school.name} yet.</p>
+                  <p>No news published for {school.name} yet.</p>
                 ) : (
                   <ul className="usa-card-group">
                     {articles.map((node) => (
