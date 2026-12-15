@@ -101,7 +101,7 @@ $theme-radius-md: 0.5rem;
     padding: 3.25rem 0;
 
     &__callout {
-      background-color: rgba(0, 0, 0, 0.35);
+      background-color: color-mix(in srgb, var(--school-primary) 80%, transparent);
       border-left: 5px solid var(--school-secondary);
       padding: 1.75rem;
       border-radius: $theme-radius-md;
