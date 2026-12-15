@@ -43,6 +43,8 @@ jobs:
               --exclude='next/.env*.local' \
               --exclude='next/tmp' \
               ./ $DEPLOYPATH/
+            /bin/rsync -a --delete --chmod=D755,F644 ./config/sync/ $DEPLOYPATH/config/sync/
+            rm -f $DEPLOYPATH/web/themes/custom/bie_uswds/config/install/uswds_base_subtheme.settings.yml
 
             chmod 755 $DEPLOYPATH
             find $DEPLOYPATH -maxdepth 3 -type d -exec chmod 755 {} +
