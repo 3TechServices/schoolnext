@@ -1,0 +1,22 @@
+uuid: 6d002947-cf76-4580-a004-09f86c546e94
+langcode: en
+status: true
+dependencies:
+  theme:
+    - bie_uswds
+_core:
+  default_config_hash: bsdSeGxcG0FigCPvmFLdKmK_F62qf4FIzah5acf3Mvo
+id: bie_uswds_local_tasks
+theme: bie_uswds
+region: content
+weight: 20
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Tabs
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

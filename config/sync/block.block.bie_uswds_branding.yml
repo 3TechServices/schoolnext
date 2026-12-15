@@ -1,0 +1,25 @@
+uuid: c0b25d85-1209-4292-ace2-74bec5a019e8
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - bie_uswds
+_core:
+  default_config_hash: RaKEuzrirPi6p9oIQz6g2tJDKGwHnWcQVD45fwMfpxA
+id: bie_uswds_branding
+theme: bie_uswds
+region: header
+weight: 0
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: true
+  use_site_slogan: false
+visibility: {  }

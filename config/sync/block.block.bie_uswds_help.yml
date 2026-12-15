@@ -1,0 +1,22 @@
+uuid: 8c9d1a37-efc7-4aa9-9d15-ce06fee3eddb
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - bie_uswds
+_core:
+  default_config_hash: i2Sy2zvyOCmncN7dC4Jvj1vZVhkJ0RSK3GknJluMez8
+id: bie_uswds_help
+theme: bie_uswds
+region: help
+weight: -30
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

@@ -54,4 +54,6 @@ module:
 theme:
   olivero: 0
   claro: 0
+  uswds_base: 0
+  bie_uswds: 0
 profile: standard

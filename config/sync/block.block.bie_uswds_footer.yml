@@ -1,0 +1,27 @@
+uuid: 1ce4c8fc-3300-4547-881c-97662a2d15a7
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.footer
+  module:
+    - system
+  theme:
+    - bie_uswds
+_core:
+  default_config_hash: Q07Q1YiGtyXpbzlwgXq9o37lZI1BF3qE8GeYlHPs9co
+id: bie_uswds_footer
+theme: bie_uswds
+region: footer_menu
+weight: 0
+provider: null
+plugin: 'system_menu_block:footer'
+settings:
+  id: 'system_menu_block:footer'
+  label: 'Footer menu'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility: {  }

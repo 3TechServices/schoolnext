@@ -1,0 +1,27 @@
+uuid: ed1f0b1d-e448-411e-b43c-4b4b80e38ccc
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.account
+  module:
+    - system
+  theme:
+    - bie_uswds
+_core:
+  default_config_hash: xjbyJDpBS6tK-fHnr_DsobdKZKtTTdaxF9jh9vTxzl0
+id: bie_uswds_account_menu
+theme: bie_uswds
+region: secondary_menu
+weight: 0
+provider: null
+plugin: 'system_menu_block:account'
+settings:
+  id: 'system_menu_block:account'
+  label: 'User account menu'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

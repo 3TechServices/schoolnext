@@ -1,0 +1,19 @@
+{
+  "name": "bie_uswds",
+  "version": "1.0.0",
+  "description": "INTRODUCTION ------------ This sub-theme requires compiling of the USWDS CSS and also the assets folder for JavaScript.",
+  "main": "gulpfile.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@uswds/compile": "^1.3.2"
+  },
+  "dependencies": {
+    "@uswds/uswds": "^3.14.0"
+  }
+}

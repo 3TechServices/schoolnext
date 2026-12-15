@@ -1,0 +1,22 @@
+uuid: 2742c7bf-62f9-4430-94a6-df2b6275c9f4
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - bie_uswds
+_core:
+  default_config_hash: BIMDwaXfmLDgt9IPgQ103uW96WMu8DTH_5QxeNInaXc
+id: bie_uswds_content
+theme: bie_uswds
+region: content
+weight: 30
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

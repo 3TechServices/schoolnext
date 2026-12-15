@@ -1,0 +1,20 @@
+uuid: 38e631ad-fc57-43a4-882c-929baaaa59db
+langcode: en
+status: true
+dependencies:
+  theme:
+    - bie_uswds
+_core:
+  default_config_hash: oWQzsnlHSvBhvGXrfH7eA0cJSLURhwnXflfsiWKUwEY
+id: bie_uswds_local_actions
+theme: bie_uswds
+region: content
+weight: 10
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }

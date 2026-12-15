@@ -1,0 +1,22 @@
+uuid: 7a9da514-9a13-4433-afb8-55506c19f6b0
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - bie_uswds
+_core:
+  default_config_hash: zPUlr_Mp1iAJ1exhGm_rxIlzsN2FmRpSoNqfOkdZzlU
+id: bie_uswds_breadcrumbs
+theme: bie_uswds
+region: breadcrumb
+weight: -100
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: '0'
+  provider: system
+visibility: {  }

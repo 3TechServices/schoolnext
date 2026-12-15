@@ -1,0 +1,22 @@
+uuid: 54abaf11-93bb-4436-9070-f3c8a3b45b4c
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - bie_uswds
+_core:
+  default_config_hash: L5So62mXR3aJdyItkdn1f7MqX3DORgdtYRrQ3lIOhKg
+id: bie_uswds_messages
+theme: bie_uswds
+region: highlighted
+weight: -50
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Status messages'
+  label_display: '0'
+  provider: system
+visibility: {  }

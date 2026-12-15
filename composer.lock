@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "74b5951c329c1ce5a425fc31f07fa0dc",
+    "content-hash": "23b266c149a9b02316904b23f9d4c0dd",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -2095,6 +2095,51 @@
                 "source": "https://git.drupalcode.org/project/token"
             },
             "published-time": "2026-10-30T10:26:03+00:00"
+        },
+        {
+            "name": "drupal/uswds_base",
+            "version": "3.12.1",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/uswds_base.git",
+                "reference": "3.12.1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/uswds_base-3.12.1.zip",
+                "reference": "3.12.1",
+                "shasum": "062c44e2ae0e55b52d851be3d1f69934ea09e532"
+            },
+            "require": {
+                "drupal/core": "^10 || ^11"
+            },
+            "type": "drupal-theme",
+            "extra": {
+                "drupal": {
+                    "version": "3.12.1",
+                    "datestamp": "1778701436",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "mferanda",
+                    "homepage": "https://www.drupal.org/user/3541484"
+                }
+            ],
+            "description": "Drupal USWDS Base Theme - The U.S. Web Design System provides design guidelines and code to help you quickly create trustworthy, accessible, and consistent digital government services.",
+            "homepage": "https://www.drupal.org/project/uswds_base",
+            "support": {
+                "source": "https://git.drupalcode.org/project/uswds_base"
+            },
+            "published-time": "2026-05-13T19:43:36+00:00"
         },
         {
             "name": "drush/drush",
