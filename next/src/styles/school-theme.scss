@@ -5,15 +5,29 @@
 //   --school-secondary
 
 $theme-radius-md: 0.5rem;
+$theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
 
 .school-theme {
   --school-primary: #1B2B85;
   --school-secondary: #A9AEB1;
+  --school-primary-dark: color-mix(in srgb, var(--school-primary) 78%, black);
+  --school-primary-tint: color-mix(in srgb, var(--school-primary) 10%, white);
+
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: #ffffff;
+  background-color: #f6f6f2; // USWDS gray-warm-3
   color: #1b1b1b;
+  font-family: "Public Sans Web", "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+
+  // Widescreen container widths matching sharpie.scss
+  .usa-banner__inner,
+  .usa-nav-container,
+  .grid-container,
+  .usa-identifier__container {
+    max-width: $theme-widescreen-max;
+  }
 
   .school-poc-bar {
     background-color: #111827;
@@ -52,7 +66,7 @@ $theme-radius-md: 0.5rem;
     }
 
     .school-nav {
-      background-color: rgba(0, 0, 0, 0.18);
+      background-color: var(--school-primary-dark);
       border-top: 1px solid rgba(255, 255, 255, 0.18);
 
       &__list {
@@ -141,14 +155,21 @@ $theme-radius-md: 0.5rem;
   .usa-card__container {
     border-radius: $theme-radius-md;
     border-top: 4px solid var(--school-primary);
+    background-color: #ffffff;
+  }
+
+  .usa-summary-box {
+    background-color: var(--school-primary-tint);
+    border-color: var(--school-secondary);
   }
 
   .school-link {
     color: var(--school-primary);
     font-weight: 700;
 
-    &:hover {
-      opacity: 0.85;
+    &:hover,
+    &:visited {
+      color: var(--school-primary-dark);
     }
   }
 
@@ -157,7 +178,7 @@ $theme-radius-md: 0.5rem;
     color: #ffffff;
 
     &:hover {
-      opacity: 0.9;
+      background-color: var(--school-primary-dark);
     }
   }
 
