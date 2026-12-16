@@ -147,6 +147,12 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
         font-weight: 600;
       }
     }
+
+    @media (min-width: 64em) {
+      .usa-nav__secondary {
+        bottom: 5rem;
+      }
+    }
   }
 
   .school-hero {
