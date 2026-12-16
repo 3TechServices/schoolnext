@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { DrupalNode } from "next-drupal";
+import { GovBanner } from "@/components/GovBanner";
 import { drupal } from "@/lib/drupal";
 import { getSchoolBySubdomain, resolveSubdomain } from "@/lib/school";
 
@@ -61,19 +62,7 @@ export default async function DrupalSlugPage({
         } as React.CSSProperties
       }
     >
-      {showFederalBranding && (
-        <section className="usa-banner" aria-label="Official BIE school website">
-          <div className="usa-banner__header">
-            <div className="usa-banner__inner">
-              <div className="grid-col-fill tablet:grid-col-auto">
-                <p className="usa-banner__header-text">
-                  An official website of the United States government (USWDS)
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
+      {showFederalBranding && <GovBanner />}
       <header className="usa-header usa-header--basic school-header">
         <div className="usa-nav-container padding-y-2 display-flex flex-align-center flex-justify">
           <div className="usa-logo margin-0">

@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import Link from "next/link";
 import type { DrupalNode } from "next-drupal";
+import { GovBanner } from "@/components/GovBanner";
 import { drupal, drupalBaseUrl } from "@/lib/drupal";
 import {
   getAllSchools,
@@ -100,19 +101,7 @@ export default async function HomePage({
       }
     >
       {/* USWDS Official Government / BIE Banner (BOS schools only) */}
-      {showFederalBranding && (
-        <section className="usa-banner" aria-label="Official BIE school website">
-          <div className="usa-banner__header">
-            <div className="usa-banner__inner">
-              <div className="grid-col-fill tablet:grid-col-auto">
-                <p className="usa-banner__header-text">
-                  An official website of the United States government (USWDS)
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
+      {showFederalBranding && <GovBanner />}
 
       {/* Developer School Switcher Bar */}
       <div className="school-poc-bar">
