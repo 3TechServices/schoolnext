@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { DrupalNode } from "next-drupal";
 import { GovBanner } from "@/components/GovBanner";
-import { drupal } from "@/lib/drupal";
+import { SchoolHeader } from "@/components/SchoolHeader";
+import { drupal, drupalBaseUrl } from "@/lib/drupal";
 import { getSchoolBySubdomain, resolveSubdomain } from "@/lib/school";
 
 export const dynamic = "force-dynamic";
@@ -63,18 +64,11 @@ export default async function DrupalSlugPage({
       }
     >
       {showFederalBranding && <GovBanner />}
-      <header className="usa-header usa-header--basic school-header">
-        <div className="usa-nav-container padding-y-2 display-flex flex-align-center flex-justify">
-          <div className="usa-logo margin-0">
-            <em className="usa-logo__text">
-              <Link href="/">{school?.name ?? "SchoolNext"}</Link>
-            </em>
-          </div>
-          {school?.grades && (
-            <span className="usa-tag bg-white text-ink">{school.grades}</span>
-          )}
-        </div>
-      </header>
+      <SchoolHeader
+        school={school}
+        subdomain={subdomain}
+        drupalBaseUrl={drupalBaseUrl}
+      />
 
       <main className="usa-section flex-1">
         <div className="grid-container">

@@ -56,52 +56,96 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
   }
 
   .school-header {
-    background-color: var(--school-primary);
-    border-bottom: 5px solid var(--school-secondary);
-    color: #ffffff;
+    background-color: #ffffff;
+    border-bottom: 4px solid var(--school-primary);
+    color: #1b1b1b;
 
-    .usa-logo__text a {
-      color: #ffffff;
-      text-decoration: none;
+    &__navbar {
+      max-width: $theme-widescreen-max;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      min-height: 5.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .school-nav {
-      background-color: var(--school-primary-dark);
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    &__branding {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 0;
+      max-width: 100%;
+    }
 
-      &__list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.25rem 1.5rem;
-        list-style: none;
-        margin: 0;
-        padding: 0.65rem 0;
-      }
+    &__logo-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
 
-      &__link {
-        color: #ffffff;
-        font-weight: 700;
-        font-size: 0.95rem;
+    &__logo-img {
+      max-width: 120px;
+      max-height: 120px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    &__name-slogan {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    &__title {
+      font-family: var(--font-merriweather), "Merriweather", Georgia, serif;
+      font-size: clamp(1.35rem, 2.4vw, 2rem);
+      line-height: 1.15;
+      font-weight: 700;
+      font-style: normal;
+      margin: 0;
+
+      a {
+        color: var(--school-primary);
         text-decoration: none;
-        padding-bottom: 0.2rem;
-        border-bottom: 2px solid transparent;
 
         &:hover {
-          border-bottom-color: var(--school-secondary);
+          color: var(--school-primary-dark);
         }
       }
     }
 
-    .school-acronym-badge {
-      display: inline-block;
-      background-color: var(--school-secondary);
-      color: #111827;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 0.15rem 0.5rem;
-      border-radius: 0.25rem;
-      text-transform: uppercase;
+    &__tagline {
+      margin-top: 0.25rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--school-primary);
+    }
+
+    &__nav {
+      border-top: 1px solid #dfe1e2;
+      background-color: #ffffff;
+
+      .usa-nav__inner {
+        max-width: $theme-widescreen-max;
+      }
+
+      .usa-nav__primary > .usa-nav__primary-item > a {
+        color: #1b1b1b;
+        font-weight: 700;
+
+        &:hover {
+          color: var(--school-primary);
+        }
+      }
+    }
+
+    &__secondary {
+      .usa-nav__secondary-links a {
+        color: var(--school-primary);
+        font-weight: 600;
+      }
     }
   }
 

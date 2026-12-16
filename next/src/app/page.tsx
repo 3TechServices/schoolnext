@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import type { DrupalNode } from "next-drupal";
 import { GovBanner } from "@/components/GovBanner";
+import { SchoolHeader } from "@/components/SchoolHeader";
 import { drupal, drupalBaseUrl } from "@/lib/drupal";
 import {
   getAllSchools,
@@ -126,57 +127,12 @@ export default async function HomePage({
         </div>
       </div>
 
-      {/* USWDS School Header + Primary Navigation */}
-      <header className="usa-header usa-header--basic school-header">
-        <div className="usa-nav-container padding-top-2 padding-bottom-1">
-          <div className="display-flex flex-align-center flex-justify">
-            <div className="display-flex flex-align-center">
-              {school?.logoUrl && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={school.logoUrl}
-                  alt={`${school.name} logo`}
-                  className="height-8 width-8 radius-md margin-right-2 bg-white padding-05"
-                />
-              )}
-              <div className="usa-logo margin-0">
-                <div className="display-flex flex-align-center gap-1 margin-bottom-05">
-                  <span className="school-acronym-badge">
-                    {subdomain.toUpperCase()}
-                  </span>
-                  {school && (
-                    <span className="font-sans-3xs text-white">
-                      {school.schoolTypeLabel}
-                    </span>
-                  )}
-                </div>
-                <em className="usa-logo__text">
-                  <Link href="/">
-                    {school?.name ?? `Unknown School (${subdomain.toUpperCase()})`}
-                  </Link>
-                </em>
-              </div>
-            </div>
-            {school?.grades && (
-              <span className="usa-tag bg-white text-ink">{school.grades}</span>
-            )}
-          </div>
-        </div>
-
-        <nav className="school-nav" aria-label="Primary navigation">
-          <div className="usa-nav-container">
-            <ul className="school-nav__list">
-              {NAV_ITEMS.map((item) => (
-                <li key={item}>
-                  <a href="#news" className="school-nav__link">
-                    {item}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </nav>
-      </header>
+      {/* USWDS School Extended Header (matching sis.bie.edu) */}
+      <SchoolHeader
+        school={school}
+        subdomain={subdomain}
+        drupalBaseUrl={drupalBaseUrl}
+      />
 
       {/* USWDS Hero */}
       {school && (
