@@ -22,6 +22,19 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
+    ];
+  },
   webpack(config) {
     config.resolve.alias["@"] = path.resolve(process.cwd(), "src");
     return config;

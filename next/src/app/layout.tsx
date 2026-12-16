@@ -24,6 +24,10 @@ export const metadata: Metadata = {
   title: "SchoolNext | BIE Schools Platform",
   description:
     "Multi-tenant Headless Drupal 11 + Next.js USWDS platform for BIE schools",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
