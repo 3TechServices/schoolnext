@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { DrupalNode } from "next-drupal";
 import { GovBanner } from "@/components/GovBanner";
+import { SchoolFooter } from "@/components/SchoolFooter";
 import { SchoolHeader } from "@/components/SchoolHeader";
 import { drupal, drupalBaseUrl } from "@/lib/drupal";
 import { getSchoolBySubdomain, resolveSubdomain } from "@/lib/school";
@@ -90,44 +91,11 @@ export default async function DrupalSlugPage({
         </div>
       </main>
 
-      {showFederalBranding ? (
-        <div className="usa-identifier school-identifier">
-          <section
-            className="usa-identifier__section usa-identifier__section--masthead"
-            aria-label="School identifier"
-          >
-            <div className="usa-identifier__container">
-              <div className="usa-identifier__identity">
-                <p className="usa-identifier__identity-domain">
-                  {subdomain.toLowerCase()}.bieschool.website
-                </p>
-                <p className="usa-identifier__identity-disclaimer">
-                  An official website of the{" "}
-                  <a href="https://www.bie.edu">Bureau of Indian Education</a>{" "}
-                  and the{" "}
-                  <a href="https://www.doi.gov">
-                    U.S. Department of the Interior
-                  </a>
-                </p>
-              </div>
-            </div>
-          </section>
-        </div>
-      ) : (
-        <footer
-          className="padding-y-3 text-white"
-          style={{
-            marginTop: "auto",
-            backgroundColor: "var(--school-primary-dark)",
-            borderTop: "4px solid var(--school-secondary)",
-          }}
-        >
-          <div className="grid-container font-sans-xs">
-            <strong>{school?.name}</strong> • Tribally Controlled School (TCS) •{" "}
-            {subdomain.toLowerCase()}.bieschool.website
-          </div>
-        </footer>
-      )}
+      <SchoolFooter
+        school={school}
+        subdomain={subdomain}
+        drupalBaseUrl={drupalBaseUrl}
+      />
     </div>
   );
 }

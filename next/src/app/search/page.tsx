@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import type { DrupalNode } from "next-drupal";
 import { GovBanner } from "@/components/GovBanner";
+import { SchoolFooter } from "@/components/SchoolFooter";
 import { SchoolHeader } from "@/components/SchoolHeader";
 import { drupal, drupalBaseUrl } from "@/lib/drupal";
 import { getSchoolBySubdomain, resolveSubdomain } from "@/lib/school";
@@ -101,6 +102,11 @@ export default async function SearchPage({
           )}
         </div>
       </main>
+      <SchoolFooter
+        school={school}
+        subdomain={subdomain}
+        drupalBaseUrl={drupalBaseUrl}
+      />
     </div>
   );
 }

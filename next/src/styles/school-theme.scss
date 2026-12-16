@@ -255,8 +255,33 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
     }
   }
 
-  .school-identifier {
+  .school-footer {
     margin-top: auto;
+
+    .usa-footer__return-to-top a {
+      color: var(--school-primary);
+      font-weight: 700;
+    }
+
+    .usa-footer__primary-section {
+      background-color: var(--school-primary-tint);
+      border-top: 3px solid var(--school-secondary);
+    }
+
+    .usa-footer__primary-link {
+      color: var(--school-primary);
+    }
+
+    &__logo-img {
+      max-width: 80px;
+      max-height: 80px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+  }
+
+  .school-identifier {
     background-color: #162e51;
     color: #ffffff;
   }
