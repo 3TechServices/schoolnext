@@ -38,3 +38,22 @@ uswds_menu_bypass:
   sidebar_first: 0
   sidebar_second: 0
   footer_menu: 0
+uswds_identifier_enabled: true
+uswds_identifier_domain: bie.edu
+uswds_identifier_parent1_name: 'Bureau of Indian Education'
+uswds_identifier_parent1_url: 'https://www.bie.edu'
+uswds_identifier_parent1_logo: /themes/custom/bie_uswds/logo.png
+uswds_identifier_parent1_logo_alt: 'Bureau of Indian Education logo'
+uswds_identifier_parent2_name: 'U.S. Department of the Interior'
+uswds_identifier_parent2_url: 'https://www.doi.gov'
+uswds_identifier_parent2_logo: /themes/custom/bie_uswds/logo.png
+uswds_identifier_parent2_logo_alt: 'U.S. Department of the Interior logo'
+uswds_identifier_required_links: |-
+  About BIE|https://www.bie.edu/landing-page/about-us
+  Accessibility support|https://www.doi.gov/accessibility
+  FOIA requests|https://www.doi.gov/foia
+  No FEAR Act data|https://www.doi.gov/pmb/eeo/no-fear-act
+  Office of the Inspector General|https://www.doioig.gov
+  Performance reports|https://www.doi.gov/performance
+  Privacy policy|https://www.doi.gov/privacy
+uswds_identifier_usagov_enabled: true

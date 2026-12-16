@@ -1,0 +1,77 @@
+{% extends "@uswds_base/layout/page.html.twig" %}
+
+{% block footer %}
+  {{ parent() }}
+
+  {% if uswds_identifier_enabled %}
+    <div class="usa-identifier">
+      <section
+        class="usa-identifier__section usa-identifier__section--masthead"
+        aria-label="{{ 'Agency identifier,'|t }}"
+      >
+        <div class="usa-identifier__container">
+          {% if uswds_identifier_parents is not empty %}
+            <div class="usa-identifier__logos">
+              {% for parent in uswds_identifier_parents %}
+                {% if parent.logo %}
+                  <a href="{{ parent.url }}" class="usa-identifier__logo">
+                    <img
+                      class="usa-identifier__logo-img"
+                      src="{{ parent.logo }}"
+                      alt="{{ parent.alt }}"
+                    />
+                  </a>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+          <section
+            class="usa-identifier__identity"
+            aria-label="{{ 'Agency description,'|t }}"
+          >
+            <p class="usa-identifier__identity-domain">{{ uswds_identifier_domain }}</p>
+            {% if uswds_identifier_parents is not empty %}
+              <p class="usa-identifier__identity-disclaimer">
+                {{ 'An official website of the'|t }}
+                {% for parent in uswds_identifier_parents %}
+                  <a href="{{ parent.url }}">{{ parent.name }}</a>{% if not loop.last %} {{ 'and the'|t }} {% endif %}
+                {% endfor %}
+              </p>
+            {% endif %}
+          </section>
+        </div>
+      </section>
+
+      {% if uswds_identifier_links is not empty %}
+        <nav
+          class="usa-identifier__section usa-identifier__section--required-links"
+          aria-label="{{ 'Important links,'|t }}"
+        >
+          <div class="usa-identifier__container">
+            <ul class="usa-identifier__required-links-list">
+              {% for link in uswds_identifier_links %}
+                <li class="usa-identifier__required-links-item">
+                  <a href="{{ link.url }}" class="usa-identifier__required-link">{{ link.label }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </nav>
+      {% endif %}
+
+      {% if uswds_identifier_usagov_enabled %}
+        <section
+          class="usa-identifier__section usa-identifier__section--usagov"
+          aria-label="{{ 'U.S. government information and services,'|t }}"
+        >
+          <div class="usa-identifier__container">
+            <div class="usa-identifier__usagov-description">
+              {{ 'Looking for U.S. government information and services?'|t }}
+            </div>
+            <a href="https://www.usa.gov/" class="usa-link">{{ 'Visit USA.gov'|t }}</a>
+          </div>
+        </section>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}

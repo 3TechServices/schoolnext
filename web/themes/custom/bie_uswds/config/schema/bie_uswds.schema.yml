@@ -1,3 +1,40 @@
 bie_uswds.settings:
   type: theme_settings
-  label: 'USWDS Base settings'
+  label: 'BIE USWDS Subtheme settings'
+  mapping:
+    uswds_identifier_enabled:
+      type: boolean
+      label: 'Display USWDS Identifier'
+    uswds_identifier_domain:
+      type: string
+      label: 'Identifier Domain'
+    uswds_identifier_parent1_name:
+      type: string
+      label: 'Parent 1 Name'
+    uswds_identifier_parent1_url:
+      type: string
+      label: 'Parent 1 URL'
+    uswds_identifier_parent1_logo:
+      type: string
+      label: 'Parent 1 Logo'
+    uswds_identifier_parent1_logo_alt:
+      type: string
+      label: 'Parent 1 Logo Alt'
+    uswds_identifier_parent2_name:
+      type: string
+      label: 'Parent 2 Name'
+    uswds_identifier_parent2_url:
+      type: string
+      label: 'Parent 2 URL'
+    uswds_identifier_parent2_logo:
+      type: string
+      label: 'Parent 2 Logo'
+    uswds_identifier_parent2_logo_alt:
+      type: string
+      label: 'Parent 2 Logo Alt'
+    uswds_identifier_required_links:
+      type: text
+      label: 'Identifier Required Links'
+    uswds_identifier_usagov_enabled:
+      type: boolean
+      label: 'Show USA.gov link section'

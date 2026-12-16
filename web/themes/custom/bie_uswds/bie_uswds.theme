@@ -3,15 +3,55 @@
 /**
  * @file
  * USWDS Base sub-theme.
- *
- * Place your custom PHP code in this file.
  */
 
 /**
  * Implements hook_preprocess().
  */
 function bie_uswds_preprocess(&$variables) {
-  // Set the path to the base theme.
   $variables['active_theme_path'] = base_path() . \Drupal::theme()->getActiveTheme()->getPath();
-  $variables['uswds_images'] = $variables['active_theme_path'] . '/node_modules/@uswds/uswds/dist/img/';
+  $variables['uswds_images'] = $variables['active_theme_path'] . '/assets/uswds/img/';
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function bie_uswds_preprocess_page(array &$variables): void {
+  $enabled = theme_get_setting('uswds_identifier_enabled');
+  $variables['uswds_identifier_enabled'] = $enabled === NULL ? TRUE : (bool) $enabled;
+  $variables['uswds_identifier_domain'] = theme_get_setting('uswds_identifier_domain') ?: 'bie.edu';
+
+  $parents = [];
+  foreach ([1, 2] as $idx) {
+    $name = trim((string) (theme_get_setting("uswds_identifier_parent{$idx}_name") ?? ''));
+    $url = trim((string) (theme_get_setting("uswds_identifier_parent{$idx}_url") ?? ''));
+    $logo = trim((string) (theme_get_setting("uswds_identifier_parent{$idx}_logo") ?? ''));
+    $alt = trim((string) (theme_get_setting("uswds_identifier_parent{$idx}_logo_alt") ?? ''));
+    if ($name !== '' || $logo !== '') {
+      $parents[] = [
+        'name' => $name,
+        'url' => $url ?: '#',
+        'logo' => $logo,
+        'alt' => $alt ?: ($name . ' logo'),
+      ];
+    }
+  }
+  $variables['uswds_identifier_parents'] = $parents;
+
+  $raw_links = (string) (theme_get_setting('uswds_identifier_required_links') ?? '');
+  $links = [];
+  foreach (preg_split('/\r\n|\r|\n/', $raw_links) as $line) {
+    $line = trim($line);
+    if ($line === '' || !str_contains($line, '|')) {
+      continue;
+    }
+    [$label, $href] = array_map('trim', explode('|', $line, 2));
+    if ($label !== '' && $href !== '') {
+      $links[] = ['label' => $label, 'url' => $href];
+    }
+  }
+  $variables['uswds_identifier_links'] = $links;
+
+  $usagov = theme_get_setting('uswds_identifier_usagov_enabled');
+  $variables['uswds_identifier_usagov_enabled'] = $usagov === NULL ? TRUE : (bool) $usagov;
 }
