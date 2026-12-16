@@ -87,6 +87,7 @@ export default async function HomePage({
 
   const primary = school?.primaryColor ?? "#1B2B85";
   const secondary = school?.secondaryColor ?? "#A9AEB1";
+  const showFederalBranding = school?.schoolType !== "tcs";
 
   return (
     <div
@@ -98,18 +99,20 @@ export default async function HomePage({
         } as React.CSSProperties
       }
     >
-      {/* USWDS Official Government / BIE Banner */}
-      <section className="usa-banner" aria-label="Official BIE school website">
-        <div className="usa-banner__header">
-          <div className="usa-banner__inner">
-            <div className="grid-col-fill tablet:grid-col-auto">
-              <p className="usa-banner__header-text">
-                An official Bureau of Indian Education school website (USWDS)
-              </p>
+      {/* USWDS Official Government / BIE Banner (BOS schools only) */}
+      {showFederalBranding && (
+        <section className="usa-banner" aria-label="Official BIE school website">
+          <div className="usa-banner__header">
+            <div className="usa-banner__inner">
+              <div className="grid-col-fill tablet:grid-col-auto">
+                <p className="usa-banner__header-text">
+                  An official website of the United States government (USWDS)
+                </p>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Developer School Switcher Bar */}
       <div className="school-poc-bar">
@@ -340,24 +343,45 @@ export default async function HomePage({
         </div>
       </main>
 
-      {/* USWDS Identifier Footer */}
-      <div className="usa-identifier school-identifier">
-        <section
-          className="usa-identifier__section usa-identifier__section--masthead"
-          aria-label="School identifier"
-        >
-          <div className="usa-identifier__container">
-            <div className="usa-identifier__identity">
-              <p className="usa-identifier__identity-domain">
-                {subdomain.toLowerCase()}.bieschool.website
-              </p>
-              <p className="usa-identifier__identity-disclaimer">
-                {school?.name ?? "BIE School"} • Powered by Drupal 11 &amp; Next.js USWDS
-              </p>
+      {/* USWDS Identifier Footer (BOS schools only; TCS uses school footer) */}
+      {showFederalBranding ? (
+        <div className="usa-identifier school-identifier">
+          <section
+            className="usa-identifier__section usa-identifier__section--masthead"
+            aria-label="School identifier"
+          >
+            <div className="usa-identifier__container">
+              <div className="usa-identifier__identity">
+                <p className="usa-identifier__identity-domain">
+                  {subdomain.toLowerCase()}.bieschool.website
+                </p>
+                <p className="usa-identifier__identity-disclaimer">
+                  An official website of the{" "}
+                  <a href="https://www.bie.edu">Bureau of Indian Education</a>{" "}
+                  and the{" "}
+                  <a href="https://www.doi.gov">
+                    U.S. Department of the Interior
+                  </a>
+                </p>
+              </div>
             </div>
+          </section>
+        </div>
+      ) : (
+        <footer
+          className="padding-y-3 text-white"
+          style={{
+            marginTop: "auto",
+            backgroundColor: "var(--school-primary-dark)",
+            borderTop: "4px solid var(--school-secondary)",
+          }}
+        >
+          <div className="grid-container font-sans-xs">
+            <strong>{school?.name}</strong> • Tribally Controlled School (TCS) •{" "}
+            {subdomain.toLowerCase()}.bieschool.website
           </div>
-        </section>
-      </div>
+        </footer>
+      )}
     </div>
   );
 }
