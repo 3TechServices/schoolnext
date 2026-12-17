@@ -37,6 +37,14 @@ export function SchoolFooter({
     .filter(Boolean)
     .join(", ");
 
+  const socialLinks = [
+    { name: "Facebook", href: school?.facebook, icon: "facebook.svg", cls: "usa-social-link--facebook" },
+    { name: "Instagram", href: school?.instagram, icon: "instagram.svg", cls: "usa-social-link--instagram" },
+    { name: "LinkedIn", href: school?.linkedin, icon: "linkedin.svg", cls: "usa-social-link--linkedin" },
+    { name: "Twitter / X", href: school?.twitter, icon: "x.svg", cls: "usa-social-link--twitter" },
+    { name: "YouTube", href: school?.youtube, icon: "youtube.svg", cls: "usa-social-link--youtube" },
+  ].filter((item) => Boolean(item.href));
+
   return (
     <>
       <footer className="usa-footer school-footer">
@@ -81,6 +89,27 @@ export function SchoolFooter({
               </div>
 
               <div className="usa-footer__contact-links mobile-lg:grid-col-6">
+                {socialLinks.length > 0 && (
+                  <div className="usa-footer__social-links grid-row grid-gap-1">
+                    {socialLinks.map((item) => (
+                      <div key={item.name} className="grid-col-auto">
+                        <a
+                          className={`usa-social-link ${item.cls}`}
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            className="usa-social-link__icon"
+                            src={`/uswds/img/usa-icons/${item.icon}`}
+                            alt={item.name}
+                          />
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                )}
                 <address className="usa-footer__address">
                   {school?.address && (
                     <div className="margin-bottom-05">

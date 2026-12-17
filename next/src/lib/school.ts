@@ -18,6 +18,11 @@ export interface SchoolConfig {
   state: string;
   zip: string;
   fullAddress: string;
+  facebook: string;
+  instagram: string;
+  linkedin: string;
+  twitter: string;
+  youtube: string;
   logoUrl: string | null;
 }
 
@@ -33,6 +38,11 @@ interface SchoolTerm extends DrupalTaxonomyTerm {
   field_city?: string;
   field_state?: string;
   field_zip?: string;
+  field_facebook?: string;
+  field_instagram?: string;
+  field_linkedin?: string;
+  field_twitter?: string;
+  field_youtube?: string;
   field_logo?: {
     uri?: { url?: string };
     resourceIdObjMeta?: { alt?: string };
@@ -84,6 +94,11 @@ function mapSchoolTerm(term: SchoolTerm): SchoolConfig {
     state,
     zip,
     fullAddress,
+    facebook: term.field_facebook ?? "",
+    instagram: term.field_instagram ?? "",
+    linkedin: term.field_linkedin ?? "",
+    twitter: term.field_twitter ?? "",
+    youtube: term.field_youtube ?? "",
     logoUrl,
   };
 }
