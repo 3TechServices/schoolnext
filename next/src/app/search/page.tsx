@@ -23,29 +23,20 @@ export default async function SearchPage({
 
   let results: DrupalNode[] = [];
   if (school && query) {
-    const [articles, pages] = await Promise.all([
-      drupal.getResourceCollection<DrupalNode[]>("node--article", {
-        params: {
-          "filter[status]": 1,
-          "filter[field_school.field_subdomain]": school.subdomain,
-          "filter[title][operator]": "CONTAINS",
-          "filter[title][value]": query,
-          "fields[node--article]": "title,path,body,drupal_internal__nid",
-          sort: "-created",
-        },
-      }),
-      drupal.getResourceCollection<DrupalNode[]>("node--page", {
-        params: {
-          "filter[status]": 1,
-          "filter[field_school.field_subdomain]": school.subdomain,
-          "filter[title][operator]": "CONTAINS",
-          "filter[title][value]": query,
-          "fields[node--page]": "title,path,body,drupal_internal__nid",
-          sort: "-created",
-        },
-      }),
-    ]);
-    results = [...articles, ...pages];
+    const searchParamsObj = new URLSearchParams({
+      "filter[fulltext]": query,
+      "filter[field_school]": String(school.tid),
+      "filter[status]": "1",
+      "fields[node--article]": "title,path,body,drupal_internal__nid",
+      "fields[node--page]": "title,path,body,drupal_internal__nid",
+    });
+    const res = await drupal.fetch(
+      `${drupalBaseUrl}/jsonapi/index/school_content?${searchParamsObj.toString()}`
+    );
+    if (res.ok) {
+      const json = await res.json();
+      results = (drupal.deserialize(json) as DrupalNode[]) ?? [];
+    }
   }
 
   const primary = school?.primaryColor ?? "#1B2B85";
@@ -85,23 +76,39 @@ export default async function SearchPage({
               <strong>{school?.name ?? subdomain.toUpperCase()}</strong>.
             </p>
           ) : (
-            <ul className="usa-list margin-top-3">
+            <ul className="usa-card-group margin-top-3">
               {results.map((node) => (
-                <li key={node.id} className="margin-bottom-2">
-                  <Link
-                    href={
-                      node.path?.alias || `/node/${node.drupal_internal__nid}`
-                    }
-                    className="school-link font-sans-md"
-                  >
-                    {node.title}
-                  </Link>
+                <li key={node.id} className="usa-card tablet:grid-col-12">
+                  <div className="usa-card__container">
+                    <div className="usa-card__header">
+                      <h2 className="usa-card__heading">
+                        <Link
+                          href={
+                            node.path?.alias ||
+                            `/node/${node.drupal_internal__nid}`
+                          }
+                          className="school-link text-no-underline"
+                        >
+                          {node.title}
+                        </Link>
+                      </h2>
+                    </div>
+                    {node.body?.processed && (
+                      <div
+                        className="usa-card__body"
+                        dangerouslySetInnerHTML={{
+                          __html: node.body.processed,
+                        }}
+                      />
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>
           )}
         </div>
       </main>
+
       <SchoolFooter
         school={school}
         subdomain={subdomain}

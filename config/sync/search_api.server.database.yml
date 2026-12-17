@@ -1,0 +1,14 @@
+uuid: 03eabe42-4105-499c-a97f-c7c33d594355
+langcode: en
+status: true
+dependencies:
+  module:
+    - search_api_db
+id: database
+name: Database
+description: 'Default MySQL/SQLite Search API database server.'
+backend: search_api_db
+backend_config:
+  database: 'default:default'
+  min_chars: 2
+  matching: partial

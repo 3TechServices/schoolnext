@@ -3,6 +3,7 @@ import { drupal, drupalBaseUrl } from "@/lib/drupal";
 
 export interface SchoolConfig {
   id: string;
+  tid: number;
   name: string;
   subdomain: string;
   schoolType: "bos" | "tcs" | "";
@@ -52,6 +53,7 @@ function mapSchoolTerm(term: SchoolTerm): SchoolConfig {
 
   return {
     id: term.id,
+    tid: Number(term.drupal_internal__tid ?? 0),
     name: term.name,
     subdomain: term.field_subdomain ?? "lvn",
     schoolType,
