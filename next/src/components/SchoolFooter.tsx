@@ -77,22 +77,17 @@ export function SchoolFooter({
                 )}
                 <div className="mobile-lg:grid-col-auto">
                   <p className="usa-footer__logo-heading">{schoolName}</p>
-                  {school?.address && (
-                    <p className="font-sans-xs margin-top-05 margin-bottom-0 text-base-dark">
-                      {school.address}
-                    </p>
-                  )}
-                  {cityStateZip && (
-                    <p className="font-sans-xs margin-top-0 margin-bottom-0 text-base-dark">
-                      {cityStateZip}
-                    </p>
-                  )}
                 </div>
               </div>
 
               <div className="usa-footer__contact-links mobile-lg:grid-col-6">
-                <p className="usa-footer__contact-heading">{schoolName}</p>
                 <address className="usa-footer__address">
+                  {school?.address && (
+                    <div className="margin-bottom-05">
+                      {school.address}
+                      {cityStateZip ? `, ${cityStateZip}` : ""}
+                    </div>
+                  )}
                   <div className="usa-footer__contact-info grid-row grid-gap">
                     {school?.phone && (
                       <div className="grid-col-auto">
