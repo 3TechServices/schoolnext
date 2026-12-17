@@ -1,0 +1,21 @@
+uuid: 7eb0278c-c42a-4998-b55b-48d6a841482d
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+id: taxonomy_term.field_zip
+field_name: field_zip
+entity_type: taxonomy_term
+type: string
+settings:
+  max_length: 16
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

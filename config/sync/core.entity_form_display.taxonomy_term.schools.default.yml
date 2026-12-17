@@ -4,14 +4,17 @@ status: true
 dependencies:
   config:
     - field.field.taxonomy_term.schools.field_address
+    - field.field.taxonomy_term.schools.field_city
     - field.field.taxonomy_term.schools.field_grades
     - field.field.taxonomy_term.schools.field_logo
     - field.field.taxonomy_term.schools.field_phone
     - field.field.taxonomy_term.schools.field_primary_color
     - field.field.taxonomy_term.schools.field_school_type
     - field.field.taxonomy_term.schools.field_secondary_color
+    - field.field.taxonomy_term.schools.field_state
     - field.field.taxonomy_term.schools.field_subdomain
     - field.field.taxonomy_term.schools.field_tagline
+    - field.field.taxonomy_term.schools.field_zip
     - image.style.thumbnail
     - taxonomy.vocabulary.schools
   module:
@@ -38,6 +41,12 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_city:
+    type: string_textfield
+    weight: 8
+    region: content
+    settings: {  }
     third_party_settings: {  }
   field_grades:
     type: string_textfield
@@ -85,6 +94,12 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_state:
+    type: string_textfield
+    weight: 9
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_subdomain:
     type: string_textfield
     weight: 1
@@ -100,6 +115,12 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_zip:
+    type: string_textfield
+    weight: 10
+    region: content
+    settings: {  }
     third_party_settings: {  }
   name:
     type: string_textfield

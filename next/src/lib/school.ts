@@ -14,6 +14,10 @@ export interface SchoolConfig {
   grades: string;
   phone: string;
   address: string;
+  city: string;
+  state: string;
+  zip: string;
+  fullAddress: string;
   logoUrl: string | null;
 }
 
@@ -26,6 +30,9 @@ interface SchoolTerm extends DrupalTaxonomyTerm {
   field_grades?: string;
   field_phone?: string;
   field_address?: string;
+  field_city?: string;
+  field_state?: string;
+  field_zip?: string;
   field_logo?: {
     uri?: { url?: string };
     resourceIdObjMeta?: { alt?: string };
@@ -51,6 +58,15 @@ function mapSchoolTerm(term: SchoolTerm): SchoolConfig {
       ? term.field_school_type
       : "";
 
+  const address = term.field_address ?? "";
+  const city = term.field_city ?? "";
+  const state = term.field_state ?? "";
+  const zip = term.field_zip ?? "";
+  const cityStateZip = [city, [state, zip].filter(Boolean).join(" ")]
+    .filter(Boolean)
+    .join(", ");
+  const fullAddress = [address, cityStateZip].filter(Boolean).join(", ");
+
   return {
     id: term.id,
     tid: Number(term.drupal_internal__tid ?? 0),
@@ -63,7 +79,11 @@ function mapSchoolTerm(term: SchoolTerm): SchoolConfig {
     tagline: term.field_tagline ?? "",
     grades: term.field_grades ?? "",
     phone: term.field_phone ?? "",
-    address: term.field_address ?? "",
+    address,
+    city,
+    state,
+    zip,
+    fullAddress,
     logoUrl,
   };
 }

@@ -147,8 +147,8 @@ export default async function HomePage({
                 <p className="font-sans-md margin-bottom-2">{school.tagline}</p>
               )}
               <div className="font-sans-xs">
-                {school.address && <span>{school.address}</span>}
-                {school.address && school.phone && <span> • </span>}
+                {school.fullAddress && <span>{school.fullAddress}</span>}
+                {school.fullAddress && school.phone && <span> • </span>}
                 {school.phone && <span>{school.phone}</span>}
               </div>
             </div>

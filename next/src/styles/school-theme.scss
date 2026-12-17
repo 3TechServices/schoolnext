@@ -284,5 +284,15 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
   .school-identifier {
     background-color: #162e51;
     color: #ffffff;
+
+    a,
+    .usa-identifier__required-link {
+      color: #dfe1e2;
+    }
+
+    a:hover,
+    .usa-identifier__required-link:hover {
+      color: #ffffff;
+    }
   }
 }

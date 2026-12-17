@@ -9,7 +9,7 @@ id: taxonomy_term.schools.field_address
 field_name: field_address
 entity_type: taxonomy_term
 bundle: schools
-label: Address
+label: 'Street Address'
 description: ''
 required: false
 translatable: true
