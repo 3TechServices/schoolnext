@@ -31,4 +31,5 @@ content:
     weight: 0
     region: content
 hidden:
+  created: true
   field_school: true
