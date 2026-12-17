@@ -1,0 +1,40 @@
+<?php
+
+/**
+ * @file
+ * Hook implementations for SchoolNext Admin.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_taxonomy_term_schools_form_alter().
+ */
+function schoolnext_admin_form_taxonomy_term_schools_form_alter(array &$form, FormStateInterface $form_state): void {
+  // Keep Relations below School Logo (field_logo has weight 13).
+  if (isset($form['relations'])) {
+    $form['relations']['#weight'] = 20;
+  }
+
+  // Group social media fields into a collapsible "Social Media" accordion.
+  $form['social_media'] = [
+    '#type' => 'details',
+    '#title' => t('Social Media'),
+    '#open' => FALSE,
+    '#weight' => 25,
+  ];
+
+  $social_fields = [
+    'field_facebook',
+    'field_instagram',
+    'field_linkedin',
+    'field_twitter',
+    'field_youtube',
+  ];
+
+  foreach ($social_fields as $field_name) {
+    if (isset($form[$field_name])) {
+      $form[$field_name]['#group'] = 'social_media';
+    }
+  }
+}

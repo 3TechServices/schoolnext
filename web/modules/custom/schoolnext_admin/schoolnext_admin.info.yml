@@ -1,0 +1,5 @@
+name: 'SchoolNext Admin'
+type: module
+description: 'Form layout enhancements for SchoolNext taxonomy and content forms.'
+package: 'SchoolNext'
+core_version_requirement: ^10 || ^11
