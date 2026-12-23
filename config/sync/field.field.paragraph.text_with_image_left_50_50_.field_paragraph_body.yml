@@ -1,0 +1,22 @@
+uuid: 07d1156a-f895-4c3d-9583-71500ef507aa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_paragraph_body
+    - paragraphs.paragraphs_type.text_with_image_left_50_50_
+  module:
+    - text
+id: paragraph.text_with_image_left_50_50_.field_paragraph_body
+field_name: field_paragraph_body
+entity_type: paragraph
+bundle: text_with_image_left_50_50_
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

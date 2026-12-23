@@ -1,0 +1,26 @@
+uuid: a993287f-908a-44d3-87f2-bedc926e20d7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_training_guide_steps
+    - node.type.training_guide
+    - paragraphs.paragraphs_type.training_content
+  module:
+    - entity_reference_revisions
+id: node.training_guide.field_training_guide_steps
+field_name: field_training_guide_steps
+entity_type: node
+bundle: training_guide
+label: 'Training Guide Steps'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      training_content: training_content
+field_type: entity_reference_revisions

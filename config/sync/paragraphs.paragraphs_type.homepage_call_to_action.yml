@@ -1,0 +1,10 @@
+uuid: c17e854a-723d-4b7d-a63d-d545fed170f4
+langcode: en
+status: true
+dependencies: {  }
+id: homepage_call_to_action
+label: 'Homepage Call to Action'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

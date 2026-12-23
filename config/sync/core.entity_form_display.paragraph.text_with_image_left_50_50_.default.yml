@@ -1,0 +1,34 @@
+uuid: a3062f03-54db-441a-8762-991b425acc19
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.text_with_image_left_50_50_.field_paragraph_body
+    - field.field.paragraph.text_with_image_left_50_50_.field_paragraph_image
+    - paragraphs.paragraphs_type.text_with_image_left_50_50_
+  module:
+    - media_library
+    - text
+id: paragraph.text_with_image_left_50_50_.default
+targetEntityType: paragraph
+bundle: text_with_image_left_50_50_
+mode: default
+content:
+  field_paragraph_body:
+    type: text_textarea
+    weight: 0
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_paragraph_image:
+    type: media_library_widget
+    weight: 1
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

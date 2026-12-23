@@ -1,0 +1,26 @@
+uuid: 38372159-8e39-401c-b314-f48a2a68ca16
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_call_to_action_information
+    - node.type.home_page
+    - paragraphs.paragraphs_type.homepage_call_to_action
+  module:
+    - entity_reference_revisions
+id: node.home_page.field_call_to_action_information
+field_name: field_call_to_action_information
+entity_type: node
+bundle: home_page
+label: 'Call to Action Information'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      homepage_call_to_action: homepage_call_to_action
+field_type: entity_reference_revisions

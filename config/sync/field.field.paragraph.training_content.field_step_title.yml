@@ -1,0 +1,19 @@
+uuid: 2d5fcf88-1a7b-435a-aa40-ed345efca156
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_step_title
+    - paragraphs.paragraphs_type.training_content
+id: paragraph.training_content.field_step_title
+field_name: field_step_title
+entity_type: paragraph
+bundle: training_content
+label: 'Step Title'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

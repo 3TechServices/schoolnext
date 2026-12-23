@@ -1,0 +1,22 @@
+uuid: 88af1d50-5ef0-4a3b-a1a6-dbd7642d9d27
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hero_text
+    - node.type.home_page
+  module:
+    - text
+id: node.home_page.field_hero_text
+field_name: field_hero_text
+entity_type: node
+bundle: home_page
+label: 'Hero Text'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

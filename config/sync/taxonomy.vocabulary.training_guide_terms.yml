@@ -1,0 +1,9 @@
+uuid: f58f240a-420a-45e4-b6c6-1413da3c4b1e
+langcode: en
+status: true
+dependencies: {  }
+name: 'Training Guide Terms'
+vid: training_guide_terms
+description: null
+weight: 0
+new_revision: false

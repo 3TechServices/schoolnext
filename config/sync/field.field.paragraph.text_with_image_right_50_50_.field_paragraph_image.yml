@@ -1,0 +1,26 @@
+uuid: dc02c890-39ae-4119-9840-80af3dfa5400
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_paragraph_image
+    - media.type.image
+    - media.type.remote_video
+    - paragraphs.paragraphs_type.text_with_image_right_50_50_
+id: paragraph.text_with_image_right_50_50_.field_paragraph_image
+field_name: field_paragraph_image
+entity_type: paragraph
+bundle: text_with_image_right_50_50_
+label: Media
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+      remote_video: remote_video
+field_type: entity_reference

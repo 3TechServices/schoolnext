@@ -1,0 +1,24 @@
+uuid: a9b8e299-afdc-4dd7-8e68-b33f29a7d87c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.personnel
+  module:
+    - text_with_summary
+id: node.personnel.body
+field_name: body
+entity_type: node
+bundle: personnel
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

@@ -1,0 +1,24 @@
+uuid: 2ffd1fb8-58e4-4e3f-a3c8-1113d2279111
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_key_information
+    - node.type.training_guide
+  module:
+    - text_with_summary
+id: node.training_guide.field_key_information
+field_name: field_key_information
+entity_type: node
+bundle: training_guide
+label: 'Key Information'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

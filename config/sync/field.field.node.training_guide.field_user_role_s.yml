@@ -1,0 +1,24 @@
+uuid: 934ac920-00a5-4a75-b60f-f4d66b3619ac
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_user_role_s
+    - node.type.training_guide
+    - taxonomy.vocabulary.user_role_s
+id: node.training_guide.field_user_role_s
+field_name: field_user_role_s
+entity_type: node
+bundle: training_guide
+label: 'User Role(s)'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      user_role_s: user_role_s
+field_type: entity_reference

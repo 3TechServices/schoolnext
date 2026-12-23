@@ -1,0 +1,22 @@
+uuid: 03a92d9f-f685-4107-8727-653ca7ef99a1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_resources_media_informatio
+    - paragraphs.paragraphs_type.homepage_resources
+  module:
+    - text
+id: paragraph.homepage_resources.field_resources_media_informatio
+field_name: field_resources_media_informatio
+entity_type: paragraph
+bundle: homepage_resources
+label: 'Resources Information'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

@@ -1,0 +1,24 @@
+uuid: 3f74f1d4-ab68-491f-a01f-63b3936f12ef
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_content_type
+    - node.type.training_guide
+    - taxonomy.vocabulary.content_types
+id: node.training_guide.field_content_type
+field_name: field_content_type
+entity_type: node
+bundle: training_guide
+label: 'Content Type'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      content_types: content_types
+field_type: entity_reference

@@ -1,0 +1,24 @@
+uuid: 06f01429-413d-4d65-ad49-6853112cce6b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_personnel_image
+    - media.type.image
+    - node.type.personnel
+id: node.personnel.field_personnel_image
+field_name: field_personnel_image
+entity_type: node
+bundle: personnel
+label: Image
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

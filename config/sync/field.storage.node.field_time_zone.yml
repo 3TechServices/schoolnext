@@ -1,0 +1,42 @@
+uuid: 833295ce-0aab-4f4c-b2a0-78afb2dfbbe7
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_time_zone
+field_name: field_time_zone
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: Eastern
+      label: Eastern
+    -
+      value: Central
+      label: Central
+    -
+      value: Pacific
+      label: Pacific
+    -
+      value: Alaska
+      label: Alaska
+    -
+      value: Hawaii
+      label: Hawaii
+    -
+      value: 'Mountain (DST)'
+      label: 'Mountain (DST)'
+    -
+      value: 'Mountain (Arizona)'
+      label: 'Mountain (Arizona)'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,9 @@
+uuid: 81bfc81b-2584-4a1f-a511-d317ddee0224
+langcode: en
+status: true
+dependencies: {  }
+name: 'Personnel Type'
+vid: personnel_type
+description: null
+weight: 0
+new_revision: false

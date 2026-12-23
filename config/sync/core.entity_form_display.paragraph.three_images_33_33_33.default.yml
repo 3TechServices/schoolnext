@@ -1,0 +1,24 @@
+uuid: a181f50c-b03e-43bf-95f9-d2304da31aec
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.three_images_33_33_33.field_paragraph_images
+    - paragraphs.paragraphs_type.three_images_33_33_33
+  module:
+    - media_library
+id: paragraph.three_images_33_33_33.default
+targetEntityType: paragraph
+bundle: three_images_33_33_33
+mode: default
+content:
+  field_paragraph_images:
+    type: media_library_widget
+    weight: 0
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,10 @@
+uuid: a741a7c6-2eb3-44ba-a7a0-db76e9db1ad2
+langcode: en
+status: true
+dependencies: {  }
+id: two_images_50_50
+label: 'Two Images (50/50)'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

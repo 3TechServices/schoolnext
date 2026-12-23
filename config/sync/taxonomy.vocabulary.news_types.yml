@@ -1,0 +1,9 @@
+uuid: 523ff430-986d-4dd4-b398-4e4b9e74d279
+langcode: en
+status: true
+dependencies: {  }
+name: 'News Types'
+vid: news_types
+description: null
+weight: 0
+new_revision: false

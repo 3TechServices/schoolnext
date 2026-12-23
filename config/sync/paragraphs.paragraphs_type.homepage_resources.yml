@@ -1,0 +1,10 @@
+uuid: d2521ac5-891d-4305-8d8e-75035810226c
+langcode: en
+status: true
+dependencies: {  }
+id: homepage_resources
+label: 'Homepage Resources'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

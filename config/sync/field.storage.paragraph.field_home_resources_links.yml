@@ -1,0 +1,19 @@
+uuid: d0a84e8a-5bc0-4213-8150-7126ecdad8e2
+langcode: en
+status: true
+dependencies:
+  module:
+    - link
+    - paragraphs
+id: paragraph.field_home_resources_links
+field_name: field_home_resources_links
+entity_type: paragraph
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 4
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

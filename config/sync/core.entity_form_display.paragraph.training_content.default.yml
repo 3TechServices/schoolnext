@@ -1,0 +1,43 @@
+uuid: 49dc1699-aa2a-4c5d-916f-8e41347d7717
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.training_content.field_step_body
+    - field.field.paragraph.training_content.field_step_media
+    - field.field.paragraph.training_content.field_step_title
+    - paragraphs.paragraphs_type.training_content
+  module:
+    - media_library
+    - text
+id: paragraph.training_content.default
+targetEntityType: paragraph
+bundle: training_content
+mode: default
+content:
+  field_step_body:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_step_media:
+    type: media_library_widget
+    weight: 2
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_step_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

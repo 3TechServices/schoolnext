@@ -1,0 +1,24 @@
+uuid: d7b1dc0a-d112-4acb-860c-0afd4c063024
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_personnel_type_category
+    - node.type.personnel
+    - taxonomy.vocabulary.personnel_type
+id: node.personnel.field_personnel_type_category
+field_name: field_personnel_type_category
+entity_type: node
+bundle: personnel
+label: 'Personnel Type Category'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      personnel_type: personnel_type
+field_type: entity_reference

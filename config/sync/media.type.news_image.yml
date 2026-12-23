@@ -1,0 +1,13 @@
+uuid: 74d8b4c9-14ed-4250-88ba-d1aa63e16449
+langcode: en
+status: true
+dependencies: {  }
+id: news_image
+label: 'News Image'
+description: null
+source: image
+queue_thumbnail_downloads: false
+new_revision: false
+source_configuration:
+  source_field: field_media_image_1
+field_map: {  }

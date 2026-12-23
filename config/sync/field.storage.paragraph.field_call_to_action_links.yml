@@ -1,0 +1,19 @@
+uuid: fbbb4e26-0868-4804-8a6d-aaf5a4cabf50
+langcode: en
+status: true
+dependencies:
+  module:
+    - link
+    - paragraphs
+id: paragraph.field_call_to_action_links
+field_name: field_call_to_action_links
+entity_type: paragraph
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

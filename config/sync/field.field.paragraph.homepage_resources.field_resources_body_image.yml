@@ -1,0 +1,24 @@
+uuid: 3323a90e-09fd-4b67-a6e2-5a0e34c2eca4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_resources_body_image
+    - media.type.image
+    - paragraphs.paragraphs_type.homepage_resources
+id: paragraph.homepage_resources.field_resources_body_image
+field_name: field_resources_body_image
+entity_type: paragraph
+bundle: homepage_resources
+label: 'Resources Body Image'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

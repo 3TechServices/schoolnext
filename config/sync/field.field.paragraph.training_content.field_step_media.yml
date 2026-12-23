@@ -1,0 +1,26 @@
+uuid: d409cc36-496c-4787-9e1e-8db9f219ff09
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_step_media
+    - media.type.image
+    - media.type.remote_video
+    - paragraphs.paragraphs_type.training_content
+id: paragraph.training_content.field_step_media
+field_name: field_step_media
+entity_type: paragraph
+bundle: training_content
+label: 'Step Screenshot / Video'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+      remote_video: remote_video
+field_type: entity_reference

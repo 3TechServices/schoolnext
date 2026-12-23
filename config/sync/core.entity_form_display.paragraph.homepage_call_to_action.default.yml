@@ -1,0 +1,34 @@
+uuid: f8db5207-0174-4227-8f08-6abc48b2366e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.homepage_call_to_action.field__call_to_action_font_aweso
+    - field.field.paragraph.homepage_call_to_action.field_call_to_action_links
+    - paragraphs.paragraphs_type.homepage_call_to_action
+  module:
+    - link
+id: paragraph.homepage_call_to_action.default
+targetEntityType: paragraph
+bundle: homepage_call_to_action
+mode: default
+content:
+  field__call_to_action_font_aweso:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_call_to_action_links:
+    type: link_default
+    weight: 1
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

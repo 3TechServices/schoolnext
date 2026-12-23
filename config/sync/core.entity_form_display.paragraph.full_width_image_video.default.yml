@@ -1,0 +1,24 @@
+uuid: f5cb0ec7-9a58-43d0-9434-f2f9f916c844
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.full_width_image_video.field_paragraph_image
+    - paragraphs.paragraphs_type.full_width_image_video
+  module:
+    - media_library
+id: paragraph.full_width_image_video.default
+targetEntityType: paragraph
+bundle: full_width_image_video
+mode: default
+content:
+  field_paragraph_image:
+    type: media_library_widget
+    weight: 0
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

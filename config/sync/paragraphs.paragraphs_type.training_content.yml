@@ -1,0 +1,10 @@
+uuid: 27d0ead1-0e81-4011-85f5-8027b7cdab5b
+langcode: en
+status: true
+dependencies: {  }
+id: training_content
+label: 'Training Content Step'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

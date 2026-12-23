@@ -1,0 +1,9 @@
+uuid: 46c1bc22-0d8d-4193-9f49-7b6426afbf1d
+langcode: en
+status: true
+dependencies: {  }
+name: 'Content Types'
+vid: content_types
+description: null
+weight: 0
+new_revision: false

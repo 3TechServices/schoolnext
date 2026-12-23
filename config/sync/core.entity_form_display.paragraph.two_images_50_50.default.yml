@@ -1,0 +1,24 @@
+uuid: eb3c7f6f-bd67-42d0-ba38-c3c97104dbfa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.two_images_50_50.field_paragraph_images
+    - paragraphs.paragraphs_type.two_images_50_50
+  module:
+    - media_library
+id: paragraph.two_images_50_50.default
+targetEntityType: paragraph
+bundle: two_images_50_50
+mode: default
+content:
+  field_paragraph_images:
+    type: media_library_widget
+    weight: 0
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

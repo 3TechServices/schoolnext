@@ -1,0 +1,9 @@
+uuid: 9d1b4431-c182-4314-8cdc-a18ce8d2b1dc
+langcode: en
+status: true
+dependencies: {  }
+name: 'User Role(s)'
+vid: user_role_s
+description: null
+weight: 0
+new_revision: false

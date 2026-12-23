@@ -1,0 +1,24 @@
+uuid: 4e2199bc-d736-4ec6-9aee-2439c77e399a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_school
+    - node.type.home_page
+    - taxonomy.vocabulary.schools
+id: node.home_page.field_school
+field_name: field_school
+entity_type: node
+bundle: home_page
+label: School
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      schools: schools
+field_type: entity_reference

@@ -1,0 +1,22 @@
+uuid: d148af0c-8915-4baa-a366-febdb5a68337
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_description
+    - node.type.training_guide
+  module:
+    - text
+id: node.training_guide.field_description
+field_name: field_description
+entity_type: node
+bundle: training_guide
+label: Description
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

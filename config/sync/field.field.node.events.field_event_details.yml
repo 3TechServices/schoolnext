@@ -1,0 +1,30 @@
+uuid: fc72f029-90bb-40f8-b68e-e1fec0a28d84
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_event_details
+    - node.type.events
+    - paragraphs.paragraphs_type.events
+    - paragraphs.paragraphs_type.three_images_33_33_33
+    - paragraphs.paragraphs_type.two_images_50_50
+  module:
+    - entity_reference_revisions
+id: node.events.field_event_details
+field_name: field_event_details
+entity_type: node
+bundle: events
+label: 'Event Details'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      events: events
+      two_images_50_50: two_images_50_50
+      three_images_33_33_33: three_images_33_33_33
+field_type: entity_reference_revisions

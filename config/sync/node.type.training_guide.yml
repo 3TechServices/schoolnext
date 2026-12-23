@@ -1,0 +1,11 @@
+uuid: bae9dace-f25b-497b-b0fe-2cefd93340eb
+langcode: en
+status: true
+dependencies: {  }
+name: 'Training Guide'
+type: training_guide
+description: null
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

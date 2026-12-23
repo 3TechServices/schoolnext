@@ -1,0 +1,23 @@
+uuid: 2ef7fb72-e42c-4ab0-9147-b58d20b9c20e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_home_resources_links
+    - paragraphs.paragraphs_type.homepage_resources
+  module:
+    - link
+id: paragraph.homepage_resources.field_home_resources_links
+field_name: field_home_resources_links
+entity_type: paragraph
+bundle: homepage_resources
+label: 'Resources Links'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

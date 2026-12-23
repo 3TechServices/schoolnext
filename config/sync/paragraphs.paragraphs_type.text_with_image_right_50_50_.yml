@@ -1,0 +1,10 @@
+uuid: c5c0cc51-d4ab-4af8-889e-aec00bef4f08
+langcode: en
+status: true
+dependencies: {  }
+id: text_with_image_right_50_50_
+label: 'Text with Image Right (50/50)'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

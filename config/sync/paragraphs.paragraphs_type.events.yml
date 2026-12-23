@@ -1,0 +1,10 @@
+uuid: 183b7ce4-2526-4312-8c1e-58df4799019d
+langcode: en
+status: true
+dependencies: {  }
+id: events
+label: 'Event Details'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

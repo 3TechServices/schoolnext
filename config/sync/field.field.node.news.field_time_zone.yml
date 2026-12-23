@@ -1,0 +1,21 @@
+uuid: ae43cec2-1293-4f4b-81b5-6cdbf498973e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_time_zone
+    - node.type.news
+  module:
+    - options
+id: node.news.field_time_zone
+field_name: field_time_zone
+entity_type: node
+bundle: news
+label: 'Time Zone'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

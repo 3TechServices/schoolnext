@@ -1,0 +1,24 @@
+uuid: dc4c3be0-11b1-42e2-8da8-7dec658f6854
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_guide_terms
+    - node.type.training_guide
+    - taxonomy.vocabulary.training_guide_terms
+id: node.training_guide.field_guide_terms
+field_name: field_guide_terms
+entity_type: node
+bundle: training_guide
+label: 'Guide Terms'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      training_guide_terms: training_guide_terms
+field_type: entity_reference

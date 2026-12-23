@@ -1,0 +1,24 @@
+uuid: ab3023ed-18ec-4c2d-ad4e-04b7f796a968
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.training_guide
+  module:
+    - text_with_summary
+id: node.training_guide.body
+field_name: body
+entity_type: node
+bundle: training_guide
+label: Introduction
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

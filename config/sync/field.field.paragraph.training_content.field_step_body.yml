@@ -1,0 +1,22 @@
+uuid: d78d7591-574d-4f6c-babc-4dc6b849dc12
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_step_body
+    - paragraphs.paragraphs_type.training_content
+  module:
+    - text
+id: paragraph.training_content.field_step_body
+field_name: field_step_body
+entity_type: paragraph
+bundle: training_content
+label: 'Step Instructions'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long
