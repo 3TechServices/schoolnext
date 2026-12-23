@@ -44,10 +44,17 @@ export function EventsSection({
             const details = Array.isArray(event.field_event_details)
               ? event.field_event_details[0]
               : event.field_event_details;
+            const dateGroup = Array.isArray(details?.field_event_dates_start_end)
+              ? details.field_event_dates_start_end[0]
+              : details?.field_event_dates_start_end;
             const startIso: string | undefined =
-              details?.field_start_date ?? details?.field_event_date;
-            const endIso: string | undefined = details?.field_end_date;
-            const tz: string = details?.field_time_zone ?? "";
+              dateGroup?.field_start_date ??
+              details?.field_start_date ??
+              details?.field_event_date;
+            const endIso: string | undefined =
+              dateGroup?.field_end_date ?? details?.field_end_date;
+            const tz: string =
+              dateGroup?.field_time_zone ?? details?.field_time_zone ?? "";
             const eventType: string = event.field_event_type?.name ?? "";
             const href =
               event.path?.alias || `/node/${event.drupal_internal__nid}`;

@@ -1,0 +1,35 @@
+uuid: b6b18ec0-06b0-41da-8179-a385d49514b2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.start_and_end_date.field_end_date
+    - field.field.paragraph.start_and_end_date.field_start_date
+    - field.field.paragraph.start_and_end_date.field_time_zone
+    - paragraphs.paragraphs_type.start_and_end_date
+id: paragraph.start_and_end_date.default
+targetEntityType: paragraph
+bundle: start_and_end_date
+mode: default
+content:
+  field_end_date:
+    type: datetime_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_start_date:
+    type: datetime_default
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_time_zone:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

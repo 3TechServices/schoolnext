@@ -1,17 +1,17 @@
-uuid: b957767b-34a6-4e3d-ab5a-9829d37a31a7
+uuid: 998bca0d-6167-47fb-9538-55068e8c939f
 langcode: en
 status: true
 dependencies:
   config:
     - field.storage.paragraph.field_end_date
-    - paragraphs.paragraphs_type.events
+    - paragraphs.paragraphs_type.start_and_end_date
   module:
     - datetime
-id: paragraph.events.field_end_date
+id: paragraph.start_and_end_date.field_end_date
 field_name: field_end_date
 entity_type: paragraph
-bundle: events
-label: 'End Date & Time'
+bundle: start_and_end_date
+label: 'End Date'
 description: ''
 required: false
 translatable: true

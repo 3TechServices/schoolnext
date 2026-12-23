@@ -1,16 +1,16 @@
-uuid: 416e777b-bd8d-4903-b13d-d6db17ae08f1
+uuid: 182fb785-e37f-4b21-bd94-21630b288350
 langcode: en
 status: true
 dependencies:
   config:
     - field.storage.paragraph.field_time_zone
-    - paragraphs.paragraphs_type.events
+    - paragraphs.paragraphs_type.start_and_end_date
   module:
     - options
-id: paragraph.events.field_time_zone
+id: paragraph.start_and_end_date.field_time_zone
 field_name: field_time_zone
 entity_type: paragraph
-bundle: events
+bundle: start_and_end_date
 label: 'Time Zone'
 description: ''
 required: false

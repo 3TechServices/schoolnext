@@ -27,8 +27,9 @@ export default async function CalendarPage({
       params: {
         "filter[status]": 1,
         "filter[field_school.field_subdomain]": school.subdomain,
-        include: "field_event_type,field_event_details",
-        sort: "field_event_details.field_start_date",
+        include:
+          "field_event_type,field_event_details,field_event_details.field_event_dates_start_end",
+        sort: "-created",
       },
     });
   }

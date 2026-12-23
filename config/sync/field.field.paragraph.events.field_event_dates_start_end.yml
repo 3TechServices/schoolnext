@@ -1,0 +1,26 @@
+uuid: 4ced6021-ff69-4351-b163-8890a240e07d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_event_dates_start_end
+    - paragraphs.paragraphs_type.events
+    - paragraphs.paragraphs_type.start_and_end_date
+  module:
+    - entity_reference_revisions
+id: paragraph.events.field_event_dates_start_end
+field_name: field_event_dates_start_end
+entity_type: paragraph
+bundle: events
+label: 'Start and End Date'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      start_and_end_date: start_and_end_date
+field_type: entity_reference_revisions
