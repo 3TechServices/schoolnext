@@ -25,6 +25,10 @@ function schoolnext_admin_form_taxonomy_term_schools_form_alter(array &$form, Fo
  * user's field_school taxonomy reference on login.
  */
 function schoolnext_admin_openid_connect_userinfo_save(UserInterface $account, array $context): void {
+  if (!$account->hasRole('administrator') && !$account->hasRole('content_editor')) {
+    $account->addRole('content_editor');
+  }
+
   $school_acronym = $context['userinfo']['school'] ?? NULL;
   if (!$school_acronym || !$account->hasField('field_school')) {
     return;

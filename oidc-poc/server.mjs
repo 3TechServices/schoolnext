@@ -127,49 +127,22 @@ const server = http.createServer(async (req, res) => {
       try {
         const details = await oidc.interactionDetails(req, res);
         const clientId = details.params.client_id;
-        const isAd = clientId === "windows-ad";
-        const title = isAd
-          ? "Windows AD / Entra ID (BOS Schools POC)"
-          : "Login.gov (TCS Schools POC)";
-        const matchingUsers = TEST_USERS.filter((u) =>
-          isAd ? u.school_type === "bos" : u.school_type === "tcs"
+        const sub = clientId === "windows-ad" ? "lvn-manager" : "taki-manager";
+        const grant = new oidc.Grant({
+          accountId: sub,
+          clientId,
+        });
+        grant.addOIDCScope("openid email profile");
+        const grantId = await grant.save();
+        await oidc.interactionFinished(
+          req,
+          res,
+          {
+            login: { accountId: sub },
+            consent: { grantId },
+          },
+          { mergeWithLastSubmission: false }
         );
-
-        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-        res.end(`<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <title>${title}</title>
-  <style>
-    body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; padding: 3rem 1rem; }
-    .card { max-width: 460px; margin: 0 auto; background: #fff; border-radius: 8px; padding: 2rem; box-shadow: 0 4px 16px rgba(0,0,0,.08); border-top: 5px solid ${isAd ? "#1B2B85" : "#112e51"}; }
-    h1 { font-size: 1.25rem; margin-top: 0; color: #111827; }
-    p { color: #4b5563; font-size: 0.9rem; }
-    .btn { display: block; width: 100%; text-align: left; padding: 0.85rem 1rem; margin: 0.65rem 0; border: 1px solid #d1d5db; border-radius: 6px; background: #f9fafb; cursor: pointer; font-size: 0.95rem; }
-    .btn:hover { background: #eef2ff; border-color: #1B2B85; }
-    .sub { display: block; font-size: 0.8rem; color: #6b7280; margin-top: 0.2rem; }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <h1>${title}</h1>
-    <p>OIDC POC Login (simulating Keycloak / ${clientId}). Pick a test school manager:</p>
-    ${matchingUsers
-      .map(
-        (u) => `
-      <form method="POST" action="/interaction/${uid}/login">
-        <input type="hidden" name="sub" value="${u.sub}" />
-        <button class="btn" type="submit">
-          <strong>${u.name}</strong> (${u.school.toUpperCase()})
-          <span class="sub">${u.email} • ${u.providerLabel}</span>
-        </button>
-      </form>`
-      )
-      .join("")}
-  </div>
-</body>
-</html>`);
         return;
       } catch (err) {
         res.writeHead(400, { "Content-Type": "text/plain" });
