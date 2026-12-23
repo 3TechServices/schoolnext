@@ -3,13 +3,11 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.paragraph.events.field_event_date
     - field.field.paragraph.events.field_event_dates_start_end
     - field.field.paragraph.events.field_event_description
     - field.field.paragraph.events.field_event_location
     - paragraphs.paragraphs_type.events
   module:
-    - datetime
     - paragraphs
     - text
 id: paragraph.events.default
@@ -17,12 +15,6 @@ targetEntityType: paragraph
 bundle: events
 mode: default
 content:
-  field_event_date:
-    type: datetime_default
-    weight: 0
-    region: content
-    settings: {  }
-    third_party_settings: {  }
   field_event_dates_start_end:
     type: paragraphs
     weight: 1
