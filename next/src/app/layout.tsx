@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Merriweather } from "next/font/google";
-import "@uswds/uswds/css/uswds.min.css";
+import "@uswds/uswds/css/uswds.css";
 import "../styles/school-theme.scss";
 import "./globals.css";
 
