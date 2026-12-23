@@ -17,12 +17,64 @@ dependencies:
     - image.style.thumbnail
     - node.type.home_page
   module:
+    - field_group
     - image
     - media_library
     - paragraphs
     - path
     - text
     - text_with_summary
+third_party_settings:
+  field_group:
+    group_hero:
+      children:
+        - field_hero_image
+        - field_hero_text
+      label: 'Hero Section'
+      region: content
+      parent_name: ''
+      weight: 2
+      format_type: details
+      format_settings:
+        open: true
+        required_fields: true
+    group_cta:
+      children:
+        - field_call_to_action_title
+        - field_call_to_action_information
+      label: 'Call to Action Section'
+      region: content
+      parent_name: ''
+      weight: 3
+      format_type: details
+      format_settings:
+        open: true
+        required_fields: true
+    group_resources:
+      children:
+        - field_resources_section
+      label: 'Resources Section'
+      region: content
+      parent_name: ''
+      weight: 4
+      format_type: details
+      format_settings:
+        open: false
+        required_fields: true
+    group_media:
+      children:
+        - field_media_title
+        - field_media_description
+        - field_media_section_image_field
+        - field_video
+      label: 'Media & Video Section'
+      region: content
+      parent_name: ''
+      weight: 5
+      format_type: details
+      format_settings:
+        open: false
+        required_fields: true
 id: node.home_page.default
 targetEntityType: node
 bundle: home_page

@@ -23,9 +23,62 @@ dependencies:
     - image.style.thumbnail
     - taxonomy.vocabulary.schools
   module:
+    - field_group
     - image
     - path
     - text
+third_party_settings:
+  field_group:
+    group_branding:
+      children:
+        - field_school_type
+        - field_subdomain
+        - field_primary_color
+        - field_secondary_color
+        - field_tagline
+        - field_grades
+        - field_logo
+      label: 'School Branding & Colors'
+      region: content
+      parent_name: ''
+      weight: 2
+      format_type: details
+      format_settings:
+        open: true
+        description: ''
+        required_fields: true
+    group_address:
+      children:
+        - field_phone
+        - field_address
+        - field_city
+        - field_state
+        - field_zip
+      label: 'Address & Contact'
+      region: content
+      parent_name: ''
+      weight: 3
+      format_type: details
+      format_settings:
+        open: true
+        description: ''
+        required_fields: true
+    group_social_media:
+      children:
+        - field_facebook
+        - field_instagram
+        - field_linkedin
+        - field_twitter
+        - field_youtube
+      label: 'Social Media'
+      region: content
+      parent_name: ''
+      weight: 20
+      format_type: details
+      format_settings:
+        open: false
+        description: ''
+        required_fields: true
 id: taxonomy_term.schools.default
 targetEntityType: taxonomy_term
 bundle: schools
