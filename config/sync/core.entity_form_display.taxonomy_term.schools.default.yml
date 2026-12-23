@@ -38,13 +38,13 @@ third_party_settings:
         - field_tagline
         - field_grades
         - field_logo
-      label: 'School Branding & Colors'
+      label: 'Branding & Colors'
       region: content
-      parent_name: ''
-      weight: 2
-      format_type: details
+      parent_name: group_school_tabs
+      weight: 1
+      format_type: tab
       format_settings:
-        open: true
+        formatter: open
         description: ''
         required_fields: true
     group_address:
@@ -56,11 +56,11 @@ third_party_settings:
         - field_zip
       label: 'Address & Contact'
       region: content
-      parent_name: ''
-      weight: 3
-      format_type: details
+      parent_name: group_school_tabs
+      weight: 2
+      format_type: tab
       format_settings:
-        open: true
+        formatter: closed
         description: ''
         required_fields: true
     group_social_media:
@@ -72,13 +72,26 @@ third_party_settings:
         - field_youtube
       label: 'Social Media'
       region: content
-      parent_name: ''
-      weight: 20
-      format_type: details
+      parent_name: group_school_tabs
+      weight: 3
+      format_type: tab
       format_settings:
-        open: false
+        formatter: closed
         description: ''
         required_fields: true
+    group_school_tabs:
+      children:
+        - group_branding
+        - group_address
+        - group_social_media
+      label: 'School Settings'
+      region: content
+      parent_name: ''
+      weight: 2
+      format_type: tabs
+      format_settings:
+        direction: horizontal
+        width_breakpoint: 640
 id: taxonomy_term.schools.default
 targetEntityType: taxonomy_term
 bundle: schools
