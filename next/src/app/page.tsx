@@ -106,7 +106,9 @@ export default async function HomePage({
       ? rawHeroUrl
       : `${drupalBaseUrl}${rawHeroUrl}`
     : null;
-  const heroTextHtml: string | undefined = homePage?.field_hero_text?.processed;
+  const heroTextHtml: string = (homePage?.field_hero_text?.processed ?? "").trim();
+  const hasHeroText =
+    heroTextHtml.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, "").trim().length > 0;
 
   const primary = school?.primaryColor ?? "#1B2B85";
   const secondary = school?.secondaryColor ?? "#A9AEB1";
@@ -167,7 +169,7 @@ export default async function HomePage({
           }
         >
           <div className="grid-container">
-            {heroTextHtml ? (
+            {hasHeroText ? (
               <div
                 className="usa-hero__callout school-hero__callout"
                 dangerouslySetInnerHTML={{ __html: heroTextHtml }}
