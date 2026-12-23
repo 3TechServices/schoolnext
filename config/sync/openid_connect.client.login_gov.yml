@@ -1,0 +1,20 @@
+uuid: 09a0b0b2-85e0-4ab3-a4ff-3b72c3bad305
+langcode: en
+status: true
+dependencies: {  }
+id: login_gov
+label: 'Login.gov (TCS)'
+plugin: generic
+settings:
+  client_id: login-gov
+  client_secret: login-gov-poc-secret
+  iss_allowed_domains: ''
+  issuer_url: 'http://127.0.0.1:8080'
+  authorization_endpoint: 'http://127.0.0.1:8080/auth'
+  token_endpoint: 'http://127.0.0.1:8080/token'
+  userinfo_endpoint: 'http://127.0.0.1:8080/me'
+  end_session_endpoint: 'http://127.0.0.1:8080/session/end'
+  scopes:
+    - openid
+    - email
+    - profile

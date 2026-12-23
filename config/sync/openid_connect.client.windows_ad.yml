@@ -1,0 +1,20 @@
+uuid: 2c38b7f1-0d98-4332-b55d-fa22eeba2477
+langcode: en
+status: true
+dependencies: {  }
+id: windows_ad
+label: 'Windows AD (BOS)'
+plugin: generic
+settings:
+  client_id: windows-ad
+  client_secret: windows-ad-poc-secret
+  iss_allowed_domains: ''
+  issuer_url: 'http://127.0.0.1:8080'
+  authorization_endpoint: 'http://127.0.0.1:8080/auth'
+  token_endpoint: 'http://127.0.0.1:8080/token'
+  userinfo_endpoint: 'http://127.0.0.1:8080/me'
+  end_session_endpoint: 'http://127.0.0.1:8080/session/end'
+  scopes:
+    - openid
+    - email
+    - profile

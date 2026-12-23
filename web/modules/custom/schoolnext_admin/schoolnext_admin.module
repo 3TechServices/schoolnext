@@ -6,6 +6,7 @@
  */
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\user\UserInterface;
 
 /**
  * Implements hook_form_taxonomy_term_schools_form_alter().
@@ -14,5 +15,27 @@ function schoolnext_admin_form_taxonomy_term_schools_form_alter(array &$form, Fo
   // Keep Relations below School Logo; field_group manages form accordions.
   if (isset($form['relations'])) {
     $form['relations']['#weight'] = 25;
+  }
+}
+
+/**
+ * Implements hook_openid_connect_userinfo_save().
+ *
+ * Maps the OIDC "school" claim (acronym like lvn, sis, taki, cola) to the
+ * user's field_school taxonomy reference on login.
+ */
+function schoolnext_admin_openid_connect_userinfo_save(UserInterface $account, array $context): void {
+  $school_acronym = $context['userinfo']['school'] ?? NULL;
+  if (!$school_acronym || !$account->hasField('field_school')) {
+    return;
+  }
+  $terms = \Drupal::entityTypeManager()
+    ->getStorage('taxonomy_term')
+    ->loadByProperties([
+      'vid' => 'schools',
+      'field_subdomain' => strtolower((string) $school_acronym),
+    ]);
+  if ($term = reset($terms)) {
+    $account->set('field_school', $term->id());
   }
 }

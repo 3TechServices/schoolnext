@@ -24,6 +24,7 @@
         "drupal/field_group": "^4.1",
         "drupal/jsonapi_search_api": "^1.1",
         "drupal/next": "^2.1",
+        "drupal/openid_connect": "^3.0@alpha",
         "drupal/paragraphs": "^1.23",
         "drupal/search_api": "^1.44",
         "drupal/uswds_base": "^3.12",

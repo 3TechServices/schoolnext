@@ -22,3 +22,6 @@
 /next/.next/
 /next/out/
 /next/.env*.local
+
+# OIDC POC
+/oidc-poc/node_modules/
