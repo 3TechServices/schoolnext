@@ -77,6 +77,9 @@ const oidc = new Provider(ISSUER, {
   features: {
     devInteractions: { enabled: false },
   },
+  pkce: {
+    required: () => false,
+  },
   interactions: {
     url(_ctx, interaction) {
       return `/interaction/${interaction.uid}`;
