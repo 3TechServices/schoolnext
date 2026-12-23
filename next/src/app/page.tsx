@@ -53,6 +53,7 @@ export default async function HomePage({
 
   let school: SchoolConfig | null = null;
   let allSchools: SchoolConfig[] = [];
+  let homePage: DrupalNode | null = null;
   let articles: DrupalNode[] = [];
   let pages: DrupalNode[] = [];
   let fetchError: string | null = null;
@@ -64,7 +65,15 @@ export default async function HomePage({
     ]);
 
     if (school) {
-      [articles, pages] = await Promise.all([
+      const [homePages, articleList, pageList] = await Promise.all([
+        drupal.getResourceCollection<DrupalNode[]>("node--home_page", {
+          params: {
+            "filter[status]": 1,
+            "filter[field_school.field_subdomain]": school.subdomain,
+            include: "field_hero_image",
+            "page[limit]": 1,
+          },
+        }),
         drupal.getResourceCollection<DrupalNode[]>("node--article", {
           params: {
             "filter[status]": 1,
@@ -82,11 +91,22 @@ export default async function HomePage({
           },
         }),
       ]);
+      homePage = homePages[0] ?? null;
+      articles = articleList;
+      pages = pageList;
     }
   } catch (err) {
     fetchError =
       err instanceof Error ? err.message : "Unable to connect to Drupal 11.";
   }
+
+  const rawHeroUrl: string | undefined = homePage?.field_hero_image?.uri?.url;
+  const heroImageUrl = rawHeroUrl
+    ? rawHeroUrl.startsWith("http")
+      ? rawHeroUrl
+      : `${drupalBaseUrl}${rawHeroUrl}`
+    : null;
+  const heroTextHtml: string | undefined = homePage?.field_hero_text?.processed;
 
   const primary = school?.primaryColor ?? "#1B2B85";
   const secondary = school?.secondaryColor ?? "#A9AEB1";
@@ -135,23 +155,38 @@ export default async function HomePage({
         drupalBaseUrl={drupalBaseUrl}
       />
 
-      {/* USWDS Hero */}
+      {/* USWDS Hero (driven by Home Page content type when available) */}
       {school && (
-        <section className="school-hero" aria-label="School introduction">
+        <section
+          className="usa-hero school-hero"
+          aria-label="School hero"
+          style={
+            heroImageUrl
+              ? { backgroundImage: `url("${heroImageUrl}")` }
+              : undefined
+          }
+        >
           <div className="grid-container">
-            <div className="school-hero__callout">
-              <h1 className="usa-hero__heading margin-top-0">
-                {school.name}
-              </h1>
-              {school.tagline && (
-                <p className="font-sans-md margin-bottom-2">{school.tagline}</p>
-              )}
-              <div className="font-sans-xs">
-                {school.fullAddress && <span>{school.fullAddress}</span>}
-                {school.fullAddress && school.phone && <span> • </span>}
-                {school.phone && <span>{school.phone}</span>}
+            {heroTextHtml ? (
+              <div
+                className="usa-hero__callout school-hero__callout"
+                dangerouslySetInnerHTML={{ __html: heroTextHtml }}
+              />
+            ) : !homePage ? (
+              <div className="school-hero__callout">
+                <h1 className="usa-hero__heading margin-top-0">
+                  {school.name}
+                </h1>
+                {school.tagline && (
+                  <p className="font-sans-md margin-bottom-2">{school.tagline}</p>
+                )}
+                <div className="font-sans-xs">
+                  {school.fullAddress && <span>{school.fullAddress}</span>}
+                  {school.fullAddress && school.phone && <span> • </span>}
+                  {school.phone && <span>{school.phone}</span>}
+                </div>
               </div>
-            </div>
+            ) : null}
           </div>
         </section>
       )}
