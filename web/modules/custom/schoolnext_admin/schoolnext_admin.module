@@ -39,3 +39,16 @@ function schoolnext_admin_openid_connect_userinfo_save(UserInterface $account, a
     $account->set('field_school', $term->id());
   }
 }
+
+/**
+ * Implements hook_form_openid_connect_login_form_alter().
+ */
+function schoolnext_admin_form_openid_connect_login_form_alter(array &$form, FormStateInterface $form_state): void {
+  $form['#attributes']['class'][] = 'schoolnext-oidc-login-form';
+  if (isset($form['openid_connect_client_windows_ad_login'])) {
+    $form['openid_connect_client_windows_ad_login']['#weight'] = 0;
+  }
+  if (isset($form['openid_connect_client_login_gov_login'])) {
+    $form['openid_connect_client_login_gov_login']['#weight'] = 1;
+  }
+}

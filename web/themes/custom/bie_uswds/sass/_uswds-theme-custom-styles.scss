@@ -21,3 +21,18 @@ i.e.
 */
 
 @use "uswds-core" as *;
+
+.usa-form.schoolnext-oidc-login-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  max-width: 100%;
+  margin-top: 1.5rem;
+
+  .usa-button {
+    margin-top: 0;
+    width: auto;
+  }
+}
