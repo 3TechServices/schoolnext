@@ -74,7 +74,15 @@ export default async function HomePage({
           params: {
             "filter[status]": 1,
             "filter[field_school.field_subdomain]": school.subdomain,
-            include: "field_hero_image",
+            include: [
+              "field_hero_image",
+              "field_events_items",
+              "field_events_items.field_event_type",
+              "field_events_items.field_event_details",
+              "field_news_items",
+              "field_news_items.field_news_images.field_media_image_1",
+              "field_news_items.field_type",
+            ].join(","),
             "page[limit]": 1,
           },
         }),
@@ -114,8 +122,14 @@ export default async function HomePage({
         }),
       ]);
       homePage = homePages[0] ?? null;
-      events = eventList;
-      news = newsList;
+      const curatedEvents = Array.isArray(homePage?.field_events_items)
+        ? homePage.field_events_items.filter((e: DrupalNode) => e?.status !== false)
+        : [];
+      const curatedNews = Array.isArray(homePage?.field_news_items)
+        ? homePage.field_news_items.filter((n: DrupalNode) => n?.status !== false)
+        : [];
+      events = curatedEvents.length > 0 ? curatedEvents : eventList;
+      news = curatedNews.length > 0 ? curatedNews : newsList;
       articles = articleList;
       pages = pageList;
     }

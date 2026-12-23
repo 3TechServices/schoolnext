@@ -1,0 +1,24 @@
+uuid: 0cd9bb66-e117-4dd4-aa8d-43919c1c5e6b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_events_items
+    - node.type.events
+    - node.type.home_page
+id: node.home_page.field_events_items
+field_name: field_events_items
+entity_type: node
+bundle: home_page
+label: 'Featured Events'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      events: events
+field_type: entity_reference

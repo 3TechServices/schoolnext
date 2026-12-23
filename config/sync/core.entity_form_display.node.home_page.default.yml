@@ -6,11 +6,13 @@ dependencies:
     - field.field.node.home_page.body
     - field.field.node.home_page.field_call_to_action_information
     - field.field.node.home_page.field_call_to_action_title
+    - field.field.node.home_page.field_events_items
     - field.field.node.home_page.field_hero_image
     - field.field.node.home_page.field_hero_text
     - field.field.node.home_page.field_media_description
     - field.field.node.home_page.field_media_section_image_field
     - field.field.node.home_page.field_media_title
+    - field.field.node.home_page.field_news_items
     - field.field.node.home_page.field_resources_section
     - field.field.node.home_page.field_school
     - field.field.node.home_page.field_video
@@ -81,6 +83,7 @@ third_party_settings:
         - group_cta
         - group_resources
         - group_media
+        - group_news_events
       label: 'Home Page Sections'
       region: content
       parent_name: ''
@@ -89,6 +92,18 @@ third_party_settings:
       format_settings:
         direction: horizontal
         width_breakpoint: 640
+    group_news_events:
+      children:
+        - field_events_items
+        - field_news_items
+      label: 'News & Events'
+      region: content
+      parent_name: group_home_tabs
+      weight: 5
+      format_type: tab
+      format_settings:
+        formatter: closed
+        required_fields: true
 id: node.home_page.default
 targetEntityType: node
 bundle: home_page
@@ -136,6 +151,16 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_events_items:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: 'Start typing title...'
+    third_party_settings: {  }
   field_hero_image:
     type: image_image
     weight: 123
@@ -175,6 +200,16 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_news_items:
+    type: entity_reference_autocomplete
+    weight: 2
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: 'Start typing title...'
     third_party_settings: {  }
   field_resources_section:
     type: paragraphs
