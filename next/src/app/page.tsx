@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import Link from "next/link";
 import type { DrupalNode } from "next-drupal";
+import { EventsSection } from "@/components/EventsSection";
 import { GovBanner } from "@/components/GovBanner";
 import { SchoolFooter } from "@/components/SchoolFooter";
 import { SchoolHeader } from "@/components/SchoolHeader";
@@ -54,6 +55,7 @@ export default async function HomePage({
   let school: SchoolConfig | null = null;
   let allSchools: SchoolConfig[] = [];
   let homePage: DrupalNode | null = null;
+  let events: DrupalNode[] = [];
   let articles: DrupalNode[] = [];
   let pages: DrupalNode[] = [];
   let fetchError: string | null = null;
@@ -65,13 +67,22 @@ export default async function HomePage({
     ]);
 
     if (school) {
-      const [homePages, articleList, pageList] = await Promise.all([
+      const [homePages, eventList, articleList, pageList] = await Promise.all([
         drupal.getResourceCollection<DrupalNode[]>("node--home_page", {
           params: {
             "filter[status]": 1,
             "filter[field_school.field_subdomain]": school.subdomain,
             include: "field_hero_image",
             "page[limit]": 1,
+          },
+        }),
+        drupal.getResourceCollection<DrupalNode[]>("node--events", {
+          params: {
+            "filter[status]": 1,
+            "filter[field_school.field_subdomain]": school.subdomain,
+            include: "field_event_type,field_event_details",
+            sort: "field_event_details.field_start_date",
+            "page[limit]": 3,
           },
         }),
         drupal.getResourceCollection<DrupalNode[]>("node--article", {
@@ -92,6 +103,7 @@ export default async function HomePage({
         }),
       ]);
       homePage = homePages[0] ?? null;
+      events = eventList;
       articles = articleList;
       pages = pageList;
     }
@@ -192,6 +204,9 @@ export default async function HomePage({
           </div>
         </section>
       )}
+
+      {/* School Calendar (3 upcoming events from node--events) */}
+      {school && <EventsSection events={events} />}
 
       {/* Resources Band (matching taki.bie.edu / lvn.bie.edu) */}
       {school && (

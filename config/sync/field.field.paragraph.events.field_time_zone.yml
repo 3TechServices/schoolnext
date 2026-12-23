@@ -1,0 +1,21 @@
+uuid: 416e777b-bd8d-4903-b13d-d6db17ae08f1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_time_zone
+    - paragraphs.paragraphs_type.events
+  module:
+    - options
+id: paragraph.events.field_time_zone
+field_name: field_time_zone
+entity_type: paragraph
+bundle: events
+label: 'Time Zone'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

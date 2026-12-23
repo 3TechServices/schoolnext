@@ -3,9 +3,12 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.events.field_end_date
     - field.field.paragraph.events.field_event_date
     - field.field.paragraph.events.field_event_description
     - field.field.paragraph.events.field_event_location
+    - field.field.paragraph.events.field_start_date
+    - field.field.paragraph.events.field_time_zone
     - paragraphs.paragraphs_type.events
   module:
     - datetime
@@ -15,6 +18,12 @@ targetEntityType: paragraph
 bundle: events
 mode: default
 content:
+  field_end_date:
+    type: datetime_default
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_event_date:
     type: datetime_default
     weight: 0
@@ -36,6 +45,18 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_start_date:
+    type: datetime_default
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_time_zone:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
     third_party_settings: {  }
 hidden:
   created: true

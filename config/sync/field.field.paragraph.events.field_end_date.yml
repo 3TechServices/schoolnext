@@ -1,0 +1,21 @@
+uuid: b957767b-34a6-4e3d-ab5a-9829d37a31a7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_end_date
+    - paragraphs.paragraphs_type.events
+  module:
+    - datetime
+id: paragraph.events.field_end_date
+field_name: field_end_date
+entity_type: paragraph
+bundle: events
+label: 'End Date & Time'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

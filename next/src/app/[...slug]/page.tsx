@@ -10,7 +10,7 @@ import { getSchoolBySubdomain, resolveSubdomain } from "@/lib/school";
 
 export const dynamic = "force-dynamic";
 
-const NODE_TYPES = ["node--article", "node--page"];
+const NODE_TYPES = ["node--article", "node--page", "node--events", "node--news", "node--personnel"];
 
 export default async function DrupalSlugPage({
   params,

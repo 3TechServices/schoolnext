@@ -1,0 +1,21 @@
+uuid: 6f4afb95-ff87-446a-9636-26d807436b76
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_start_date
+    - paragraphs.paragraphs_type.events
+  module:
+    - datetime
+id: paragraph.events.field_start_date
+field_name: field_start_date
+entity_type: paragraph
+bundle: events
+label: 'Start Date & Time'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime
