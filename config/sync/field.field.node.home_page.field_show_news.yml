@@ -1,0 +1,23 @@
+uuid: a67a6a37-3046-44eb-af1b-30719808a1a7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_show_news
+    - node.type.home_page
+id: node.home_page.field_show_news
+field_name: field_show_news
+entity_type: node
+bundle: home_page
+label: 'Show News'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

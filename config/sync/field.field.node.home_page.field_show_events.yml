@@ -1,0 +1,23 @@
+uuid: 931c6598-3da9-43da-b0a6-368fe0c512b2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_show_events
+    - node.type.home_page
+id: node.home_page.field_show_events
+field_name: field_show_events
+entity_type: node
+bundle: home_page
+label: 'Show School Calendar (Events)'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

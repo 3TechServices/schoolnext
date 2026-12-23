@@ -1,18 +1,17 @@
-uuid: f70c5fa2-4d1c-45e5-81db-5b9082463ec4
+uuid: da3df3e6-efa7-4361-8b01-6311cd360d56
 langcode: en
 status: true
 dependencies:
   module:
     - node
-id: node.field_events_items
-field_name: field_events_items
+id: node.field_show_events
+field_name: field_show_events
 entity_type: node
-type: entity_reference
-settings:
-  target_type: node
+type: boolean
+settings: {  }
 module: core
 locked: false
-cardinality: -1
+cardinality: 1
 translatable: true
 indexes: {  }
 persist_with_no_fields: false

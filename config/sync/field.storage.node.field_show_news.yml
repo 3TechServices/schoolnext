@@ -1,18 +1,17 @@
-uuid: a09f027c-4e9c-4702-b376-a281d7f3264f
+uuid: 68e2de9e-78a5-406d-9081-b28999b4e4e9
 langcode: en
 status: true
 dependencies:
   module:
     - node
-id: node.field_news_items
-field_name: field_news_items
+id: node.field_show_news
+field_name: field_show_news
 entity_type: node
-type: entity_reference
-settings:
-  target_type: node
+type: boolean
+settings: {  }
 module: core
 locked: false
-cardinality: -1
+cardinality: 1
 translatable: true
 indexes: {  }
 persist_with_no_fields: false
