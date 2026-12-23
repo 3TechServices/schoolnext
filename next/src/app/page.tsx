@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { DrupalNode } from "next-drupal";
 import { EventsSection } from "@/components/EventsSection";
 import { GovBanner } from "@/components/GovBanner";
+import { NewsSection } from "@/components/NewsSection";
 import { SchoolFooter } from "@/components/SchoolFooter";
 import { SchoolHeader } from "@/components/SchoolHeader";
 import { drupal, drupalBaseUrl } from "@/lib/drupal";
@@ -56,6 +57,7 @@ export default async function HomePage({
   let allSchools: SchoolConfig[] = [];
   let homePage: DrupalNode | null = null;
   let events: DrupalNode[] = [];
+  let news: DrupalNode[] = [];
   let articles: DrupalNode[] = [];
   let pages: DrupalNode[] = [];
   let fetchError: string | null = null;
@@ -67,7 +69,7 @@ export default async function HomePage({
     ]);
 
     if (school) {
-      const [homePages, eventList, articleList, pageList] = await Promise.all([
+      const [homePages, eventList, newsList, articleList, pageList] = await Promise.all([
         drupal.getResourceCollection<DrupalNode[]>("node--home_page", {
           params: {
             "filter[status]": 1,
@@ -82,6 +84,15 @@ export default async function HomePage({
             "filter[field_school.field_subdomain]": school.subdomain,
             include: "field_event_type,field_event_details",
             sort: "field_event_details.field_start_date",
+            "page[limit]": 3,
+          },
+        }),
+        drupal.getResourceCollection<DrupalNode[]>("node--news", {
+          params: {
+            "filter[status]": 1,
+            "filter[field_school.field_subdomain]": school.subdomain,
+            include: "field_news_images.field_media_image_1,field_type",
+            sort: "-field_news_date",
             "page[limit]": 3,
           },
         }),
@@ -104,6 +115,7 @@ export default async function HomePage({
       ]);
       homePage = homePages[0] ?? null;
       events = eventList;
+      news = newsList;
       articles = articleList;
       pages = pageList;
     }
@@ -234,7 +246,10 @@ export default async function HomePage({
         </section>
       )}
 
-      {/* Main Content: News & School Pages */}
+      {/* School News (3 latest news items from node--news) */}
+      {school && <NewsSection news={news} drupalBaseUrl={drupalBaseUrl} />}
+
+      {/* Main Content: Articles & School Pages */}
       <main id="news" className="usa-section flex-1">
         <div className="grid-container">
           {fetchError ? (
