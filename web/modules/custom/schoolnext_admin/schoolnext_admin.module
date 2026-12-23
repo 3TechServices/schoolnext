@@ -6,6 +6,8 @@
  */
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Routing\TrustedRedirectResponse;
+use Drupal\user\Entity\User;
 use Drupal\user\UserInterface;
 
 /**
@@ -55,4 +57,38 @@ function schoolnext_admin_form_openid_connect_login_form_alter(array &$form, For
   if (isset($form['openid_connect_client_login_gov_login'])) {
     $form['openid_connect_client_login_gov_login']['#weight'] = 1;
   }
+}
+
+/**
+ * Implements hook_openid_connect_redirect_logout_alter().
+ *
+ * Redirects users back to their assigned school's Next.js homepage on logout.
+ */
+function schoolnext_admin_openid_connect_redirect_logout_alter(array &$rsp, array $context): void {
+  $uid = \Drupal::currentUser()->id();
+  if (!$uid) {
+    return;
+  }
+
+  $account = User::load($uid);
+  if (!$account || !$account->hasField('field_school') || $account->get('field_school')->isEmpty()) {
+    return;
+  }
+
+  $term = $account->get('field_school')->entity;
+  if (!$term || !$term->hasField('field_subdomain') || $term->get('field_subdomain')->isEmpty()) {
+    return;
+  }
+
+  $subdomain = strtolower(trim((string) $term->get('field_subdomain')->value));
+  if ($subdomain === '') {
+    return;
+  }
+
+  $host = \Drupal::request()->getHost();
+  $school_url = str_ends_with($host, 'schoolnext.test')
+    ? "http://{$subdomain}.schoolnext.test/"
+    : "https://{$subdomain}.bieschool.website/";
+
+  $rsp['response'] = new TrustedRedirectResponse($school_url);
 }
