@@ -1,0 +1,19 @@
+uuid: 5c3e12d4-8b2f-4e1a-9a67-2c4d9f1b8e30
+langcode: en
+status: true
+dependencies:
+  module:
+    - link
+    - taxonomy
+id: taxonomy_term.field_header_links
+field_name: field_header_links
+entity_type: taxonomy_term
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,6 +1,12 @@
 import type { DrupalTaxonomyTerm } from "next-drupal";
 import { drupal, drupalBaseUrl } from "@/lib/drupal";
 
+export interface HeaderLink {
+  title: string;
+  url: string;
+  external: boolean;
+}
+
 export interface SchoolConfig {
   id: string;
   tid: number;
@@ -23,6 +29,7 @@ export interface SchoolConfig {
   linkedin: string;
   twitter: string;
   youtube: string;
+  headerLinks: HeaderLink[];
   logoUrl: string | null;
 }
 
@@ -43,6 +50,7 @@ interface SchoolTerm extends DrupalTaxonomyTerm {
   field_linkedin?: string;
   field_twitter?: string;
   field_youtube?: string;
+  field_header_links?: Array<{ uri?: string; title?: string }>;
   field_logo?: {
     uri?: { url?: string };
     resourceIdObjMeta?: { alt?: string };
@@ -99,6 +107,26 @@ function mapSchoolTerm(term: SchoolTerm): SchoolConfig {
     linkedin: term.field_linkedin ?? "",
     twitter: term.field_twitter ?? "",
     youtube: term.field_youtube ?? "",
+    headerLinks: (term.field_header_links ?? [])
+      .filter((item) => item?.title && item?.uri)
+      .map((item) => {
+        const rawUri = item.uri ?? "#";
+        let url = rawUri;
+        if (rawUri === "internal:#") {
+          url = "#";
+        } else if (rawUri.startsWith("internal:")) {
+          const p = rawUri.slice("internal:".length);
+          url = p.startsWith("/") || p.startsWith("#") ? p : `/${p}`;
+        } else if (rawUri.startsWith("entity:node/")) {
+          url = `/node/${rawUri.slice("entity:node/".length)}`;
+        }
+        const external = url.startsWith("http://") || url.startsWith("https://");
+        return {
+          title: item.title ?? "",
+          url,
+          external,
+        };
+      }),
     logoUrl,
   };
 }

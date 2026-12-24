@@ -96,12 +96,28 @@ export function SchoolHeader({
 
           <div className="usa-nav__secondary school-header__secondary">
             <ul className="usa-nav__secondary-links">
-              <li className="usa-nav__secondary-item">
-                <Link href="/#resources">Parent Resources</Link>
-              </li>
-              <li className="usa-nav__secondary-item">
-                <a href={`${drupalBaseUrl}/user/login`}>Staff Login</a>
-              </li>
+              {school?.headerLinks && school.headerLinks.length > 0 ? (
+                school.headerLinks.map((link, idx) => (
+                  <li key={`${link.title}-${idx}`} className="usa-nav__secondary-item">
+                    {link.external ? (
+                      <a href={link.url}>{link.title}</a>
+                    ) : link.url === "/user/login" ? (
+                      <a href={`${drupalBaseUrl}/user/login`}>{link.title}</a>
+                    ) : (
+                      <Link href={link.url}>{link.title}</Link>
+                    )}
+                  </li>
+                ))
+              ) : (
+                <>
+                  <li className="usa-nav__secondary-item">
+                    <Link href="/#resources">Parent Resources</Link>
+                  </li>
+                  <li className="usa-nav__secondary-item">
+                    <a href={`${drupalBaseUrl}/user/login`}>Staff Login</a>
+                  </li>
+                </>
+              )}
             </ul>
 
             <section aria-label="Search component">

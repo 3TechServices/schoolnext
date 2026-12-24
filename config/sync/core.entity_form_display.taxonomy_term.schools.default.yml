@@ -7,6 +7,7 @@ dependencies:
     - field.field.taxonomy_term.schools.field_city
     - field.field.taxonomy_term.schools.field_facebook
     - field.field.taxonomy_term.schools.field_grades
+    - field.field.taxonomy_term.schools.field_header_links
     - field.field.taxonomy_term.schools.field_instagram
     - field.field.taxonomy_term.schools.field_linkedin
     - field.field.taxonomy_term.schools.field_logo
@@ -25,6 +26,7 @@ dependencies:
   module:
     - field_group
     - image
+    - link
     - path
     - text
 third_party_settings:
@@ -79,11 +81,24 @@ third_party_settings:
         formatter: closed
         description: ''
         required_fields: true
+    group_header_links:
+      children:
+        - field_header_links
+      label: 'Header Links'
+      region: content
+      parent_name: group_school_tabs
+      weight: 4
+      format_type: tab
+      format_settings:
+        formatter: closed
+        description: ''
+        required_fields: true
     group_school_tabs:
       children:
         - group_branding
         - group_address
         - group_social_media
+        - group_header_links
       label: 'School Settings'
       region: content
       parent_name: ''
@@ -136,6 +151,14 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_header_links:
+    type: link_default
+    weight: 19
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
     third_party_settings: {  }
   field_instagram:
     type: string_textfield
