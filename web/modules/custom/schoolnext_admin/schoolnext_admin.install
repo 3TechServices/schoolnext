@@ -13,11 +13,37 @@ use Drupal\field\Entity\FieldStorageConfig;
  */
 function schoolnext_admin_update_11001(): void {
   $storage = FieldStorageConfig::loadByName('paragraph', 'field_resources_section_backgrou');
-  if ($storage && $storage->getType() === 'image') {
+  if (!$storage || $storage->getType() !== 'image') {
+    return;
+  }
+
+  try {
     if ($field = FieldConfig::loadByName('paragraph', 'homepage_resources', 'field_resources_section_backgrou')) {
       $field->delete();
     }
     $storage->delete();
     field_purge_batch(100);
+  }
+  catch (\Throwable $e) {
+    // If a legacy field table is missing on prod, remove the stale config and
+    // installed schema definition directly so drush cim can recreate it cleanly.
+    \Drupal::configFactory()
+      ->getEditable('field.field.paragraph.homepage_resources.field_resources_section_backgrou')
+      ->delete();
+    \Drupal::configFactory()
+      ->getEditable('field.storage.paragraph.field_resources_section_backgrou')
+      ->delete();
+    \Drupal::service('entity.last_installed_schema.repository')
+      ->deleteLastInstalledFieldStorageDefinition($storage);
+
+    $schema = \Drupal::database()->schema();
+    foreach (['paragraph__field_resources_section_backgrou', 'paragraph_r__99766c4ef8'] as $table) {
+      if ($schema->tableExists($table)) {
+        $schema->dropTable($table);
+      }
+    }
+
+    \Drupal::entityTypeManager()->clearCachedDefinitions();
+    \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
   }
 }
