@@ -341,6 +341,7 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
   .school-resources {
     position: relative;
     background-color: var(--school-primary);
+    background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
     color: #ffffff;
@@ -351,7 +352,7 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
       content: "";
       position: absolute;
       inset: 0;
-      background-color: color-mix(in srgb, var(--school-primary) 82%, transparent);
+      background-color: color-mix(in srgb, var(--school-primary) 85%, transparent);
       z-index: 0;
     }
 
