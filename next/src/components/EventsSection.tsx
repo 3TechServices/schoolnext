@@ -35,9 +35,9 @@ export function EventsSection({
   }
 
   return (
-    <section className="usa-section" aria-label="School Calendar">
+    <section className="usa-section school-events" aria-label="School Calendar">
       <div className="grid-container">
-        <h2 className="school-section-heading text-center">School Calendar</h2>
+        <h2 className="school-events__heading">School Calendar</h2>
 
         <ul className="usa-card-group">
           {events.map((event) => {

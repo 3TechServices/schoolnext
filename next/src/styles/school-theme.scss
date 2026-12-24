@@ -323,6 +323,21 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
     }
   }
 
+  .school-events {
+    background-color: #ffffff;
+    background-image: url("/img/bgPotteryArtwork.png");
+    background-repeat: repeat-x;
+    background-position: top left;
+
+    &__heading {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--school-primary);
+      margin: 0 0 1.75rem;
+    }
+  }
+
   .school-resources {
     background-color: var(--school-primary);
     color: #ffffff;
