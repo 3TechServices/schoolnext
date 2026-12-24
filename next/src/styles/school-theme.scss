@@ -269,12 +269,12 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
   }
 
   .school-spotlight {
-    background-color: var(--school-secondary);
-    color: #1b1b1b;
+    background-color: var(--school-primary);
+    color: #ffffff;
     padding: 3rem 0;
 
     &__title {
-      color: var(--school-primary);
+      color: #ffffff;
       font-size: clamp(1.75rem, 2.5vw, 2.25rem);
       font-weight: 700;
       margin: 0 0 1rem;
@@ -283,7 +283,7 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
     &__body {
       font-size: 1.05rem;
       line-height: 1.65;
-      color: #1b1b1b;
+      color: #ffffff;
 
       p:last-child {
         margin-bottom: 0;
