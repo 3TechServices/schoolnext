@@ -58,8 +58,6 @@ export default async function HomePage({
   let homePage: DrupalNode | null = null;
   let events: DrupalNode[] = [];
   let news: DrupalNode[] = [];
-  let articles: DrupalNode[] = [];
-  let pages: DrupalNode[] = [];
   let fetchError: string | null = null;
 
   try {
@@ -69,7 +67,7 @@ export default async function HomePage({
     ]);
 
     if (school) {
-      const [homePages, eventList, newsList, articleList, pageList] = await Promise.all([
+      const [homePages, eventList, newsList] = await Promise.all([
         drupal.getResourceCollection<DrupalNode[]>("node--home_page", {
           params: {
             "filter[status]": 1,
@@ -97,28 +95,10 @@ export default async function HomePage({
             "page[limit]": 3,
           },
         }),
-        drupal.getResourceCollection<DrupalNode[]>("node--article", {
-          params: {
-            "filter[status]": 1,
-            "filter[field_school.field_subdomain]": school.subdomain,
-            "fields[node--article]": "title,path,body,created,drupal_internal__nid",
-            sort: "-created",
-          },
-        }),
-        drupal.getResourceCollection<DrupalNode[]>("node--page", {
-          params: {
-            "filter[status]": 1,
-            "filter[field_school.field_subdomain]": school.subdomain,
-            "fields[node--page]": "title,path,body,created,drupal_internal__nid",
-            sort: "-created",
-          },
-        }),
       ]);
       homePage = homePages[0] ?? null;
       events = homePage?.field_show_events === false ? [] : eventList;
       news = homePage?.field_show_news === false ? [] : newsList;
-      articles = articleList;
-      pages = pageList;
     }
   } catch (err) {
     fetchError =
@@ -250,111 +230,36 @@ export default async function HomePage({
       {/* School News (3 latest news items from node--news) */}
       {school && <NewsSection news={news} drupalBaseUrl={drupalBaseUrl} />}
 
-      {/* Main Content: Articles & School Pages */}
-      <main id="news" className="usa-section flex-1">
-        <div className="grid-container">
-          {fetchError ? (
-            <div className="usa-alert usa-alert--warning">
-              <div className="usa-alert__body">
-                <h2 className="usa-alert__heading">
-                  Drupal 11 backend not reachable
-                </h2>
-                <p className="usa-alert__text">{fetchError}</p>
-              </div>
-            </div>
-          ) : !school ? (
-            <div className="usa-alert usa-alert--info">
-              <div className="usa-alert__body">
-                <h2 className="usa-alert__heading">
-                  No school configured for acronym &ldquo;{subdomain.toUpperCase()}&rdquo;
-                </h2>
-                <p className="usa-alert__text">
-                  Create a term in Drupal&apos;s <strong>Schools</strong>{" "}
-                  vocabulary with <code>field_subdomain = {subdomain}</code>.
-                </p>
-              </div>
-            </div>
-          ) : (
-            <div className="grid-row grid-gap">
-              <div className="tablet:grid-col-8">
-                <h2 className="school-section-heading">News</h2>
-                {articles.length === 0 ? (
-                  <p>No news published for {school.name} yet.</p>
-                ) : (
-                  <ul className="usa-card-group">
-                    {articles.map((node) => (
-                      <li key={node.id} className="usa-card tablet:grid-col-12">
-                        <div className="usa-card__container">
-                          <div className="usa-card__header">
-                            <h3 className="usa-card__heading">
-                              <Link
-                                href={
-                                  node.path?.alias ||
-                                  `/node/${node.drupal_internal__nid}`
-                                }
-                                className="school-link text-no-underline"
-                              >
-                                {node.title}
-                              </Link>
-                            </h3>
-                          </div>
-                          {node.body?.processed && (
-                            <div
-                              className="usa-card__body"
-                              dangerouslySetInnerHTML={{
-                                __html: node.body.processed,
-                              }}
-                            />
-                          )}
-                          <div className="usa-card__footer">
-                            <Link
-                              href={
-                                node.path?.alias ||
-                                `/node/${node.drupal_internal__nid}`
-                              }
-                              className="usa-button school-btn-primary"
-                            >
-                              Read more
-                            </Link>
-                          </div>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-
-              <aside className="tablet:grid-col-4">
-                <div className="usa-summary-box">
-                  <div className="usa-summary-box__body">
-                    <h2 className="usa-summary-box__heading">School Pages</h2>
-                    <div className="usa-summary-box__text">
-                      {pages.length === 0 ? (
-                        <p>No pages published yet.</p>
-                      ) : (
-                        <ul className="usa-list">
-                          {pages.map((node) => (
-                            <li key={node.id}>
-                              <Link
-                                href={
-                                  node.path?.alias ||
-                                  `/node/${node.drupal_internal__nid}`
-                                }
-                                className="school-link"
-                              >
-                                {node.title}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
+      {/* Status / Error Banner (when backend is unreachable or school is missing) */}
+      <main className="flex-1">
+        {(fetchError || !school) && (
+          <div className="usa-section">
+            <div className="grid-container">
+              {fetchError ? (
+                <div className="usa-alert usa-alert--warning">
+                  <div className="usa-alert__body">
+                    <h2 className="usa-alert__heading">
+                      Drupal 11 backend not reachable
+                    </h2>
+                    <p className="usa-alert__text">{fetchError}</p>
                   </div>
                 </div>
-              </aside>
+              ) : (
+                <div className="usa-alert usa-alert--info">
+                  <div className="usa-alert__body">
+                    <h2 className="usa-alert__heading">
+                      No school configured for acronym &ldquo;{subdomain.toUpperCase()}&rdquo;
+                    </h2>
+                    <p className="usa-alert__text">
+                      Create a term in Drupal&apos;s <strong>Schools</strong>{" "}
+                      vocabulary with <code>field_subdomain = {subdomain}</code>.
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </main>
 
       {/* USWDS Medium Footer + Return to top + BOS-only Identifier */}
