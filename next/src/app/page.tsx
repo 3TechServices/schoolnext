@@ -5,6 +5,7 @@ import { CallToActionSection } from "@/components/CallToActionSection";
 import { EventsSection } from "@/components/EventsSection";
 import { GovBanner } from "@/components/GovBanner";
 import { NewsSection } from "@/components/NewsSection";
+import { ResourcesSection } from "@/components/ResourcesSection";
 import { SchoolFooter } from "@/components/SchoolFooter";
 import { SchoolHeader } from "@/components/SchoolHeader";
 import { SpotlightSection } from "@/components/SpotlightSection";
@@ -24,25 +25,6 @@ const NAV_ITEMS = [
   "Student Life",
   "Services",
   "Athletics",
-];
-
-const RESOURCES = [
-  {
-    title: "NASIS Parent Portal",
-    description: "Check student grades, attendance, and schedules.",
-  },
-  {
-    title: "School Calendar",
-    description: "View upcoming academic dates, breaks, and events.",
-  },
-  {
-    title: "Breakfast & Lunch Menu",
-    description: "Monthly nutrition and cafeteria meal schedules.",
-  },
-  {
-    title: "Staff Directory",
-    description: "Contact teachers, counselors, and school leadership.",
-  },
 ];
 
 export default async function HomePage({
@@ -75,7 +57,7 @@ export default async function HomePage({
             "filter[status]": 1,
             "filter[field_school.field_subdomain]": school.subdomain,
             include:
-              "field_hero_image,field_call_to_action_information,field_video,field_video.field_media_image",
+              "field_hero_image,field_call_to_action_information,field_video,field_video.field_media_image,field_resources_section,field_resources_section.field_resources_section_backgrou,field_resources_section.field_resources_body_image,field_resources_section.field_resources_body_image.field_media_image",
             "page[limit]": 1,
           },
         }),
@@ -222,30 +204,12 @@ export default async function HomePage({
       {/* School Calendar (3 upcoming events from node--events) */}
       {school && <EventsSection events={events} />}
 
-      {/* Resources Band (matching taki.bie.edu / lvn.bie.edu) */}
+      {/* Resources (from node--home_page field_resources_section) */}
       {school && (
-        <section className="school-resources" aria-label="Resources">
-          <div className="grid-container">
-            <h2 className="text-center margin-top-0 margin-bottom-3 text-white">
-              Resources
-            </h2>
-            <div className="grid-row grid-gap">
-              {RESOURCES.map((res) => (
-                <div
-                  key={res.title}
-                  className="tablet:grid-col-3 margin-bottom-2 tablet:margin-bottom-0"
-                >
-                  <div className="school-resources__card">
-                    <h3 className="font-sans-md">{res.title}</h3>
-                    <p className="font-sans-xs margin-bottom-0">
-                      {res.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ResourcesSection
+          resources={homePage?.field_resources_section}
+          drupalBaseUrl={drupalBaseUrl}
+        />
       )}
 
       {/* School News (3 latest news items from node--news) */}
