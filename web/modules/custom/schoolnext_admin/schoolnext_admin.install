@@ -1,0 +1,23 @@
+<?php
+
+/**
+ * @file
+ * Install, update, and uninstall functions for SchoolNext Admin.
+ */
+
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
+
+/**
+ * Remove legacy image-type field_resources_section_backgrou before cim recreates it as media.
+ */
+function schoolnext_admin_update_11001(): void {
+  $storage = FieldStorageConfig::loadByName('paragraph', 'field_resources_section_backgrou');
+  if ($storage && $storage->getType() === 'image') {
+    if ($field = FieldConfig::loadByName('paragraph', 'homepage_resources', 'field_resources_section_backgrou')) {
+      $field->delete();
+    }
+    $storage->delete();
+    field_purge_batch(100);
+  }
+}
