@@ -212,6 +212,60 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
     }
   }
 
+  .school-cta {
+    position: relative;
+    z-index: 2;
+    margin-top: -3.5rem;
+    margin-bottom: 2.5rem;
+
+    &__card {
+      background-color: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+      padding: 2rem 1.5rem 2.25rem;
+    }
+
+    &__title {
+      text-align: center;
+      color: var(--school-primary);
+      font-size: clamp(1.35rem, 2vw, 1.75rem);
+      font-weight: 700;
+      margin: 0 0 1.75rem;
+    }
+
+    &__grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    &__link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--school-primary);
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, color 0.15s ease;
+
+      &:hover {
+        color: var(--school-primary-dark);
+        transform: translateY(-2px);
+      }
+    }
+
+    &__icon {
+      width: 64px;
+      height: 64px;
+    }
+  }
+
   .school-resources {
     background-color: var(--school-primary);
     color: #ffffff;

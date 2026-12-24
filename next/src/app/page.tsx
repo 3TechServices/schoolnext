@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import Link from "next/link";
 import type { DrupalNode } from "next-drupal";
+import { CallToActionSection } from "@/components/CallToActionSection";
 import { EventsSection } from "@/components/EventsSection";
 import { GovBanner } from "@/components/GovBanner";
 import { NewsSection } from "@/components/NewsSection";
@@ -72,7 +73,7 @@ export default async function HomePage({
           params: {
             "filter[status]": 1,
             "filter[field_school.field_subdomain]": school.subdomain,
-            include: "field_hero_image",
+            include: "field_hero_image,field_call_to_action_information",
             "page[limit]": 1,
           },
         }),
@@ -196,6 +197,14 @@ export default async function HomePage({
             ) : null}
           </div>
         </section>
+      )}
+
+      {/* Call to Action (overlapping bottom of Hero) */}
+      {school && (
+        <CallToActionSection
+          title={homePage?.field_call_to_action_title}
+          items={homePage?.field_call_to_action_information}
+        />
       )}
 
       {/* School Calendar (3 upcoming events from node--events) */}
