@@ -7,10 +7,8 @@ dependencies:
     - field.field.paragraph.homepage_resources.field_resources_body_image
     - field.field.paragraph.homepage_resources.field_resources_media_informatio
     - field.field.paragraph.homepage_resources.field_resources_section_backgrou
-    - image.style.thumbnail
     - paragraphs.paragraphs_type.homepage_resources
   module:
-    - image
     - link
     - media_library
     - text
@@ -43,12 +41,11 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_resources_section_backgrou:
-    type: image_image
+    type: media_library_widget
     weight: 3
     region: content
     settings:
-      progress_indicator: throbber
-      preview_image_style: thumbnail
+      media_types: {  }
     third_party_settings: {  }
 hidden:
   created: true

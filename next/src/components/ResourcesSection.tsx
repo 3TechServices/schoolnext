@@ -8,7 +8,9 @@ export interface ResourceLink {
 export interface ResourcesParagraph {
   field_home_resources_links?: ResourceLink[] | null;
   field_resources_section_backgrou?: {
-    uri?: { url?: string };
+    field_media_image?: {
+      uri?: { url?: string };
+    } | null;
   } | null;
   field_resources_body_image?: {
     name?: string;
@@ -53,7 +55,7 @@ export function ResourcesSection({
     (link) => link?.title
   );
   const bgUrl = resolveFileUrl(
-    resources.field_resources_section_backgrou?.uri?.url,
+    resources.field_resources_section_backgrou?.field_media_image?.uri?.url,
     drupalBaseUrl
   );
   const bodyImgUrl = resolveFileUrl(

@@ -57,7 +57,7 @@ export default async function HomePage({
             "filter[status]": 1,
             "filter[field_school.field_subdomain]": school.subdomain,
             include:
-              "field_hero_image,field_call_to_action_information,field_video,field_video.field_media_image,field_resources_section,field_resources_section.field_resources_section_backgrou,field_resources_section.field_resources_body_image,field_resources_section.field_resources_body_image.field_media_image",
+              "field_hero_image,field_call_to_action_information,field_video,field_video.field_media_image,field_resources_section,field_resources_section.field_resources_section_backgrou,field_resources_section.field_resources_section_backgrou.field_media_image,field_resources_section.field_resources_body_image,field_resources_section.field_resources_body_image.field_media_image",
             "page[limit]": 1,
           },
         }),
