@@ -146,7 +146,7 @@ export function CallToActionSection({ title, items }: CallToActionSectionProps) 
         <div className="school-cta__card">
           {title && <h2 className="school-cta__title">{title}</h2>}
           {validItems.length > 0 && (
-            <ul className="school-cta__grid">
+            <div className="grid-row grid-gap school-cta__row">
               {validItems.map((item, idx) => {
                 const label = item.field_call_to_action_links?.title ?? "";
                 const href = normalizeDrupalUri(
@@ -156,7 +156,10 @@ export function CallToActionSection({ title, items }: CallToActionSectionProps) 
                   href.startsWith("http://") || href.startsWith("https://");
 
                 return (
-                  <li key={item.id ?? `${label}-${idx}`} className="school-cta__item">
+                  <div
+                    key={item.id ?? `${label}-${idx}`}
+                    className="grid-col-6 tablet:grid-col-fill school-cta__item"
+                  >
                     {isExternal ? (
                       <a href={href} className="school-cta__link">
                         <CtaIcon iconClass={item.field__call_to_action_font_aweso} />
@@ -168,10 +171,10 @@ export function CallToActionSection({ title, items }: CallToActionSectionProps) 
                         <span>{label}</span>
                       </Link>
                     )}
-                  </li>
+                  </div>
                 );
               })}
-            </ul>
+            </div>
           )}
         </div>
       </div>

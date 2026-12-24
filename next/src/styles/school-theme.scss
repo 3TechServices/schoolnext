@@ -215,32 +215,39 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
   .school-cta {
     position: relative;
     z-index: 2;
-    margin-top: -3.5rem;
+    margin-top: -2rem;
     margin-bottom: 2.5rem;
+
+    @media (min-width: 40em) {
+      margin-top: -3.5rem;
+    }
 
     &__card {
       background-color: #ffffff;
       border-radius: 6px;
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
-      padding: 2rem 1.5rem 2.25rem;
+      padding: 1.5rem 1rem 2rem;
+
+      @media (min-width: 40em) {
+        padding: 2rem 1.5rem 2.25rem;
+      }
     }
 
     &__title {
       text-align: center;
       color: var(--school-primary);
-      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
       line-height: 1.15;
       font-weight: 700;
       margin: 0 0 1.75rem;
     }
 
-    &__grid {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 1.5rem;
+    &__row {
+      row-gap: 1.5rem;
+      justify-content: center;
+    }
+
+    &__item {
       text-align: center;
     }
 
@@ -251,7 +258,7 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
       gap: 0.75rem;
       color: var(--school-primary);
       font-weight: 700;
-      font-size: clamp(1.35rem, 2.2vw, 2rem);
+      font-size: clamp(1.15rem, 2vw, 2rem);
       line-height: 1.2;
       text-decoration: none;
       transition: transform 0.15s ease, color 0.15s ease;
@@ -263,8 +270,13 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
     }
 
     &__icon {
-      width: 96px;
-      height: 96px;
+      width: 72px;
+      height: 72px;
+
+      @media (min-width: 64em) {
+        width: 112px;
+        height: 112px;
+      }
     }
   }
 
