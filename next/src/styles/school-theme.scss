@@ -250,7 +250,8 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
       gap: 0.75rem;
       color: var(--school-primary);
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: clamp(1.5rem, 2.5vw, 2.4375rem);
+      line-height: 1.2;
       text-decoration: none;
       transition: transform 0.15s ease, color 0.15s ease;
 
@@ -261,8 +262,8 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
     }
 
     &__icon {
-      width: 64px;
-      height: 64px;
+      width: 96px;
+      height: 96px;
     }
   }
 
