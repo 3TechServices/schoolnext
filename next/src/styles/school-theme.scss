@@ -130,11 +130,11 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
       margin: 0;
 
       a {
-        color: var(--school-primary);
+        color: #1b1b1b;
         text-decoration: none;
 
         &:hover {
-          color: var(--school-primary-dark);
+          color: #1b1b1b;
         }
       }
     }
