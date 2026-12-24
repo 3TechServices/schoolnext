@@ -29,7 +29,7 @@ export function NewsSection({
   return (
     <section className="school-news" aria-label="News">
       <div className="grid-container">
-        <h2 className="school-section-heading text-center">News</h2>
+        <h2 className="school-news__heading">News</h2>
 
         <ul className="usa-card-group">
           {news.map((item) => {

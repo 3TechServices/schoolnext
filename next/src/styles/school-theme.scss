@@ -416,6 +416,14 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
   .school-news {
     background-color: #f0f0f0;
     padding: 2.5rem 0;
+
+    &__heading {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--school-primary);
+      margin: 0 0 1.75rem;
+    }
   }
 
   .school-section-heading {
