@@ -4,14 +4,15 @@ status: true
 dependencies:
   config:
     - field.storage.node.field_video
+    - media.type.image
     - media.type.remote_video
     - node.type.home_page
 id: node.home_page.field_video
 field_name: field_video
 entity_type: node
 bundle: home_page
-label: Video
-description: ''
+label: 'Spotlight Media (Video or Image)'
+description: 'Select an image or remote video (YouTube/Vimeo) for the Featured Spotlight section.'
 required: false
 translatable: true
 default_value: {  }
@@ -20,5 +21,6 @@ settings:
   handler: 'default:media'
   handler_settings:
     target_bundles:
+      image: image
       remote_video: remote_video
 field_type: entity_reference

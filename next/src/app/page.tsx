@@ -7,6 +7,7 @@ import { GovBanner } from "@/components/GovBanner";
 import { NewsSection } from "@/components/NewsSection";
 import { SchoolFooter } from "@/components/SchoolFooter";
 import { SchoolHeader } from "@/components/SchoolHeader";
+import { SpotlightSection } from "@/components/SpotlightSection";
 import { drupal, drupalBaseUrl } from "@/lib/drupal";
 import {
   getAllSchools,
@@ -73,7 +74,8 @@ export default async function HomePage({
           params: {
             "filter[status]": 1,
             "filter[field_school.field_subdomain]": school.subdomain,
-            include: "field_hero_image,field_call_to_action_information",
+            include:
+              "field_hero_image,field_call_to_action_information,field_video,field_video.field_media_image",
             "page[limit]": 1,
           },
         }),
@@ -204,6 +206,16 @@ export default async function HomePage({
         <CallToActionSection
           title={homePage?.field_call_to_action_title}
           items={homePage?.field_call_to_action_information}
+        />
+      )}
+
+      {/* Featured Spotlight (Media / Video + Description) */}
+      {school && (
+        <SpotlightSection
+          title={homePage?.field_media_title}
+          descriptionHtml={homePage?.field_media_description?.processed}
+          media={homePage?.field_video}
+          drupalBaseUrl={drupalBaseUrl}
         />
       )}
 
