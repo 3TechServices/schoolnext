@@ -7,7 +7,9 @@
 
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Routing\TrustedRedirectResponse;
+use Drupal\node\Form\NodeForm;
 use Drupal\system\Entity\Menu;
+use Drupal\taxonomy\Entity\Term;
 use Drupal\taxonomy\TermInterface;
 use Drupal\user\Entity\User;
 use Drupal\user\UserInterface;
@@ -128,4 +130,118 @@ function schoolnext_admin_taxonomy_term_insert(TermInterface $term): void {
  */
 function schoolnext_admin_taxonomy_term_update(TermInterface $term): void {
   _schoolnext_admin_ensure_school_menu($term);
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for node_page_form.
+ */
+function schoolnext_admin_form_node_page_form_alter(array &$form, FormStateInterface $form_state): void {
+  $form = schoolnext_admin_node_page_menu_process($form, $form_state);
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for node_page_edit_form.
+ */
+function schoolnext_admin_form_node_page_edit_form_alter(array &$form, FormStateInterface $form_state): void {
+  $form = schoolnext_admin_node_page_menu_process($form, $form_state);
+}
+
+/**
+ * Scopes Basic page Menu settings to the node's or user's school menu.
+ */
+function schoolnext_admin_node_page_menu_process(array $form, FormStateInterface $form_state): array {
+  $form_object = $form_state->getFormObject();
+  if (!$form_object instanceof NodeForm) {
+    return $form;
+  }
+
+  /** @var \Drupal\node\NodeInterface $node */
+  $node = $form_object->getEntity();
+  if ($node->bundle() !== 'page' || !isset($form['menu']['link']['menu_parent'])) {
+    return $form;
+  }
+
+  $form['menu']['#prefix'] = '<div id="schoolnext-menu-settings-wrapper">';
+  $form['menu']['#suffix'] = '</div>';
+
+  if (isset($form['field_school']['widget'][0]['target_id'])) {
+    $form['field_school']['widget'][0]['target_id']['#ajax'] = [
+      'callback' => 'schoolnext_admin_node_menu_ajax_callback',
+      'wrapper' => 'schoolnext-menu-settings-wrapper',
+      'event' => 'autocompleteclose change',
+    ];
+  }
+
+  $school_term = _schoolnext_admin_resolve_node_school($form_state, $node);
+  if (!$school_term || !$school_term->hasField('field_subdomain') || $school_term->get('field_subdomain')->isEmpty()) {
+    return $form;
+  }
+
+  _schoolnext_admin_ensure_school_menu($school_term);
+  $subdomain = preg_replace('/[^a-z0-9_]/', '_', strtolower(trim((string) $school_term->get('field_subdomain')->value)));
+  $menu_id = 'main-' . $subdomain;
+  $menu = Menu::load($menu_id);
+  if (!$menu) {
+    return $form;
+  }
+
+  $link_id = (string) ($form['menu']['link']['id']['#value'] ?? '');
+  $current_default = (string) ($form['menu']['link']['menu_parent']['#default_value'] ?? '');
+  $default = ($link_id !== '' && str_starts_with($current_default, $menu_id . ':'))
+    ? $current_default
+    : $menu_id . ':';
+
+  /** @var \Drupal\Core\Menu\MenuParentFormSelectorInterface $selector */
+  $selector = \Drupal::service('menu.parent_form_selector');
+  $parent_element = $selector->parentSelectElement($default, $link_id, [$menu_id => $menu->label()]);
+  if (!empty($parent_element)) {
+    $existing = $form['menu']['link']['menu_parent'];
+    $form['menu']['link']['menu_parent'] = $parent_element + [
+      '#title' => $existing['#title'] ?? t('Parent link'),
+      '#attributes' => $existing['#attributes'] ?? ['class' => ['menu-parent-select']],
+    ];
+    $form['menu']['#access'] = TRUE;
+  }
+
+  return $form;
+}
+
+/**
+ * AJAX callback to refresh Menu settings when field_school changes.
+ */
+function schoolnext_admin_node_menu_ajax_callback(array &$form, FormStateInterface $form_state): array {
+  return $form['menu'];
+}
+
+/**
+ * Resolves the school term from form input, node entity, or current user.
+ */
+function _schoolnext_admin_resolve_node_school(FormStateInterface $form_state, \Drupal\node\NodeInterface $node): ?TermInterface {
+  $input_tid = $form_state->getValue(['field_school', 0, 'target_id']);
+  if (is_numeric($input_tid) && (int) $input_tid > 0) {
+    $term = Term::load((int) $input_tid);
+    if ($term instanceof TermInterface) {
+      return $term;
+    }
+  }
+
+  if ($node->hasField('field_school') && !$node->get('field_school')->isEmpty()) {
+    $term = $node->get('field_school')->entity;
+    if ($term instanceof TermInterface) {
+      return $term;
+    }
+  }
+
+  $uid = \Drupal::currentUser()->id();
+  if ($uid) {
+    $account = User::load($uid);
+    if ($account && $account->hasField('field_school') && !$account->get('field_school')->isEmpty()) {
+      $term = $account->get('field_school')->entity;
+      if ($term instanceof TermInterface) {
+        return $term;
+      }
+    }
+  }
+
+  return NULL;
 }
