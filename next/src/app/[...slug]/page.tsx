@@ -6,7 +6,7 @@ import { GovBanner } from "@/components/GovBanner";
 import { SchoolFooter } from "@/components/SchoolFooter";
 import { SchoolHeader } from "@/components/SchoolHeader";
 import { drupal, drupalBaseUrl } from "@/lib/drupal";
-import { getSchoolBySubdomain, resolveSubdomain } from "@/lib/school";
+import { getSchoolBySubdomain, getSchoolMenu, resolveSubdomain } from "@/lib/school";
 
 export const dynamic = "force-dynamic";
 
@@ -22,9 +22,10 @@ export default async function DrupalSlugPage({
   const hdrs = await headers();
   const subdomain = resolveSubdomain(hdrs.get("host"));
 
-  const [translated, school] = await Promise.all([
+  const [translated, school, menuItems] = await Promise.all([
     drupal.translatePath(path),
     getSchoolBySubdomain(subdomain),
+    getSchoolMenu(subdomain),
   ]);
 
   if (!translated?.jsonapi?.resourceName) {
@@ -69,6 +70,7 @@ export default async function DrupalSlugPage({
         school={school}
         subdomain={subdomain}
         drupalBaseUrl={drupalBaseUrl}
+        menuItems={menuItems}
       />
 
       <main className="usa-section flex-1">

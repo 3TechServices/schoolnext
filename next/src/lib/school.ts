@@ -1,4 +1,4 @@
-import type { DrupalTaxonomyTerm } from "next-drupal";
+import type { DrupalMenuItem, DrupalTaxonomyTerm } from "next-drupal";
 import { drupal, drupalBaseUrl } from "@/lib/drupal";
 
 export interface HeaderLink {
@@ -188,4 +188,16 @@ export async function getAllSchools(): Promise<SchoolConfig[]> {
     }
   );
   return terms.map(mapSchoolTerm);
+}
+
+export async function getSchoolMenu(
+  subdomain: string
+): Promise<DrupalMenuItem[]> {
+  const safe = subdomain.toLowerCase().replace(/[^a-z0-9_]/g, "_");
+  try {
+    const { tree } = await drupal.getMenu(`main-${safe}`);
+    return (tree ?? []).filter((item) => item.enabled !== false);
+  } catch {
+    return [];
+  }
 }

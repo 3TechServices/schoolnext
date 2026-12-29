@@ -5,7 +5,7 @@ import { GovBanner } from "@/components/GovBanner";
 import { SchoolFooter } from "@/components/SchoolFooter";
 import { SchoolHeader } from "@/components/SchoolHeader";
 import { drupal, drupalBaseUrl } from "@/lib/drupal";
-import { getSchoolBySubdomain, resolveSubdomain } from "@/lib/school";
+import { getSchoolBySubdomain, getSchoolMenu, resolveSubdomain } from "@/lib/school";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +18,10 @@ export default async function SearchPage({
   const { q = "", school: querySchool } = await searchParams;
   const query = q.trim();
   const subdomain = resolveSubdomain(hdrs.get("host"), querySchool);
-  const school = await getSchoolBySubdomain(subdomain);
+  const [school, menuItems] = await Promise.all([
+    getSchoolBySubdomain(subdomain),
+    getSchoolMenu(subdomain),
+  ]);
   const showFederalBranding = school?.schoolType !== "tcs";
 
   let results: DrupalNode[] = [];
@@ -57,6 +60,7 @@ export default async function SearchPage({
         school={school}
         subdomain={subdomain}
         drupalBaseUrl={drupalBaseUrl}
+        menuItems={menuItems}
       />
 
       <main className="usa-section flex-1">

@@ -22,6 +22,7 @@
         "drupal/core-recommended": "^11.4",
         "drupal/decoupled_router": "^2.0",
         "drupal/field_group": "^4.1",
+        "drupal/jsonapi_menu_items": "^1.2",
         "drupal/jsonapi_search_api": "^1.1",
         "drupal/next": "^2.1",
         "drupal/openid_connect": "^3.0@alpha",

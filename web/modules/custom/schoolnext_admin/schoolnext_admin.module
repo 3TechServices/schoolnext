@@ -7,6 +7,8 @@
 
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Routing\TrustedRedirectResponse;
+use Drupal\system\Entity\Menu;
+use Drupal\taxonomy\TermInterface;
 use Drupal\user\Entity\User;
 use Drupal\user\UserInterface;
 
@@ -91,4 +93,39 @@ function schoolnext_admin_openid_connect_redirect_logout_alter(array &$rsp, arra
     : "https://{$subdomain}.bieschool.website/";
 
   $rsp['response'] = new TrustedRedirectResponse($school_url);
+}
+
+/**
+ * Ensures a main-<subdomain> menu exists for a school taxonomy term.
+ */
+function _schoolnext_admin_ensure_school_menu(TermInterface $term): void {
+  if ($term->bundle() !== 'schools' || !$term->hasField('field_subdomain') || $term->get('field_subdomain')->isEmpty()) {
+    return;
+  }
+  $subdomain = preg_replace('/[^a-z0-9_]/', '_', strtolower(trim((string) $term->get('field_subdomain')->value)));
+  if (!$subdomain) {
+    return;
+  }
+  $menu_id = 'main-' . $subdomain;
+  if (!Menu::load($menu_id)) {
+    Menu::create([
+      'id' => $menu_id,
+      'label' => strtoupper($subdomain) . ' Main Menu',
+      'description' => 'Primary navigation menu for ' . $term->label(),
+    ])->save();
+  }
+}
+
+/**
+ * Implements hook_taxonomy_term_insert().
+ */
+function schoolnext_admin_taxonomy_term_insert(TermInterface $term): void {
+  _schoolnext_admin_ensure_school_menu($term);
+}
+
+/**
+ * Implements hook_taxonomy_term_update().
+ */
+function schoolnext_admin_taxonomy_term_update(TermInterface $term): void {
+  _schoolnext_admin_ensure_school_menu($term);
 }

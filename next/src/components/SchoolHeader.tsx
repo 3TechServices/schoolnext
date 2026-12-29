@@ -1,29 +1,35 @@
 "use client";
 
 import Link from "next/link";
+import type { DrupalMenuItem } from "next-drupal";
 import { useState } from "react";
 import type { SchoolConfig } from "@/lib/school";
 
-const NAV_ITEMS = [
-  { label: "Our School", href: "/#news" },
-  { label: "Enroll", href: "/#news" },
-  { label: "Student Life", href: "/#news" },
-  { label: "Services", href: "/#news" },
-  { label: "Athletics", href: "/#news" },
+const DEFAULT_NAV_ITEMS: Array<{ id: string; title: string; url: string; items?: DrupalMenuItem[] }> = [
+  { id: "our-school", title: "Our School", url: "/#news" },
+  { id: "enroll", title: "Enroll", url: "/#news" },
+  { id: "student-life", title: "Student Life", url: "/#news" },
+  { id: "services", title: "Services", url: "/#news" },
+  { id: "athletics", title: "Athletics", url: "/#news" },
 ];
 
 export function SchoolHeader({
   school,
   subdomain,
   drupalBaseUrl,
+  menuItems,
 }: {
   school: SchoolConfig | null;
   subdomain: string;
   drupalBaseUrl: string;
+  menuItems?: DrupalMenuItem[];
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openSubmenuId, setOpenSubmenuId] = useState<string | null>(null);
   const schoolName =
     school?.name ?? `Unknown School (${subdomain.toUpperCase()})`;
+  const navItems =
+    menuItems && menuItems.length > 0 ? menuItems : DEFAULT_NAV_ITEMS;
 
   return (
     <header
@@ -81,17 +87,96 @@ export function SchoolHeader({
           </button>
 
           <ul className="usa-nav__primary usa-accordion">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.label} className="usa-nav__primary-item">
-                <Link
-                  href={item.href}
-                  className="usa-nav-link"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <span>{item.label}</span>
-                </Link>
-              </li>
-            ))}
+            {navItems.map((item) => {
+              const children = (item.items ?? []).filter(
+                (child) => child.enabled !== false
+              );
+              const hasChildren = children.length > 0;
+              const isExpanded = openSubmenuId === item.id;
+              const href = item.url || "#";
+              const isExternal =
+                href.startsWith("http://") || href.startsWith("https://");
+
+              if (hasChildren) {
+                const submenuId = `nav-submenu-${item.id}`;
+                return (
+                  <li key={item.id} className="usa-nav__primary-item">
+                    <button
+                      type="button"
+                      className="usa-accordion__button usa-nav__link"
+                      aria-expanded={isExpanded}
+                      aria-controls={submenuId}
+                      onClick={() =>
+                        setOpenSubmenuId((prev) =>
+                          prev === item.id ? null : item.id
+                        )
+                      }
+                    >
+                      <span>{item.title}</span>
+                    </button>
+                    <ul
+                      id={submenuId}
+                      className="usa-nav__submenu"
+                      hidden={!isExpanded}
+                    >
+                      {children.map((child) => {
+                        const childHref = child.url || "#";
+                        const childExternal =
+                          childHref.startsWith("http://") ||
+                          childHref.startsWith("https://");
+                        return (
+                          <li key={child.id} className="usa-nav__submenu-item">
+                            {childExternal ? (
+                              <a
+                                href={childHref}
+                                onClick={() => {
+                                  setOpenSubmenuId(null);
+                                  setMenuOpen(false);
+                                }}
+                              >
+                                {child.title}
+                              </a>
+                            ) : (
+                              <Link
+                                href={childHref}
+                                onClick={() => {
+                                  setOpenSubmenuId(null);
+                                  setMenuOpen(false);
+                                }}
+                              >
+                                {child.title}
+                              </Link>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </li>
+                );
+              }
+
+              return (
+                <li key={item.id} className="usa-nav__primary-item">
+                  {isExternal ? (
+                    <a
+                      href={href}
+                      className="usa-nav-link"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      <span>{item.title}</span>
+                    </a>
+                  ) : (
+                    <Link
+                      href={href}
+                      className="usa-nav-link"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      <span>{item.title}</span>
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
           </ul>
 
           <div className="usa-nav__secondary school-header__secondary">

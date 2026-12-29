@@ -1,0 +1,8 @@
+uuid: 3dbbdd2d-deac-4baf-bab5-5eff99d41443
+langcode: en
+status: true
+dependencies: {  }
+id: main-lvn
+label: 'LVN Main Menu'
+description: 'Primary navigation menu for Lake Valley Navajo School'
+locked: false

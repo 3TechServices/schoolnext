@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import Link from "next/link";
-import type { DrupalNode } from "next-drupal";
+import type { DrupalMenuItem, DrupalNode } from "next-drupal";
 import { CallToActionSection } from "@/components/CallToActionSection";
 import { EventsSection } from "@/components/EventsSection";
 import { GovBanner } from "@/components/GovBanner";
@@ -13,19 +13,12 @@ import { drupal, drupalBaseUrl } from "@/lib/drupal";
 import {
   getAllSchools,
   getSchoolBySubdomain,
+  getSchoolMenu,
   resolveSubdomain,
   type SchoolConfig,
 } from "@/lib/school";
 
 export const dynamic = "force-dynamic";
-
-const NAV_ITEMS = [
-  "Our School",
-  "Enroll",
-  "Student Life",
-  "Services",
-  "Athletics",
-];
 
 export default async function HomePage({
   searchParams,
@@ -39,15 +32,17 @@ export default async function HomePage({
 
   let school: SchoolConfig | null = null;
   let allSchools: SchoolConfig[] = [];
+  let menuItems: DrupalMenuItem[] = [];
   let homePage: DrupalNode | null = null;
   let events: DrupalNode[] = [];
   let news: DrupalNode[] = [];
   let fetchError: string | null = null;
 
   try {
-    [school, allSchools] = await Promise.all([
+    [school, allSchools, menuItems] = await Promise.all([
       getSchoolBySubdomain(subdomain),
       getAllSchools(),
+      getSchoolMenu(subdomain),
     ]);
 
     if (school) {
@@ -145,6 +140,7 @@ export default async function HomePage({
         school={school}
         subdomain={subdomain}
         drupalBaseUrl={drupalBaseUrl}
+        menuItems={menuItems}
       />
 
       {/* USWDS Hero (driven by Home Page content type when available) */}
