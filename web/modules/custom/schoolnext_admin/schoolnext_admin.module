@@ -187,6 +187,41 @@ function schoolnext_admin_node_page_menu_process(array $form, FormStateInterface
 
   $link_id = (string) ($form['menu']['link']['id']['#value'] ?? '');
   $current_default = (string) ($form['menu']['link']['menu_parent']['#default_value'] ?? '');
+
+  // menu_ui's getMenuLinkDefaults() only checks the content type's static
+  // available_menus (['main']). Look up existing links in main-<subdomain>
+  // so editing a page preserves "Provide a menu link" and its settings.
+  if ($node->id() && $link_id === '') {
+    $uri_candidates = [
+      'entity:node/' . $node->id(),
+      'internal:/node/' . $node->id() . '/latest',
+    ];
+    $mids = \Drupal::entityTypeManager()
+      ->getStorage('menu_link_content')
+      ->getQuery()
+      ->accessCheck(FALSE)
+      ->condition('link.uri', $uri_candidates, 'IN')
+      ->condition('menu_name', $menu_id)
+      ->sort('id')
+      ->range(0, 1)
+      ->execute();
+    if (!empty($mids)) {
+      $mid = reset($mids);
+      /** @var \Drupal\menu_link_content\MenuLinkContentInterface|null $menu_link */
+      $menu_link = \Drupal::entityTypeManager()->getStorage('menu_link_content')->load($mid);
+      if ($menu_link) {
+        $link_id = $menu_link->getPluginId();
+        $current_default = $menu_id . ':' . $menu_link->getParentId();
+        $form['menu']['enabled']['#default_value'] = 1;
+        $form['menu']['link']['id']['#value'] = $link_id;
+        $form['menu']['link']['entity_id']['#value'] = $menu_link->id();
+        $form['menu']['link']['title']['#default_value'] = $menu_link->getTitle();
+        $form['menu']['link']['description']['#default_value'] = $menu_link->getDescription();
+        $form['menu']['link']['weight']['#default_value'] = $menu_link->getWeight();
+      }
+    }
+  }
+
   $default = ($link_id !== '' && str_starts_with($current_default, $menu_id . ':'))
     ? $current_default
     : $menu_id . ':';
