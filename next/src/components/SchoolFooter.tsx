@@ -109,7 +109,7 @@ export function SchoolFooter({
       </footer>
 
       {showFederalBranding && (
-        <div className="usa-identifier school-identifier">
+        <div className="usa-identifier">
           <section
             className="usa-identifier__section usa-identifier__section--masthead"
             aria-label="Agency identifier,"
