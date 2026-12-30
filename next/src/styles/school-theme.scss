@@ -491,6 +491,28 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
       color: var(--school-primary);
     }
 
+    .usa-footer__secondary-section {
+      background-color: var(--school-primary);
+      color: #ffffff;
+
+      .usa-footer__logo-heading,
+      .usa-footer__address {
+        color: #ffffff;
+      }
+
+      .usa-footer__contact-info a {
+        color: #ffffff;
+
+        &:hover {
+          color: #dfe1e2;
+        }
+      }
+
+      .usa-social-link {
+        background-color: rgba(255, 255, 255, 0.9);
+      }
+    }
+
     &__logo-img {
       max-width: 80px;
       max-height: 80px;
