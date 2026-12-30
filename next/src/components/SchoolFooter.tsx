@@ -1,13 +1,4 @@
-import Link from "next/link";
 import type { SchoolConfig } from "@/lib/school";
-
-const FOOTER_LINKS = [
-  { label: "Our School", href: "/#news" },
-  { label: "Enroll", href: "/#news" },
-  { label: "Student Life", href: "/#news" },
-  { label: "Services", href: "/#news" },
-  { label: "Athletics", href: "/#news" },
-];
 
 const IDENTIFIER_LINKS = [
   { label: "About BIE", href: "https://www.bie.edu/landing-page/about-us" },
@@ -50,23 +41,6 @@ export function SchoolFooter({
       <footer className="usa-footer school-footer">
         <div className="grid-container usa-footer__return-to-top">
           <a href="#">Return to top</a>
-        </div>
-
-        <div className="usa-footer__primary-section">
-          <nav className="usa-footer__nav" aria-label="Footer navigation">
-            <ul className="grid-row grid-gap">
-              {FOOTER_LINKS.map((item) => (
-                <li
-                  key={item.label}
-                  className="mobile-lg:grid-col-4 desktop:grid-col-auto usa-footer__primary-content"
-                >
-                  <Link className="usa-footer__primary-link" href={item.href}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
         </div>
 
         <div className="usa-footer__secondary-section">
