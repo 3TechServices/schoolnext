@@ -1,0 +1,7 @@
+schoolnext_admin.identifier_settings:
+  path: '/api/identifier-settings'
+  defaults:
+    _controller: '\Drupal\schoolnext_admin\Controller\IdentifierSettingsController::get'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'

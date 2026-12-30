@@ -193,6 +193,38 @@ export async function getAllSchools(): Promise<SchoolConfig[]> {
   return terms.map(mapSchoolTerm);
 }
 
+export interface IdentifierParent {
+  name: string;
+  url: string;
+  logo: string;
+  alt: string;
+}
+
+export interface IdentifierLink {
+  label: string;
+  href: string;
+}
+
+export interface IdentifierSettings {
+  enabled: boolean;
+  domain: string;
+  parents: IdentifierParent[];
+  links: IdentifierLink[];
+  usagovEnabled: boolean;
+}
+
+export async function getIdentifierSettings(): Promise<IdentifierSettings | null> {
+  try {
+    const res = await fetch(`${drupalBaseUrl}/api/identifier-settings`, {
+      cache: "no-store",
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as IdentifierSettings;
+  } catch {
+    return null;
+  }
+}
+
 export async function getSchoolMenu(
   subdomain: string
 ): Promise<DrupalMenuItem[]> {

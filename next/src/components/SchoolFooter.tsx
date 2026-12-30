@@ -1,6 +1,6 @@
-import type { SchoolConfig } from "@/lib/school";
+import type { IdentifierSettings, SchoolConfig } from "@/lib/school";
 
-const IDENTIFIER_LINKS = [
+const DEFAULT_IDENTIFIER_LINKS = [
   { label: "About BIE", href: "https://www.bie.edu/landing-page/about-us" },
   { label: "Accessibility support", href: "https://www.doi.gov/accessibility" },
   { label: "FOIA requests", href: "https://www.doi.gov/foia" },
@@ -14,12 +14,40 @@ export function SchoolFooter({
   school,
   subdomain,
   drupalBaseUrl,
+  identifier,
 }: {
   school: SchoolConfig | null;
   subdomain: string;
   drupalBaseUrl: string;
+  identifier?: IdentifierSettings | null;
 }) {
-  const showFederalBranding = school?.schoolType !== "tcs";
+  const identifierEnabled = identifier ? identifier.enabled : true;
+  const showFederalBranding =
+    school?.schoolType !== "tcs" && identifierEnabled;
+  const identifierDomain =
+    identifier?.domain || `${subdomain.toLowerCase()}.bieschool.website`;
+  const identifierParents =
+    identifier?.parents && identifier.parents.length > 0
+      ? identifier.parents
+      : [
+          {
+            name: "Bureau of Indian Education",
+            url: "https://www.bie.edu",
+            logo: "/themes/custom/bie_uswds/logo.png",
+            alt: "Bureau of Indian Education logo",
+          },
+          {
+            name: "U.S. Department of the Interior",
+            url: "https://www.doi.gov",
+            logo: "/themes/custom/bie_uswds/logo.png",
+            alt: "U.S. Department of the Interior logo",
+          },
+        ];
+  const identifierLinks =
+    identifier?.links && identifier.links.length > 0
+      ? identifier.links
+      : DEFAULT_IDENTIFIER_LINKS;
+  const usagovEnabled = identifier ? identifier.usagovEnabled : true;
   const schoolName = school?.name ?? `BIE School (${subdomain.toUpperCase()})`;
   const cityStateZip = [
     school?.city,
@@ -116,37 +144,47 @@ export function SchoolFooter({
           >
             <div className="usa-identifier__container">
               <div className="usa-identifier__logos">
-                <a href="https://www.bie.edu" className="usa-identifier__logo">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    className="usa-identifier__logo-img"
-                    src={`${drupalBaseUrl}/themes/custom/bie_uswds/logo.png`}
-                    alt="Bureau of Indian Education logo"
-                  />
-                </a>
-                <a href="https://www.doi.gov" className="usa-identifier__logo">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    className="usa-identifier__logo-img"
-                    src={`${drupalBaseUrl}/themes/custom/bie_uswds/logo.png`}
-                    alt="U.S. Department of the Interior logo"
-                  />
-                </a>
+                {identifierParents.map((parent, idx) => {
+                  const logoSrc = parent.logo
+                    ? parent.logo.startsWith("http")
+                      ? parent.logo
+                      : `${drupalBaseUrl}${parent.logo.startsWith("/") ? "" : "/"}${parent.logo}`
+                    : `${drupalBaseUrl}/themes/custom/bie_uswds/logo.png`;
+                  return (
+                    <a
+                      key={`${parent.name}-${idx}`}
+                      href={parent.url || "#"}
+                      className="usa-identifier__logo"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        className="usa-identifier__logo-img"
+                        src={logoSrc}
+                        alt={parent.alt || `${parent.name} logo`}
+                      />
+                    </a>
+                  );
+                })}
               </div>
               <section
                 className="usa-identifier__identity"
                 aria-label="Agency description,"
               >
                 <p className="usa-identifier__identity-domain">
-                  {subdomain.toLowerCase()}.bieschool.website
+                  {identifierDomain}
                 </p>
                 <p className="usa-identifier__identity-disclaimer">
-                  An official website of the{" "}
-                  <a href="https://www.bie.edu">Bureau of Indian Education</a>{" "}
-                  and the{" "}
-                  <a href="https://www.doi.gov">
-                    U.S. Department of the Interior
-                  </a>
+                  An official website of{" "}
+                  {identifierParents.map((parent, idx) => (
+                    <span key={`${parent.name}-txt-${idx}`}>
+                      {idx > 0 && idx === identifierParents.length - 1
+                        ? " and the "
+                        : idx > 0
+                          ? ", "
+                          : "the "}
+                      <a href={parent.url || "#"}>{parent.name}</a>
+                    </span>
+                  ))}
                 </p>
               </section>
             </div>
@@ -158,7 +196,7 @@ export function SchoolFooter({
           >
             <div className="usa-identifier__container">
               <ul className="usa-identifier__required-links-list">
-                {IDENTIFIER_LINKS.map((link) => (
+                {identifierLinks.map((link) => (
                   <li
                     key={link.label}
                     className="usa-identifier__required-links-item"
@@ -172,19 +210,21 @@ export function SchoolFooter({
             </div>
           </nav>
 
-          <section
-            className="usa-identifier__section usa-identifier__section--usagov"
-            aria-label="U.S. government information and services,"
-          >
-            <div className="usa-identifier__container">
-              <div className="usa-identifier__usagov-description">
-                Looking for U.S. government information and services?
+          {usagovEnabled && (
+            <section
+              className="usa-identifier__section usa-identifier__section--usagov"
+              aria-label="U.S. government information and services,"
+            >
+              <div className="usa-identifier__container">
+                <div className="usa-identifier__usagov-description">
+                  Looking for U.S. government information and services?
+                </div>
+                <a href="https://www.usa.gov/" className="usa-link">
+                  Visit USA.gov
+                </a>
               </div>
-              <a href="https://www.usa.gov/" className="usa-link">
-                Visit USA.gov
-              </a>
-            </div>
-          </section>
+            </section>
+          )}
         </div>
       )}
     </>

@@ -13,9 +13,11 @@ import { SpotlightSection } from "@/components/SpotlightSection";
 import { drupal, drupalBaseUrl } from "@/lib/drupal";
 import {
   getAllSchools,
+  getIdentifierSettings,
   getSchoolBySubdomain,
   getSchoolMenu,
   resolveSubdomain,
+  type IdentifierSettings,
   type SchoolConfig,
 } from "@/lib/school";
 
@@ -34,16 +36,18 @@ export default async function HomePage({
   let school: SchoolConfig | null = null;
   let allSchools: SchoolConfig[] = [];
   let menuItems: DrupalMenuItem[] = [];
+  let identifier: IdentifierSettings | null = null;
   let homePage: DrupalNode | null = null;
   let events: DrupalNode[] = [];
   let news: DrupalNode[] = [];
   let fetchError: string | null = null;
 
   try {
-    [school, allSchools, menuItems] = await Promise.all([
+    [school, allSchools, menuItems, identifier] = await Promise.all([
       getSchoolBySubdomain(subdomain),
       getAllSchools(),
       getSchoolMenu(subdomain),
+      getIdentifierSettings(),
     ]);
 
     if (school) {
@@ -250,6 +254,7 @@ export default async function HomePage({
         school={school}
         subdomain={subdomain}
         drupalBaseUrl={drupalBaseUrl}
+        identifier={identifier}
       />
     </div>
   );
