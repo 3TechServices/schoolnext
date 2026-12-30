@@ -29,6 +29,7 @@ export interface SchoolConfig {
   linkedin: string;
   twitter: string;
   youtube: string;
+  googleTagId: string;
   headerLinks: HeaderLink[];
   logoUrl: string | null;
 }
@@ -50,6 +51,7 @@ interface SchoolTerm extends DrupalTaxonomyTerm {
   field_linkedin?: string;
   field_twitter?: string;
   field_youtube?: string;
+  field_google_tag_id?: string;
   field_header_links?: Array<{ uri?: string; title?: string }>;
   field_logo?: {
     uri?: { url?: string };
@@ -107,6 +109,7 @@ function mapSchoolTerm(term: SchoolTerm): SchoolConfig {
     linkedin: term.field_linkedin ?? "",
     twitter: term.field_twitter ?? "",
     youtube: term.field_youtube ?? "",
+    googleTagId: (term.field_google_tag_id ?? "").trim(),
     headerLinks: (term.field_header_links ?? [])
       .filter((item) => item?.title && item?.uri)
       .map((item) => {

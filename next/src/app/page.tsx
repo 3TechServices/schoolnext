@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { DrupalMenuItem, DrupalNode } from "next-drupal";
 import { CallToActionSection } from "@/components/CallToActionSection";
 import { EventsSection } from "@/components/EventsSection";
+import { GoogleTag } from "@/components/GoogleTag";
 import { GovBanner } from "@/components/GovBanner";
 import { NewsSection } from "@/components/NewsSection";
 import { ResourcesSection } from "@/components/ResourcesSection";
@@ -110,6 +111,7 @@ export default async function HomePage({
       }
     >
       {/* USWDS Official Government / BIE Banner (BOS schools only) */}
+      <GoogleTag tagId={school?.googleTagId} />
       {showFederalBranding && <GovBanner />}
 
       {/* Developer School Switcher Bar */}

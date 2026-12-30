@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import Link from "next/link";
 import type { DrupalNode } from "next-drupal";
+import { GoogleTag } from "@/components/GoogleTag";
 import { GovBanner } from "@/components/GovBanner";
 import { SchoolFooter } from "@/components/SchoolFooter";
 import { SchoolHeader } from "@/components/SchoolHeader";
@@ -56,6 +57,7 @@ export default async function SearchPage({
       }
     >
       {showFederalBranding && <GovBanner />}
+      <GoogleTag tagId={school?.googleTagId} />
       <SchoolHeader
         school={school}
         subdomain={subdomain}

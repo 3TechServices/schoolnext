@@ -6,6 +6,7 @@ dependencies:
     - field.field.taxonomy_term.schools.field_address
     - field.field.taxonomy_term.schools.field_city
     - field.field.taxonomy_term.schools.field_facebook
+    - field.field.taxonomy_term.schools.field_google_tag_id
     - field.field.taxonomy_term.schools.field_grades
     - field.field.taxonomy_term.schools.field_header_links
     - field.field.taxonomy_term.schools.field_instagram
@@ -93,12 +94,25 @@ third_party_settings:
         formatter: closed
         description: ''
         required_fields: true
+    group_analytics:
+      children:
+        - field_google_tag_id
+      label: Analytics
+      region: content
+      parent_name: group_school_tabs
+      weight: 5
+      format_type: tab
+      format_settings:
+        formatter: closed
+        description: ''
+        required_fields: true
     group_school_tabs:
       children:
         - group_branding
         - group_address
         - group_social_media
         - group_header_links
+        - group_analytics
       label: 'School Settings'
       region: content
       parent_name: ''
@@ -143,6 +157,14 @@ content:
     settings:
       size: 60
       placeholder: 'https://...'
+    third_party_settings: {  }
+  field_google_tag_id:
+    type: string_textfield
+    weight: 20
+    region: content
+    settings:
+      size: 60
+      placeholder: 'G-XXXXXXXXXX or GTM-XXXXXXX'
     third_party_settings: {  }
   field_grades:
     type: string_textfield
