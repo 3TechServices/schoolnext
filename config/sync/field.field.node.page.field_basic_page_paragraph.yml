@@ -1,0 +1,56 @@
+uuid: d8b2e4f5-9a6c-43b0-a2d3-8c5e9f3a7b42
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_basic_page_paragraph
+    - node.type.page
+    - paragraphs.paragraphs_type.full_width_image_video
+    - paragraphs.paragraphs_type.text
+    - paragraphs.paragraphs_type.text_with_image_left_50_50_
+    - paragraphs.paragraphs_type.text_with_image_right_50_50_
+    - paragraphs.paragraphs_type.three_images_33_33_33
+    - paragraphs.paragraphs_type.two_images_50_50
+  module:
+    - entity_reference_revisions
+id: node.page.field_basic_page_paragraph
+field_name: field_basic_page_paragraph
+entity_type: node
+bundle: page
+label: 'Content Basic Page'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      full_width_image_video: full_width_image_video
+      text: text
+      text_with_image_left_50_50_: text_with_image_left_50_50_
+      text_with_image_right_50_50_: text_with_image_right_50_50_
+      three_images_33_33_33: three_images_33_33_33
+      two_images_50_50: two_images_50_50
+    negate: 0
+    target_bundles_drag_drop:
+      full_width_image_video:
+        weight: 1
+        enabled: true
+      text:
+        weight: 2
+        enabled: true
+      text_with_image_left_50_50_:
+        weight: 3
+        enabled: true
+      text_with_image_right_50_50_:
+        weight: 4
+        enabled: true
+      two_images_50_50:
+        weight: 5
+        enabled: true
+      three_images_33_33_33:
+        weight: 6
+        enabled: true
+field_type: entity_reference_revisions

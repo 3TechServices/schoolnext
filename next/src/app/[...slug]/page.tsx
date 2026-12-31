@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { DrupalNode } from "next-drupal";
+import { BasicPageParagraphs } from "@/components/BasicPageParagraphs";
 import { GoogleTag } from "@/components/GoogleTag";
 import { GovBanner } from "@/components/GovBanner";
 import { SchoolFooter } from "@/components/SchoolFooter";
@@ -43,9 +44,17 @@ export default async function DrupalSlugPage({
     type,
     translated.entity.uuid,
     {
-      params: {
-        [`fields[${type}]`]: "title,path,body,created",
-      },
+      params:
+        type === "node--page"
+          ? {
+              [`fields[${type}]`]:
+                "title,path,body,created,field_basic_page_paragraph",
+              include:
+                "field_basic_page_paragraph,field_basic_page_paragraph.field_paragraph_image,field_basic_page_paragraph.field_paragraph_image.field_media_image,field_basic_page_paragraph.field_paragraph_images,field_basic_page_paragraph.field_paragraph_images.field_media_image",
+            }
+          : {
+              [`fields[${type}]`]: "title,path,body,created",
+            },
     }
   );
 
@@ -93,6 +102,13 @@ export default async function DrupalSlugPage({
               />
             )}
           </article>
+
+          {type === "node--page" && (
+            <BasicPageParagraphs
+              paragraphs={node.field_basic_page_paragraph}
+              drupalBaseUrl={drupalBaseUrl}
+            />
+          )}
         </div>
       </main>
 

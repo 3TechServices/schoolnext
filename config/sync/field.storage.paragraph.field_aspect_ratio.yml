@@ -1,0 +1,30 @@
+uuid: 4d8f2e10-9c3b-4a7d-b152-6e8a9c4f1d03
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_aspect_ratio
+field_name: field_aspect_ratio
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: 16x9
+      label: '16:9 (Widescreen)'
+    -
+      value: 4x3
+      label: '4:3 (Standard)'
+    -
+      value: 3x4
+      label: '3:4 (Portrait)'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

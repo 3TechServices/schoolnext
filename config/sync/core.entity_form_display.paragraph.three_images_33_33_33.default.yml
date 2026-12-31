@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.three_images_33_33_33.field_aspect_ratio
     - field.field.paragraph.three_images_33_33_33.field_paragraph_images
     - paragraphs.paragraphs_type.three_images_33_33_33
   module:
@@ -12,6 +13,12 @@ targetEntityType: paragraph
 bundle: three_images_33_33_33
 mode: default
 content:
+  field_aspect_ratio:
+    type: options_select
+    weight: -1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_paragraph_images:
     type: media_library_widget
     weight: 0

@@ -1,0 +1,23 @@
+uuid: a4e7b9c1-2d6f-4b90-8c3e-5f1a9d7e3b25
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_aspect_ratio
+    - paragraphs.paragraphs_type.three_images_33_33_33
+  module:
+    - options
+id: paragraph.three_images_33_33_33.field_aspect_ratio
+field_name: field_aspect_ratio
+entity_type: paragraph
+bundle: three_images_33_33_33
+label: 'Aspect Ratio'
+description: ''
+required: true
+translatable: true
+default_value:
+  -
+    value: 16x9
+default_value_callback: ''
+settings: {  }
+field_type: list_string
