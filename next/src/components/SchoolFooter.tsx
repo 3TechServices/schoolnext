@@ -67,8 +67,10 @@ export function SchoolFooter({
   return (
     <>
       <footer className="usa-footer school-footer">
-        <div className="grid-container usa-footer__return-to-top">
-          <a href="#">Return to top</a>
+        <div className="school-footer__return-to-top">
+          <div className="grid-container usa-footer__return-to-top">
+            <a href="#">Return to top</a>
+          </div>
         </div>
 
         <div className="usa-footer__secondary-section">
@@ -86,7 +88,7 @@ export function SchoolFooter({
                   </div>
                 )}
                 <div className="mobile-lg:grid-col-auto">
-                  <p className="usa-footer__logo-heading">{schoolName}</p>
+                  <p className="usa-footer__logo-heading text-normal text-white font-serif-lg">{schoolName}</p>
                 </div>
               </div>
 
