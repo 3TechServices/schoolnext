@@ -555,7 +555,13 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
       background-color: var(--school-primary);
       color: #ffffff;
 
-      .usa-footer__logo-heading,
+      .usa-footer__logo-heading {
+        font-family: var(--font-source-sans), "Source Sans Pro Web", "Source Sans 3", sans-serif;
+        font-size: 1.5rem;
+        line-height: 1.25;
+        color: #ffffff;
+      }
+
       .usa-footer__address {
         color: #ffffff;
       }

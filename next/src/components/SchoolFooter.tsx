@@ -114,11 +114,9 @@ export function SchoolFooter({
                   </div>
                 )}
                 <address className="usa-footer__address">
-                  {school?.address && (
-                    <div className="margin-bottom-05">
-                      {school.address}
-                      {cityStateZip ? `, ${cityStateZip}` : ""}
-                    </div>
+                  {school?.address && <div>{school.address}</div>}
+                  {cityStateZip && (
+                    <div className="margin-bottom-05">{cityStateZip}</div>
                   )}
                   <div className="usa-footer__contact-info grid-row grid-gap">
                     {school?.phone && (
