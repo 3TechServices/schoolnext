@@ -17,7 +17,7 @@ uswds_identifier_parent2_name: 'U.S. Department of the Interior'
 uswds_identifier_parent2_url: 'https://www.doi.gov'
 uswds_identifier_parent2_logo: /themes/custom/bie_uswds/assets/uswds/img/doi_logo.png
 uswds_identifier_parent2_logo_alt: 'U.S. Department of the Interior logo'
-uswds_identifier_required_links: "About DOI|https://www.doi.gov/about\r\nFOIA requests|https://www.doi.gov/foia\r\nOffice of the Inspector General|https://www.doioig.gov\r\nAccessibility|https://www.doi.gov/accessibility\r\nNotices|https://www.doi.gov/notices\r\nPrivacy policy|https://www.doi.gov/privacy\r\nDisclaimer|https://www.bia.gov/disclaimer\r\nNo FEAR Act data|https://www.doi.gov/pmb/eeo/no-fear-act\r\nPerformance reports|https://www.doi.gov/performance\r\n"
+uswds_identifier_required_links: "About DOI|https://www.doi.gov/about\r\nFOIA requests|https://www.doi.gov/foia\r\nOffice of the Inspector General|https://www.doioig.gov\r\nAccessibility|https://www.doi.gov/accessibility\r\nNotices|https://www.doi.gov/notices\r\nPrivacy policy|https://www.doi.gov/privacy\r\nDisclaimer|https://www.bia.gov/disclaimer\r\nNo FEAR Act data|https://www.doi.gov/pmb/eeo/no-fear-act\r\nAnti-Harassment|https://www.bia.gov/bia/eeo/harassment\r\nPerformance Reports|https://www.doi.gov/performance\r\nVulnerability Disclosure Policy|https://www.bie.edu/vulnerability-disclosure-policy\r\nTribal Leaders Directory|https://biamaps.geoplatform.gov/Tribal-Leaders-Directory/\r\nCareers|https://www.bie.edu/careers\r\nSchool Directory|https://biamaps.geoplatform.gov/BIE-Schools-Directory\r\nAbout Us|https://www.bie.edu/topic-page/bureau-indian-education\r\nEvents Calendar|https://www.bie.edu/events-calendar\r\n"
 uswds_identifier_usagov_enabled: true
 cdn_provider: ''
 cdn_custom_img: ''
