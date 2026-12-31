@@ -183,12 +183,38 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
         max-width: $theme-widescreen-max;
       }
 
-      .usa-nav__primary > .usa-nav__primary-item > a {
+      .usa-nav__primary > .usa-nav__primary-item > a,
+      .usa-nav__primary > .usa-nav__primary-item > button {
         color: #1b1b1b;
         font-weight: 700;
 
         &:hover {
           color: var(--school-primary);
+        }
+      }
+
+      @media (min-width: 64em) {
+        .usa-nav__primary > .usa-nav__primary-item > a:hover::after,
+        .usa-nav__primary > .usa-nav__primary-item > button:hover::after {
+          background-color: var(--school-primary);
+        }
+
+        .usa-nav__primary button[aria-expanded="true"] {
+          background-image: none;
+          background-color: var(--school-primary);
+          color: #ffffff;
+
+          &:hover {
+            color: #ffffff;
+          }
+        }
+
+        .usa-nav__submenu {
+          background-color: var(--school-primary);
+
+          .usa-nav__submenu-item a {
+            color: #ffffff;
+          }
         }
       }
     }
