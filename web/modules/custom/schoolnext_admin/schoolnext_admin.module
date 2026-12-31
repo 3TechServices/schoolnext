@@ -5,6 +5,9 @@
  * Hook implementations for SchoolNext Admin.
  */
 
+use Drupal\Core\Database\Query\AlterableInterface;
+use Drupal\Core\Database\Query\SelectInterface;
+use Drupal\Core\Entity\EntityReferenceSelection\SelectionInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Routing\TrustedRedirectResponse;
 use Drupal\node\Form\NodeForm;
@@ -279,4 +282,62 @@ function _schoolnext_admin_resolve_node_school(FormStateInterface $form_state, \
   }
 
   return NULL;
+}
+
+/**
+ * Implements hook_query_TAG_alter() for entity_reference.
+ *
+ * Allows school autocomplete (field_school) to match either the school name or
+ * its acronym (field_subdomain, e.g. LVN, SIS, TAKI, COLA).
+ */
+function schoolnext_admin_query_entity_reference_alter(AlterableInterface $query): void {
+  if (!$query instanceof SelectInterface) {
+    return;
+  }
+
+  $handler = $query->getMetaData('entity_reference_selection_handler');
+  if (!$handler instanceof SelectionInterface) {
+    return;
+  }
+
+  $config = $handler->getConfiguration();
+  if (($config['target_type'] ?? '') !== 'taxonomy_term' || empty($config['target_bundles']['schools'])) {
+    return;
+  }
+
+  $tables = $query->getTables();
+  $data_alias = NULL;
+  foreach ($tables as $alias => $info) {
+    if (($info['table'] ?? '') === 'taxonomy_term_field_data') {
+      $data_alias = $alias;
+      break;
+    }
+  }
+  if (!$data_alias) {
+    return;
+  }
+
+  $conditions =& $query->conditions();
+  foreach ($conditions as $index => $condition) {
+    if (!is_array($condition) || !isset($condition['field'], $condition['value'], $condition['operator'])) {
+      continue;
+    }
+    if (is_string($condition['field']) && str_ends_with($condition['field'], '.name')) {
+      $match_value = $condition['value'];
+      $match_operator = $condition['operator'];
+      unset($conditions[$index]);
+
+      $query->leftJoin(
+        'taxonomy_term__field_subdomain',
+        'schoolnext_sub',
+        "schoolnext_sub.entity_id = {$data_alias}.tid AND schoolnext_sub.deleted = 0"
+      );
+
+      $or = $query->orConditionGroup()
+        ->condition($condition['field'], $match_value, $match_operator)
+        ->condition('schoolnext_sub.field_subdomain_value', $match_value, $match_operator);
+      $query->condition($or);
+      break;
+    }
+  }
 }
