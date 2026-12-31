@@ -18,8 +18,30 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
   flex-direction: column;
   background-color: #f6f6f2; // USWDS gray-warm-3
   color: #1b1b1b;
-  font-family: "Public Sans Web", "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-public-sans), "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
+
+  // Override USWDS Source Sans Pro defaults with Public Sans across components
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  a,
+  li,
+  button,
+  input,
+  label,
+  .usa-banner,
+  .usa-nav,
+  .usa-button,
+  .usa-footer,
+  .usa-identifier,
+  .usa-prose {
+    font-family: var(--font-public-sans), "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
 
   .usa-nav__secondary-links a,
   p,
@@ -136,6 +158,7 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
       margin: 0;
 
       a {
+        font-family: inherit;
         color: #1b1b1b;
         text-decoration: none;
 
