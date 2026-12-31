@@ -21,6 +21,13 @@ $theme-widescreen-max: 87.5rem; // 1400px (matches USWDS "widescreen")
   font-family: "Public Sans Web", "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
 
+  .usa-nav__secondary-links a,
+  p,
+  time,
+  ul li {
+    font-size: 1.13rem;
+  }
+
   // Widescreen container widths matching sharpie.scss
   .usa-banner__inner,
   .usa-nav-container,
