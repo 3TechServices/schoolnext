@@ -5,17 +5,24 @@
  * Hook implementations for SchoolNext Admin.
  */
 
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Access\AccessResultInterface;
 use Drupal\Core\Database\Query\AlterableInterface;
 use Drupal\Core\Database\Query\SelectInterface;
 use Drupal\Core\Entity\EntityReferenceSelection\SelectionInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Routing\TrustedRedirectResponse;
+use Drupal\Core\Session\AccountInterface;
 use Drupal\node\Form\NodeForm;
+use Drupal\node\NodeInterface;
 use Drupal\system\Entity\Menu;
 use Drupal\taxonomy\Entity\Term;
 use Drupal\taxonomy\TermInterface;
 use Drupal\user\Entity\User;
 use Drupal\user\UserInterface;
+use Drupal\views\Plugin\views\query\QueryPluginBase;
+use Drupal\views\Plugin\views\query\Sql;
+use Drupal\views\ViewExecutable;
 
 /**
  * Implements hook_form_taxonomy_term_schools_form_alter().
@@ -340,4 +347,77 @@ function schoolnext_admin_query_entity_reference_alter(AlterableInterface $query
       break;
     }
   }
+}
+
+/**
+ * Returns the assigned school tid for non-admin users, or NULL for admins.
+ */
+function _schoolnext_admin_get_scoped_school_tid(AccountInterface $account): ?int {
+  if ((int) $account->id() === 1 || in_array('administrator', $account->getRoles(), TRUE)) {
+    return NULL;
+  }
+  if (!$account->id()) {
+    return NULL;
+  }
+  $user = User::load($account->id());
+  if ($user && $user->hasField('field_school') && !$user->get('field_school')->isEmpty()) {
+    $tid = (int) $user->get('field_school')->target_id;
+    return $tid > 0 ? $tid : NULL;
+  }
+  return NULL;
+}
+
+/**
+ * Implements hook_views_query_alter().
+ *
+ * Restricts /admin/content to the user's assigned school for non-admins.
+ */
+function schoolnext_admin_views_query_alter(ViewExecutable $view, QueryPluginBase $query): void {
+  if ($view->id() !== 'content' || !$query instanceof Sql) {
+    return;
+  }
+  $school_tid = _schoolnext_admin_get_scoped_school_tid(\Drupal::currentUser());
+  if ($school_tid === NULL) {
+    return;
+  }
+  $table = $query->ensureTable('node__field_school');
+  if ($table) {
+    $query->addWhere(0, "{$table}.field_school_target_id", $school_tid, '=');
+  }
+}
+
+/**
+ * Implements hook_form_views_exposed_form_alter().
+ *
+ * Hides the School filter on /admin/content for school-scoped managers.
+ */
+function schoolnext_admin_form_views_exposed_form_alter(array &$form, FormStateInterface $form_state): void {
+  if (($form['#id'] ?? '') !== 'views-exposed-form-content-page-1') {
+    return;
+  }
+  if (_schoolnext_admin_get_scoped_school_tid(\Drupal::currentUser()) !== NULL && isset($form['field_school_target_id'])) {
+    $form['field_school_target_id']['#access'] = FALSE;
+  }
+}
+
+/**
+ * Implements hook_node_access().
+ *
+ * Prevents non-admin school managers from editing/deleting other schools' nodes.
+ */
+function schoolnext_admin_node_access(NodeInterface $node, string $operation, AccountInterface $account): AccessResultInterface {
+  if (!in_array($operation, ['update', 'delete'], TRUE)) {
+    return AccessResult::neutral();
+  }
+  $school_tid = _schoolnext_admin_get_scoped_school_tid($account);
+  if ($school_tid === NULL || !$node->hasField('field_school')) {
+    return AccessResult::neutral();
+  }
+  $node_tid = (int) ($node->get('field_school')->target_id ?? 0);
+  if ($node_tid !== $school_tid) {
+    return AccessResult::forbidden('Content belongs to a different school.')
+      ->addCacheContexts(['user'])
+      ->addCacheableDependency($node);
+  }
+  return AccessResult::neutral()->addCacheContexts(['user'])->addCacheableDependency($node);
 }

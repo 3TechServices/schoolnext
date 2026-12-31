@@ -2,8 +2,12 @@ uuid: e4ffc7ac-dd38-464f-99c5-9a5679f56324
 langcode: en
 status: true
 dependencies:
+  config:
+    - field.storage.node.field_school
+    - taxonomy.vocabulary.schools
   module:
     - node
+    - taxonomy
     - user
 _core:
   default_config_hash: VhgEYFEzezna1qjycmr6NgssQgyiLfUvOv-iB_a_I6o
@@ -59,6 +63,69 @@ display:
           type: string
           settings:
             link_to_entity: true
+        field_school:
+          id: field_school
+          table: node__field_school
+          field: field_school
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: School
+          exclude: false
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: true
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: target_id
+          type: entity_reference_label
+          settings:
+            link: false
+          group_column: target_id
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
         type:
           id: type
           table: node_field_data
@@ -531,6 +598,51 @@ display:
           expose:
             operator_limit_selection: false
             operator_list: {  }
+        field_school_target_id:
+          id: field_school_target_id
+          table: node__field_school
+          field: field_school_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_school_target_id_op
+            label: School
+            description: ''
+            use_operator: false
+            operator: field_school_target_id_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: field_school_target_id
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          reduce_duplicates: false
+          vid: schools
+          type: select
+          hierarchy: false
+          limit: true
+          error_message: true
       filter_groups:
         operator: AND
         groups:
@@ -544,6 +656,7 @@ display:
           columns:
             node_bulk_form: node_bulk_form
             title: title
+            field_school: field_school
             type: type
             name: name
             status: status
@@ -560,6 +673,13 @@ display:
               empty_column: false
               responsive: ''
             title:
+              sortable: true
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            field_school:
               sortable: true
               default_sort_order: asc
               align: ''
