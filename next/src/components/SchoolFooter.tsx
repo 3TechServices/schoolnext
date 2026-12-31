@@ -30,19 +30,19 @@ export function SchoolFooter({
     identifier?.parents && identifier.parents.length > 0
       ? identifier.parents
       : [
-          {
-            name: "Bureau of Indian Education",
-            url: "https://www.bie.edu",
-            logo: "/themes/custom/bie_uswds/logo.png",
-            alt: "Bureau of Indian Education logo",
-          },
-          {
-            name: "U.S. Department of the Interior",
-            url: "https://www.doi.gov",
-            logo: "/themes/custom/bie_uswds/logo.png",
-            alt: "U.S. Department of the Interior logo",
-          },
-        ];
+        {
+          name: "Bureau of Indian Education",
+          url: "https://www.bie.edu",
+          logo: "/themes/custom/bie_uswds/logo.png",
+          alt: "Bureau of Indian Education logo",
+        },
+        {
+          name: "U.S. Department of the Interior",
+          url: "https://www.doi.gov",
+          logo: "/themes/custom/bie_uswds/logo.png",
+          alt: "U.S. Department of the Interior logo",
+        },
+      ];
   const identifierLinks =
     identifier?.links && identifier.links.length > 0
       ? identifier.links
@@ -219,7 +219,7 @@ export function SchoolFooter({
                 <div className="usa-identifier__usagov-description">
                   Looking for U.S. government information and services?
                 </div>
-                <a href="https://www.usa.gov/" className="usa-link">
+                <a href="https://www.usa.gov/" className="usa-link margin-x-05">
                   Visit USA.gov
                 </a>
               </div>
