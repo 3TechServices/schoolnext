@@ -57,11 +57,11 @@ export function SchoolFooter({
     .join(", ");
 
   const socialLinks = [
-    { name: "Facebook", href: school?.facebook, icon: "facebook.svg", cls: "usa-social-link--facebook" },
-    { name: "Instagram", href: school?.instagram, icon: "instagram.svg", cls: "usa-social-link--instagram" },
-    { name: "LinkedIn", href: school?.linkedin, icon: "linkedin.svg", cls: "usa-social-link--linkedin" },
-    { name: "Twitter / X", href: school?.twitter, icon: "x.svg", cls: "usa-social-link--twitter" },
-    { name: "YouTube", href: school?.youtube, icon: "youtube.svg", cls: "usa-social-link--youtube" },
+    { name: "Facebook", href: school?.facebook, fa: "fa-facebook", cls: "usa-social-link--facebook" },
+    { name: "Instagram", href: school?.instagram, fa: "fa-instagram", cls: "usa-social-link--instagram" },
+    { name: "LinkedIn", href: school?.linkedin, fa: "fa-linkedin", cls: "usa-social-link--linkedin" },
+    { name: "Twitter / X", href: school?.twitter, fa: "fa-x-twitter", cls: "usa-social-link--twitter" },
+    { name: "YouTube", href: school?.youtube, fa: "fa-youtube", cls: "usa-social-link--youtube" },
   ].filter((item) => Boolean(item.href));
 
   return (
@@ -98,17 +98,16 @@ export function SchoolFooter({
                     {socialLinks.map((item) => (
                       <div key={item.name} className="grid-col-auto">
                         <a
-                          className={`usa-social-link ${item.cls}`}
+                          className={`padding-1 ${item.cls}`}
                           href={item.href}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            className="usa-social-link__icon"
-                            src={`/uswds/img/usa-icons/${item.icon}`}
-                            alt={item.name}
+                          <i
+                            className={`fa-brands ${item.fa} fa-2xl`}
+                            aria-hidden="true"
                           />
+                          <span className="usa-sr-only">{item.name}</span>
                         </a>
                       </div>
                     ))}
