@@ -47,10 +47,10 @@ settings:
       text_with_image_right_50_50_:
         weight: 4
         enabled: true
-      two_images_50_50:
-        weight: 5
-        enabled: true
       three_images_33_33_33:
         weight: 6
+        enabled: true
+      two_images_50_50:
+        weight: 5
         enabled: true
 field_type: entity_reference_revisions
